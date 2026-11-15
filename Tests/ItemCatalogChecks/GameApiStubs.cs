@@ -200,9 +200,21 @@ internal sealed class ModItemDirectory
 
 internal static class DirectoryMaster
 {
+    internal static int FactoryChildrenDiscarded;
     internal static GameItem Item(string id, bool isOwned = true)
     {
-        return GetFactory<GameItem>(id)?.Invoke() ?? throw new InvalidOperationException("Missing item factory: " + id);
+        var item = GetFactory<GameItem>(id)?.Invoke() ?? throw new InvalidOperationException("Missing item factory: " + id);
+        // Native DirectoryMaster.Item removes children returned by a factory
+        // before its postfixes run. Preserve this boundary in the scene substitute.
+        var children = item.contentWindow?.childElement?.children.OfType<GameInventory>()
+            .SelectMany(inventory => inventory.childItems).ToArray() ?? Array.Empty<GameItem>();
+        foreach (var child in children)
+        {
+            FactoryChildrenDiscarded++;
+            child.Destroy();
+        }
+        AgeOfAgi.Items.Logic.ElectronicStorage.ElectronicStorageCreationPatch.Postfix(item);
+        return item;
     }
 
     // Native DirectoryMaster also has this overload; name-only Harmony lookup is ambiguous.
@@ -269,7 +281,7 @@ public class GameItem : GraphNodeStorage
     internal Action<GameItem, GameInventory, SlotMarker> onActivateSlotItemFunc;
     internal string soundUse;
     internal GridShape shape = new GridShapeBuilder().SetData(new byte[] { 1 }, 1);
-    internal GridShape modifiedShape => shape;
+    internal GridShape modifiedShape { get => shape; set => shape = value; }
     internal GameInventory parentInventory;
     internal PixelWindow contentWindow;
     internal Action<GameItem> onLoaded;
@@ -278,6 +290,10 @@ public class GameItem : GraphNodeStorage
     internal Func<GameItem, GameInventory, bool> mayInventoryRemoveItemFunc;
     internal bool Destroyed;
     internal bool Owned = true;
+    internal bool MayRemove() => parentInventory == null ||
+        (!parentInventory.IsRemoveLocked() && (mayInventoryRemoveItemFunc?.Invoke(this, parentInventory) ?? true) &&
+            (parentInventory.mayInventoryRemoveItemFunc?.Invoke(this, parentInventory) ?? true));
+    internal int MaxNumRemove() => MayRemove() ? unitCount : 0;
     internal int unitCount = 1;
     internal TestTagSystem modifiedState => new TestTagSystem { dict = tags };
 

@@ -40,6 +40,8 @@ internal static partial class ServerProductionChecks
             CheckSavedGeneTask();
             CheckProductionConfiguration();
             CheckEncryptedConfiguration(definitions, registration);
+            CheckEncryptedNetworkRequirements(definitions, registration);
+            CheckMultiOutput(definitions, registration);
             CheckDataExtraction();
             CheckDataBatchTuning(definitions, registration);
         }
@@ -324,7 +326,10 @@ internal static partial class ServerProductionChecks
         string csv = ModHelper.ReadModFileText(ModConstants.ModId, EncryptedItemCatalog.CatalogPath);
         foreach (var sample in new[] { ("work", "0"), ("work", "-1"), ("work", "NaN"), ("work", "Infinity"),
             ("task_type", "unknown"), ("output_item_id", "age_of_agi.missing"), ("item_id", "age_of_agi.missing"),
-            ("output_item_id", ServerCatalog.ServerId), ("output_item_id", ServerProduction.NormalInputId) })
+            ("output_item_id", ServerCatalog.ServerId), ("output_item_id", ServerProduction.NormalInputId),
+            ("required_switch_upgrades", "4"), ("required_switch_upgrades", "-1"),
+            ("required_switch_upgrades", "2;2"), ("required_switch_upgrades", "2;;3"),
+            ("required_switch_upgrades", "2.5") })
         {
             var invalid = CsvFixture.Parse(csv); invalid.Rows[0][sample.Item1] = sample.Item2;
             bool rejected = false;

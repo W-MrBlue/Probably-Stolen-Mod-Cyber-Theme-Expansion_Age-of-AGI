@@ -133,6 +133,7 @@ namespace AgeOfAgi.Npcs.Stories
             Save();
             if (node.Finish != null) node.Finish(this);
             else PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
+            StoryDirector.NotifyCompleted(Definition.Id, State.CompletedDay);
         }
 
         internal static string Text(string key) => ModHelper.GetLocalized(ModConstants.ModId, key);

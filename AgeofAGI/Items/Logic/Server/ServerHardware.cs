@@ -40,15 +40,16 @@ namespace AgeOfAgi.Items.Logic.Server
             long total = 0;
             foreach (GameItem item in inventories.SelectMany(inventory => inventory.childItems))
             {
-                if (item == null) return -1;
+                if (item == null || item.unitCount != 1) return -1;
                 int power;
                 if (GpuRuntime.IsGpu(item))
                 {
-                    if (!GpuRuntime.TryGetRealPerformance(item, out var gpu) || !gpu.PowerSupplyWorking) return -1;
+                    if (!GpuRuntime.TryGetRealPerformance(item, out var gpu)) return -1;
+                    if (!gpu.PowerSupplyWorking) continue;
                     power = gpu.PowerPerCycle;
                 }
                 else power = CpuState.IsCpu(item) ? CpuState.GetPowerPerCycle(item) : MachineParameters.GetPowerPerCycle(item);
-                if (power < 0 || item.unitCount != 1) return -1;
+                if (power < 0) return -1;
                 total += power;
                 if (total > int.MaxValue) return -1;
             }
@@ -81,7 +82,8 @@ namespace AgeOfAgi.Items.Logic.Server
             foreach (GameItem item in gpus)
             {
                 if (!OwnedUnit(item) || !GpuRuntime.IsGpu(item)) return false;
-                if (!GpuRuntime.TryGetRealPerformance(item, out var actual) || !actual.PowerSupplyWorking) return false;
+                if (!GpuRuntime.TryGetRealPerformance(item, out var actual)) return false;
+                if (!actual.PowerSupplyWorking) continue;
                 double power = actual.ComputePower;
                 if (power < 0 || double.IsNaN(power) || double.IsInfinity(power)) return false;
                 compute += power;

@@ -73,6 +73,7 @@ public abstract class GameInventory : GraphNodeStorage, PixelElement
         Items.Remove(item);
         item.parentInventory = null;
     }
+    internal bool Expel(GameItem item) { bool present = Items.Contains(item); Remove(item); return present; }
     internal void Remove(GameItem item)
     {
         bool removed = Items.Remove(item);

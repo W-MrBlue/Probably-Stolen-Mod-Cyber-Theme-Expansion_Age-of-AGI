@@ -37,7 +37,7 @@ namespace AgeOfAgi.Debugging
             ModDebugMenu.Stories.Add(
                 QuorraStoryClient.DebugActionName, () => { QuorraStoryClient.QueueFirst(); });
             ModDebugMenu.Stories.Add(
-                Items.Logic.StoryDocuments.QuorraDocuments.ClaimActionName, Items.Logic.StoryDocuments.QuorraDocuments.DeliverPending);
+                Story.QuorraDocuments.ClaimActionName, Story.QuorraDocuments.DeliverPending);
             foreach (ItemDefinition definition in definitions)
             {
                 // Item IDs stay unique even when several variants share the same sprite.

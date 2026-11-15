@@ -236,7 +236,7 @@ ai_task_intelligence_intrusion,恶意
 server_invalid_production_model,成品AI属性无效或耐久不足。
 server_no_recipe,空闲
 server_choose_gene,请放入空复杂数据容器和种子，并选择数据条目。
-server_network_upgrades_required,交换机需要网络访问和包体伪装升级。
+server_network_upgrades_required,缺少交换机或必要交换机升级
 server_gene_panel,基因数据
 server_choose_gene_button,选择数据条目
 server_change_gene_button,更改数据条目

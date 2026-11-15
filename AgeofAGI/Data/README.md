@@ -72,14 +72,16 @@ stock,age_of_agi.ai_untrained,1,100,-1,0,6,40,7,120,30
 ## 加密物品加工
 
 ```csv
-item_id,work,task_type,output_item_id
-age_of_agi.btc_normal_unfinish,40,computing,age_of_agi.btc_normal
-age_of_agi.btc_rare_unfinish,2400,computing,age_of_agi.btc_rare
+item_id,work,task_type,output_item_id,required_switch_upgrades
+age_of_agi.btc_normal_unfinish,40,computing,age_of_agi.btc_normal,
+age_of_agi.btc_rare_unfinish,2400,computing,age_of_agi.btc_rare,
 ```
 
 `item_id`为原物品ID，`work`为有限正工作量，`task_type`为已训练AI必须具备的任务类型，`output_item_id`为加工后的物品ID。任务类型使用`computing`、`intelligence_intrusion`、`biological_analysis`或`sensory_analysis`等模型内部键，不填写任务头物品ID；默认计算型模型无需额外任务头组件。每个原物品只能定义一条配方，原物品和产物必须是items.csv中已注册的data_item且ID不同。默认两条BTC配方均需computing；不新增供货来源或其他延期玩法。
 
 每批注册加载一次，服务器实例不重读表。新加工任务保存版本2的encrypted_item状态，冻结输入、任务类型、工作量及OutputItemId，跨夜只在完成交付时消耗一个原物品和一次AI耐久，不收训练数据费。修改表后，已开始的任务继续原工作量和原产物；新任务使用新表。版本1的btc_normal／btc_rare任务保留原进度和原产物，不重置或转换。
+
+`required_switch_upgrades` 为所需交换机升级索引，以分号分隔；留空表示不要求交换机。可用索引为0防火墙、1高速连接、2网络访问、3包体伪装，拒绝重复、越界及空分段。葵拉第一次委托的 `age_of_agi.astar_encrypted_log` 配置为 `2;3`，要求机器网络槽中的自有交换机同时安装网络访问与包体伪装。要求随当前批次保存为 `RequiredSwitchUpgradesMask`，条件不满足时显示“缺少交换机或必要交换机升级”，保留进度且不扣电、不消耗原料或AI耐久；升级本身不按批次消耗。
 
 编解码器的 `trainingWork` 与 `trainingData` 分别配置工作量和数据需求，功能组件均填0。反馈只减少前者；训练使用模型独立数据预算，不提供服务器统一费率或旧档迁移。公式及当前格式规则见 [Training.md](../Docs/Items/Training.md)。
 

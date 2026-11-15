@@ -237,7 +237,7 @@ ai_task_intelligence_intrusion,Malicious
 server_invalid_production_model,The trained AI has invalid attributes or insufficient durability.
 server_no_recipe,No matching production task. Sensory analysis tasks are not implemented yet.
 server_choose_gene,Insert an empty complex data container and a seed. Choose a gene entry.
-server_network_upgrades_required,The switch requires Network Access and Packet Disguise upgrades.
+server_network_upgrades_required,Missing network switch or required switch upgrades
 server_gene_panel,Gene data
 server_choose_gene_button,Choose data entry
 server_change_gene_button,Change data entry

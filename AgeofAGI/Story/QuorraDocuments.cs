@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using AgeOfAgi.Npcs;
 using AgeOfAgi.Npcs.Stories;
 
-namespace AgeOfAgi.Items.Logic.StoryDocuments
+namespace AgeOfAgi.Story
 {
     internal static class QuorraDocuments
     {

@@ -5,14 +5,17 @@ using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-namespace AgeOfAgi.Items.Logic.StoryDocuments
+namespace AgeOfAgi.Story
 {
     internal static class QuorraPhoneCard
     {
         private static GameObject panel;
+        private static Sprite currentDetail;
 
         internal static void Toggle(Sprite detail, Sprite closeIcon)
         {
+            if (currentDetail != detail) Shutdown();
+            currentDetail = detail;
             var native = PaperUIManager.Instance;
             if (native == null || native.JoeWildBusinessCard == null) return;
             if (panel == null)
@@ -93,6 +96,7 @@ namespace AgeOfAgi.Items.Logic.StoryDocuments
             Close();
             if (panel != null) Object.Destroy(panel);
             panel = null;
+            currentDetail = null;
         }
     }
 }

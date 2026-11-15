@@ -22,7 +22,7 @@ namespace AgeOfAgi
             Items.Logic.DistributedTerminal.DistributedNetwork.Enable();
             NetworkSwitchLinks.Enable();
             NightShiftClient.Enable(log);
-            Npcs.Stories.StoryDirector.Enable(log, QuorraStory.CreateDefinition());
+            Npcs.Stories.Mainline.Enable(log);
             StoryDocumentHelper.Enable();
             ElectronicsMarket.Enable();
             DataBuyers.Enable();
@@ -66,7 +66,9 @@ namespace AgeOfAgi
             Items.Logic.DistributedTerminal.DistributedNetwork.Shutdown();
             NetworkSwitchLinks.Shutdown();
             NightShiftClient.Shutdown();
+            Npcs.Stories.Mainline.Shutdown();
             Npcs.Stories.StoryDirector.Shutdown();
+            Npcs.Stories.MainlinePortrait.Shutdown();
             ElectronicsEvents.Shutdown();
             ElectronicsMarket.Shutdown();
             DataBuyers.Shutdown();
@@ -119,6 +121,7 @@ namespace AgeOfAgi
             ElectronicsMarket.Configure(marketCatalog, salvageCatalog);
             DataBuyers.Configure();
             ElectronicsEvents.Configure(eventStockCatalog);
+            Npcs.Stories.Mainline.Configure();
             ModDebugActions.Register(itemDefinitions);
             log.Log($"{registeredCount} catalog items registered.");
         }

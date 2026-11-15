@@ -21,6 +21,9 @@ internal static partial class ServerProductionChecks
         GameItem input = DirectoryMaster.Item(ServerProduction.NormalInputId).SetAmount(8); Put(rig.Input, input);
         int power = rig.Gpu.childItems.Single().GetTagReadonly(GpuRuntime.PowerPerCycleTag).GetInt() +
             AgeOfAgi.Items.Logic.Cpu.CpuState.GetPowerPerCycle(cpu.childItems.Single());
+        GameItem faulty = DirectoryMaster.Item("age_of_agi.gpu0");
+        GpuTestState.SetReal(faulty, compute: 10000, power: 31, supply: false);
+        Put(rig.Gpu, faulty);
         rig.Night(1);
         Assert(rig.Output.childItems.Count == 2 && input.unitCount == 6, "One nightly budget completes two recipes, not four full-compute attempts.");
         Near(rig.State().Progress, recipe.Work * .5, "Carry leftover work into the third recipe");

@@ -91,3 +91,16 @@ age_of_agi.part_residual,ai_parts,part_res,40,item_part_residual_name,item_part_
 age_of_agi.part_batch,ai_parts,part_batch,40,item_part_batch_name,item_part_batch_desc,item_part_batch_comment,codeparts,module,none,
 age_of_agi.quorra_wanted,story_document,Quorra_wanted_small,0,item_quorra_wanted_name,,,document,paper_sheet,none,
 age_of_agi.quorra_number,story_document,Quorra_number_small,0,item_quorra_number_name,item_quorra_number_desc,,document,carton_card,none,
+
+age_of_agi.suspicious_hard_drive,story_item,dc_suspeciousdisk,40,item_suspicious_hard_drive_name,item_suspicious_hard_drive_desc,,electronics,small_module,none,
+age_of_agi.suspicious_notebook,story_item,suspicious_notebook,30,item_suspicious_notebook_name,,,document,book,none,
+age_of_agi.ai_research_guide,story_item,ai_research_guide,80,item_ai_research_guide_name,item_ai_research_guide_desc,,document,book,none,
+age_of_agi.quorra_formal_card,story_item,quorra_formal_card_small,10,item_quorra_formal_card_name,,,,carton_card,none,
+age_of_agi.astar_encrypted_log,story_item,astar_encrypted_log,120,item_astar_encrypted_log_name,item_astar_encrypted_log_desc,,document,small_module,low,age_of_agi.astar
+age_of_agi.doctor_transfer_cancelled,story_item,astar_docs,20,item_doctor_transfer_cancelled_name,,,document,paper_sheet,none,
+age_of_agi.doctor_reappointed,story_item,astar_docs,20,item_doctor_reappointed_name,,,document,paper_sheet,none,
+age_of_agi.mysterious_encrypted_data0,story_item,mysterious_encrypted_data0,150,item_mysterious_encrypted_data0_name,,,electronics;data_carrier,small_machine,none,
+age_of_agi.mysterious_data0,story_item,mysterious_data0,200,item_mysterious_data0_name,,,electronics,small_machine,none,
+age_of_agi.y_disguise_card,story_item,y_disguise_card_small,10,item_y_disguise_card_name,,,,carton_card,none,
+age_of_agi.mysterious_encrypted_data1,story_item,mysterious_encrypted_data1,250,item_mysterious_encrypted_data1_name,,,electronics;data_carrier,small_machine,none,
+age_of_agi.mysterious_data1,story_item,mysterious_data1,300,item_mysterious_data1_name,,,electronics,small_machine,none,

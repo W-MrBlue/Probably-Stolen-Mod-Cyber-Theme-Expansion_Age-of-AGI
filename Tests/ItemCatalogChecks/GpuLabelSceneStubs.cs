@@ -72,6 +72,7 @@ internal sealed class LabelerElement : UnityEngine.MonoBehaviour
 }
 internal static class WaterHelper
 {
+    internal static bool WillAcceptWater(GameItem item, List<string> types) => item.IsTag("WATER");
     internal static bool IsEmpty(GameItem item) => false;
     internal static int GetCurrentCapacityML(GameItem item) => item.GetTagReadonly("TEST_WATER_ML").GetInt();
     internal static int GetWaterPurity(GameItem item) => item.GetTagReadonly("TEST_REAL_PURITY").GetInt();
@@ -81,6 +82,7 @@ internal static class WaterHelper
 
 internal static class WaterFeatureHelper
 {
+    internal static string BASE_WATER_DISPLAY = "base", HIGH_QUALITY_WATER_DISPLAY = "high", PURE_WATER_DISPLAY = "pure";
     internal const int HIGH_QUALITY_WATER_PURITY = 9900;
 }
 

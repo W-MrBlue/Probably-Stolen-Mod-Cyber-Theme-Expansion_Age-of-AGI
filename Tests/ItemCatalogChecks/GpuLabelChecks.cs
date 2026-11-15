@@ -80,8 +80,8 @@ internal static class GpuLabelChecks
                     "Missing connector and zero modules migrate the old 9999 representation to a physical fault.");
                 Choose(broken, GpuLabels.SupplyFeature, 1);
                 Choose(broken, GpuLabels.PowerFeature, 0);
-                Assert(!ReadHardware(broken, out _) && ServerHardware.PowerCost(Inventory(broken)) < 0,
-                    "A falsified healthy/free label cannot run a server with a broken GPU.");
+                Assert(!ReadHardware(broken, out _) && ServerHardware.PowerCost(Inventory(broken)) == 0,
+                    "A falsified healthy/free label cannot make an unusable GPU contribute compute or draw active power.");
             }
             Assert(!GpuLabelTooltipPatch.Prefix(feature) && GpuLabelTooltipPatch.Prefix(new ItemFeature { identifier = "native" }),
                 "Suppress duplicate native GPU tooltip rows without changing other labels.");
@@ -255,8 +255,8 @@ internal static class GpuLabelChecks
                 bool canRun = ReadHardware(damaged, out var hardware);
                 damaged.Owned = false;
                 EmporiumEntry.Instance.frontInvinvElement.UncheckedAccept(damaged);
-                Assert(GpuRuntime.GetComputePower(damaged) == real.CoreComputePower && !canRun && ServerHardware.PowerCost(Inventory(damaged)) < 0,
-                    "Loading retains compute and energy requirements but prevents servers from using missing-contact hardware.");
+                Assert(GpuRuntime.GetComputePower(damaged) == real.CoreComputePower && !canRun && ServerHardware.PowerCost(Inventory(damaged)) == 0,
+                    "Loading retains the card's intrinsic attributes while missing contacts exclude it from server compute and active power.");
                 EmporiumEntry.Instance.frontInvinvElement.UncheckedAccept(damaged);
                 Assert(GpuInspectionCalculator.TryConfront(damaged, true, false, false, false) && damaged.GetBaseValue() == 200 &&
                     damaged.IsTag(GpuLabels.GoldfingerExposedTag), "Either missing contact receives twenty-percent value only after successful confrontation.");

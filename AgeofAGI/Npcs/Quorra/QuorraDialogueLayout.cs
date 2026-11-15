@@ -14,7 +14,9 @@ namespace AgeOfAgi.Npcs
         {
             Restore();
             StoreClient client = PlayerStore.HasInstance ? PlayerStore.Instance.currentClientInstance?.GetClientBlueprint() : null;
-            if (manager == null || client?.identifier != QuorraStoryClient.ClientId || client.sourceModId != ModConstants.ModId ||
+            if (manager == null || client == null ||
+                (client.identifier != QuorraStoryClient.ClientId && !client.identifier.StartsWith(Stories.Mainline.Prefix, System.StringComparison.Ordinal)) ||
+                client.sourceModId != ModConstants.ModId ||
                 !ModLoader.Mods.Exists(mod => mod.Manifest.ID == ModConstants.ModId && mod.IsEnabled)) return;
             if (client.spriteName != QuorraStoryClient.SpriteId) return;
             Transform bubble = manager.clientBubble?.transform;

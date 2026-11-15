@@ -7,6 +7,8 @@ public sealed partial class StoreClient
     internal enum ClientIntent { UNDEFINED, DIALOGUE, SELL, BUY, SELLNBUY }
     internal string identifier, displayName, spriteName, bubbleColor = "DEFAULT", clientFaction, sourceModId, eventSourceId;
     internal Action<GameItem, int> onItemSold;
+    internal Action<GameItem, int> onItemBought;
+    internal Action OnDismiss;
     internal ClientIntent clientIntent;
     internal bool dismissable = true;
     internal bool nonShootable;
@@ -94,12 +96,14 @@ internal sealed partial class PlayerStore
     {
         CallNext = callNextWhenPossible;
         Dismissals++;
+        currentClientInstance?.GetClientBlueprint()?.OnDismiss?.Invoke();
         currentClientInstance = null;
     }
 }
 
 internal sealed class SpriteDict
 {
+    internal static string GetRandomLowerLevelSpriteName() => "fixture_lower";
     internal static string GetRandomEngSpriteName() => "native_engineer";
     internal static string GetRandomSecSpriteName() => "native_officer";
     internal static SpriteDict Instance;
@@ -112,7 +116,10 @@ internal sealed class SpriteDict
     }
 }
 
-internal sealed class TextBubble : MonoBehaviour { }
+internal sealed class TextBubble : MonoBehaviour
+{
+    internal readonly Febucci.UI.Core.TypewriterCore typewriter = new();
+}
 
 internal sealed class DialogUIManager
 {

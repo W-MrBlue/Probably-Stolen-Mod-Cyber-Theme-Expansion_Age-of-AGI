@@ -122,6 +122,11 @@ internal static class DistributedTerminalChecks
         GpuTestState.SetReal(a.Gpu, compute: 1); GpuTestState.SetReal(b.Gpu, compute: 2);
         AiModelState.ApplyTrained(ai, AiTaskTypes.Computing, (int)(a.Hardware().MemoryGb + b.Hardware().MemoryGb), 50, 5);
         double raw = a.Hardware().ComputePerNight + b.Hardware().ComputePerNight;
+        int donorPower = a.Hardware().Power;
+        GameItem faulty = DirectoryMaster.Item("age_of_agi.gpu0");
+        GpuTestState.SetReal(faulty, compute: 999, power: 31, supply: false);
+        Put((GameGridInventory)a.Row.GetStorage(ServerState.GpuIndex), faulty);
+        Assert(a.Hardware().Power == donorPower, "A donor with a failed extra GPU retains its functioning hardware and power budget.");
         Put(terminal.Input, DirectoryMaster.Item(ServerProduction.RareInputId));
         Cycle(1, terminal, a, b);
         Near(terminal.State().Progress, raw * 1.5, "All recipe attempts share one raw aggregate compute budget per night");

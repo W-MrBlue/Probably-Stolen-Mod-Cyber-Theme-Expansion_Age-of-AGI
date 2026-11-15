@@ -12,6 +12,7 @@ namespace AgeOfAgi.Npcs.Stories
         private static bool enabled;
         private static ModLog log;
         internal static bool Enabled => enabled;
+        internal static event Action<string, int> Completed;
 
         internal static void Enable(ModLog value, params StoryDefinition[] stories)
         {
@@ -59,9 +60,16 @@ namespace AgeOfAgi.Npcs.Stories
 
         private static void Ready()
         {
+            QueueDueVisits();
+        }
+
+        internal static void QueueDueVisits()
+        {
             if (!PlayerStore.HasInstance) return;
             Generate(PlayerStore.Instance.storeClientManager);
         }
+
+        internal static void NotifyCompleted(string id, int day) => Completed?.Invoke(id, day);
 
         private static void Generate(StoreClientManager manager)
         {

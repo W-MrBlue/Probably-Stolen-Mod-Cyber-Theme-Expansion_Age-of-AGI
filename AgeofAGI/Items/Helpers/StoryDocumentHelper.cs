@@ -1,5 +1,5 @@
 using System;
-using AgeOfAgi.Items.Logic.StoryDocuments;
+using AgeOfAgi.Story;
 
 namespace AgeOfAgi.Items.Helpers
 {

@@ -14,6 +14,7 @@ namespace AgeOfAgi.Items.Logic.Server
 {
     internal sealed class ServerProduction
     {
+        internal static event Action<IReadOnlyList<GameItem>> BatchDelivered;
         internal const string StateTag = "AGE_OF_AGI_SERVER_PRODUCTION_STATE";
         // Version-one saved tasks retain their historical recipe/source identities.
         internal const string NormalInputId = ModConstants.ModId + ".btc_normal_unfinish";
@@ -103,6 +104,7 @@ namespace AgeOfAgi.Items.Logic.Server
             string task = intrinsic ? null : AiModelState.GetTaskType(ai);
             string recipe = null;
             string outputItemId = null;
+            string[] additionalOutputs = Array.Empty<string>();
             GameItem source = null;
             GameItem seed = null;
             PlantTrait trait = null;
@@ -129,6 +131,7 @@ namespace AgeOfAgi.Items.Logic.Server
                     recipe = "encrypted_item";
                     work = processing.Work;
                     outputItemId = processing.OutputItemId;
+                    additionalOutputs = processing.AdditionalOutputItemIds;
                 }
                 else if (task == AiTaskTypes.Intrusion && item.identifier == FolderEmptyId)
                 { recipe = "intelligence"; work = definition.IntelligenceWork; }
@@ -148,6 +151,9 @@ namespace AgeOfAgi.Items.Logic.Server
                 state = new ServerProductionState
                 {
                     Version = recipe == "encrypted_item" ? 2 : 1, OutputItemId = outputItemId,
+                    AdditionalOutputItemIds = additionalOutputs.ToArray(),
+                    RequiredSwitchUpgradesMask = recipe == "encrypted_item" && encrypted.TryGet(source.identifier, out var selectedRecipe)
+                        ? selectedRecipe.RequiredSwitchUpgradesMask : 0,
                     RecipeId = recipe, SourceId = source.GetUniqueID(), SourceItemId = source.identifier,
                     Intrinsic = intrinsic, ModelId = ai.GetUniqueID(), TaskType = task, MemoryGb = WorkerMemory,
                     ComputeBonus = WorkerBonus, Durability = WorkerDurability,
@@ -209,7 +215,8 @@ namespace AgeOfAgi.Items.Logic.Server
             if (hardware.MemoryGb < WorkerMemory) return false;
             reason = !intrinsic && AiModelState.GetTaskType(ai) == AiTaskTypes.Biological ? "server_choose_gene" : "server_no_recipe";
             if (!Matches()) return false;
-            if (state.RecipeId == "encrypted_item" && DirectoryMaster.GetFactory<GameItem>(state.OutputItemId) == null)
+            if (state.RecipeId == "encrypted_item" && new[] { state.OutputItemId }.Concat(state.AdditionalOutputItemIds)
+                .Any(id => DirectoryMaster.GetFactory<GameItem>(id) == null))
             { reason = "server_invalid_state"; return false; }
             if (state.RecipeId == "data_extract")
             {
@@ -222,9 +229,12 @@ namespace AgeOfAgi.Items.Logic.Server
                 if (data.Free < state.BatchData) return false;
             }
             reason = "server_network_upgrades_required";
-            if (state.RecipeId == "intelligence" &&
-                (!NetworkSwitchUpgrades.HasUpgrade(network.childItem, NetworkSwitchUpgrades.NetworkAccessUpgrade) ||
-                 !NetworkSwitchUpgrades.HasUpgrade(network.childItem, NetworkSwitchUpgrades.PacketDisguiseUpgrade))) return false;
+            int requiredUpgrades = state.RecipeId == "intelligence"
+                ? (1 << NetworkSwitchUpgrades.NetworkAccessUpgrade) | (1 << NetworkSwitchUpgrades.PacketDisguiseUpgrade)
+                : state.RequiredSwitchUpgradesMask;
+            if (requiredUpgrades != 0 && (!NetworkSwitchUpgrades.IsNetworkSwitch(network.childItem) ||
+                !GeneralHelper.IsItemOwned(network.childItem) ||
+                (NetworkSwitchUpgrades.GetUpgradeMask(network.childItem) & requiredUpgrades) != requiredUpgrades)) return false;
             reason = "server_insufficient_power";
             GameItem power = battery.childItem;
             if (power == null || !GeneralHelper.IsItemOwned(power) || !PowerHelper.CanDrawPowerSource(power, powerPaid ? 0 : RequiredPower(hardware.Power)) ||
@@ -250,9 +260,82 @@ namespace AgeOfAgi.Items.Logic.Server
         {
             if (state == null) return false;
             if (state.RecipeId == "data_extract") return ReadData().Free >= state.BatchData;
-            GameItem probe = CreateProduct();
-            try { PendingOutput = probe; return GraphUtils.CanAccept(output, probe); }
-            finally { PendingOutput = null; probe.Destroy(); }
+            List<GameItem> probes = CreateProducts();
+            try
+            {
+                if (probes.Count == 1) { PendingOutput = probes[0]; return GraphUtils.CanAccept(output, probes[0]); }
+                return PlanProducts(probes, out _);
+            }
+            finally { PendingOutput = null; foreach (var probe in probes) probe.Destroy(); }
+        }
+
+        private List<GameItem> CreateProducts()
+        {
+            var products = new List<GameItem>();
+            try
+            {
+                products.Add(CreateProduct());
+                if (state.RecipeId == "encrypted_item")
+                    foreach (string id in state.AdditionalOutputItemIds) products.Add(DirectoryMaster.Item(id));
+                return products;
+            }
+            catch { foreach (var product in products) product.Destroy(); throw; }
+        }
+
+        private bool PlaceProducts(List<GameItem> products)
+        {
+            if (products.Count > 1)
+            {
+                if (!PlanProducts(products, out var slots)) return false;
+                for (int index = 0; index < products.Count; index++)
+                {
+                    PendingOutput = products[index];
+                    if (slots[index].TryAcceptOnce(products[index].unitCount) != products[index].unitCount) return false;
+                }
+                return true;
+            }
+            foreach (GameItem product in products)
+            {
+                PendingOutput = product;
+                if (!GraphUtils.CanAccept(output, product) || GraphUtils.TryAcceptAll(output, product) != 0) return false;
+            }
+            return true;
+        }
+
+        // Reserve transformed cells without inserting probes or firing inventory callbacks.
+        private bool PlanProducts(List<GameItem> products, out SlotMarker[] result)
+        {
+            var slots = new SlotMarker[products.Count];
+            var reserved = new HashSet<(int X, int Y)>();
+            bool Search(int index)
+            {
+                if (index == products.Count) return true;
+                GameItem product = products[index];
+                PendingOutput = product;
+                for (int flip = 0; flip < 2; flip++)
+                    for (int rotation = 0; rotation < 4; rotation++)
+                        for (int y = 0; y < output.inventoryShape.height; y++)
+                            for (int x = 0; x < output.inventoryShape.width; x++)
+                            {
+                                var shape = new GridShapeBuilder(product.modifiedShape).SetTransform(x, y, flip != 0, rotation);
+                                var cells = new List<(int X, int Y)>();
+                                for (int row = 0; row < shape.globalHeight; row++)
+                                    for (int column = 0; column < shape.globalWidth; column++)
+                                        if (((GridShape)shape).Get(x + column, y + row) != 0) cells.Add((x + column, y + row));
+                                if (cells.Any(reserved.Contains)) continue;
+                                SlotMarker slot = output.TryInventorySlot(product, shape);
+                                if (slot == null || !slot.IsValid()) continue;
+                                slots[index] = slot;
+                                foreach (var cell in cells) reserved.Add(cell);
+                                if (Search(index + 1)) return true;
+                                foreach (var cell in cells) reserved.Remove(cell);
+                                PendingOutput = product;
+                            }
+                return false;
+            }
+            bool fits = Search(0);
+            result = slots;
+            return fits;
         }
 
         internal bool HasShortExtractionBatch()
@@ -295,7 +378,7 @@ namespace AgeOfAgi.Items.Logic.Server
 
         private void RunStep()
         {
-            GameItem product = null;
+            List<GameItem> batch = null;
             bool committed = false;
             try
             {
@@ -322,19 +405,18 @@ namespace AgeOfAgi.Items.Logic.Server
                 if (seed != null) { inputs.Add(seed); recipe.AddTool(seed.name, item => ReferenceEquals(item, seed)); }
                 if (completing)
                 {
-                    product = CreateProduct();
+                    batch = CreateProducts();
                     recipe.AddMaterial(source.name, 1, item => ReferenceEquals(item, source))
-                        .SetCraftingFunc((_, _) => new List<GameItem> { product });
-                    PendingOutput = product;
-                    if (!GraphUtils.CanAccept(output, product) || GraphUtils.TryAcceptAll(output, product) != 0) return;
+                        .SetCraftingFunc((_, _) => batch);
+                    if (!PlaceProducts(batch)) return;
                 }
                 else recipe.AddTool(source.name, item => ReferenceEquals(item, source));
                 if (!ReferenceEquals(Worker, ai) || !ReferenceEquals(battery.childItem, power) ||
                     !ReferenceEquals(network.childItem, installedSwitch) || source.unitCount != sourceCount ||
                     !Matches() || !Conditions(out var currentHardware, out _) || !hardware.Matches(currentHardware) ||
-                    (completing && !ReferenceEquals(product.parentInventory, output)) || !recipe.CanCraft(inputs)) return;
+                    (completing && batch.Any(product => !ReferenceEquals(product.parentInventory, output))) || !recipe.CanCraft(inputs)) return;
                 List<GameItem> products = recipe.Craft(inputs);
-                if (completing && !products.Contains(product)) return;
+                if (completing && batch.Any(product => !products.Contains(product))) return;
                 committed = true;
                 workRemaining = Math.Max(0, workRemaining - workUsed);
                 powerPaid = true;
@@ -346,12 +428,13 @@ namespace AgeOfAgi.Items.Logic.Server
                 }
                 else { state.Progress = next; state.WorkNights++; }
                 Save();
+                if (completing) BatchDelivered?.Invoke(batch);
                 PowerHelper.UpdateEnergyCreditSprite(power);
             }
             finally
             {
                 PendingOutput = null;
-                if (!committed) product?.Destroy();
+                if (!committed && batch != null) foreach (var product in batch) product.Destroy();
             }
         }
 

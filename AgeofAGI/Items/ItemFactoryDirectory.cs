@@ -66,15 +66,17 @@ namespace AgeOfAgi.Items
             directory.RegisterDistributedTerminal();
             directory.RegisterBrainServer();
             directory.RegisterNetworkSwitch();
+            directory.RegisterAccessCards();
             directory.RegisterElectronicMaterials();
             directory.RegisterDataItems();
             directory.RegisterSigns();
             directory.RegisterElectronicTools();
             directory.RegisterElectronicStorage();
-            if (directory.initializers.ContainsKey(Logic.StoryDocuments.QuorraDocuments.WantedItemId))
-                directory.Add(Logic.StoryDocuments.QuorraDocuments.WantedItemId, StoryDocumentHelper.InitWanted);
-            if (directory.initializers.ContainsKey(Logic.StoryDocuments.QuorraDocuments.PhoneCardItemId))
-                directory.Add(Logic.StoryDocuments.QuorraDocuments.PhoneCardItemId, StoryDocumentHelper.InitPhoneCard);
+            directory.RegisterStoryItems();
+            if (directory.initializers.ContainsKey(global::AgeOfAgi.Story.QuorraDocuments.WantedItemId))
+                directory.Add(global::AgeOfAgi.Story.QuorraDocuments.WantedItemId, StoryDocumentHelper.InitWanted);
+            if (directory.initializers.ContainsKey(global::AgeOfAgi.Story.QuorraDocuments.PhoneCardItemId))
+                directory.Add(global::AgeOfAgi.Story.QuorraDocuments.PhoneCardItemId, StoryDocumentHelper.InitPhoneCard);
 
             var factories = new Dictionary<string, Func<GameItem>>(StringComparer.Ordinal);
             foreach (ItemDefinition definition in definitions)
@@ -99,6 +101,14 @@ namespace AgeOfAgi.Items
         {
             foreach (ItemDefinition item in OfKind("electronic_sign"))
                 Add(item.ItemId, ElectronicsSignHelper.Init);
+        }
+
+        private void RegisterStoryItems()
+        {
+            if (OfKind("story_item").Length == 0) return;
+            var encrypted = encryptedCatalog ?? EncryptedItemCatalog.Load();
+            foreach (var definition in StoryItemCatalog.Load(definitions, encrypted))
+                Add(definition.ItemId, (item, audio) => MainlineItemHelper.Init(item, audio, definition));
         }
 
         private void RegisterElectronicTools()
@@ -319,6 +329,12 @@ namespace AgeOfAgi.Items
                 int index = NetworkSwitchUpgrades.ModuleIndex(item.ItemId);
                 Add(item.ItemId, (instance, audio) => NetworkSwitchHelper.InitModule(instance, index, audio));
             }
+        }
+
+        private void RegisterAccessCards()
+        {
+            if (initializers.ContainsKey(AccessCardHelper.ItemId))
+                Add(AccessCardHelper.ItemId, AccessCardHelper.Init);
         }
 
         private void RegisterElectronicMaterials()

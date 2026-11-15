@@ -58,6 +58,12 @@ namespace AgeOfAgi.Npcs
             }
         }
 
+        internal static EventSpec[] GetAvailableInformation()
+        {
+            if (!Ready || !PlayerStore.HasInstance) return Array.Empty<EventSpec>();
+            return specs.Where(spec => !StoreStation.Instance.storeEventManager.IsEventOnCooldown(spec.Id)).ToArray();
+        }
+
         internal static StoreEvent CreateEvent(EventSpec spec)
         {
             var storeEvent = new StoreEvent
@@ -113,7 +119,7 @@ namespace AgeOfAgi.Npcs
                     StoreEventActionDict.actions.Remove(spec.ActionId);
         }
 
-        private static string Text(string key) => ModHelper.GetLocalized(ModConstants.ModId, key);
+        private static string Text(string key, params object[] args) => ModHelper.GetLocalized(ModConstants.ModId, key, args);
 
         internal sealed class Modifier
         {

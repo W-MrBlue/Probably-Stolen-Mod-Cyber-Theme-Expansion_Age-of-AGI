@@ -24,6 +24,7 @@ internal static class ElectronicStorageChecks
             CheckRestore();
             CheckPackingFailure(directory);
             CheckConfiguredStock(definitions);
+            CheckSupplierPackages(definitions);
             CheckJackson();
         }
         finally
@@ -41,11 +42,14 @@ internal static class ElectronicStorageChecks
 
     private static void CheckDiskBox()
     {
+        int discarded = DirectoryMaster.FactoryChildrenDiscarded;
         GameItem box = DirectoryMaster.Item(ElectronicStorageRuntime.DiskBoxId);
         GameGridInventory inventory = Inventory(box);
         var contents = inventory.childItems;
         Assert(contents.Count > 0 && contents.All(item => item.identifier == ElectronicStorageRuntime.EmptyDiskId && item.unitCount == 1),
             "New disk packages contain real blank disk instances.");
+        Assert(DirectoryMaster.FactoryChildrenDiscarded == discarded,
+            "Pack after native factory-child cleanup without creating and discarding a temporary set of disks.");
         Assert(contents.Distinct().Count() == contents.Count && box.shortDescription == "" && box.lateUnitValue == 0,
             "No placeholder contents, descriptions or duplicate derived content values.");
         Assert(box.GetBaseValue() == box.unitValue + contents.Sum(item => item.GetCurrentValue()),
@@ -139,6 +143,57 @@ internal static class ElectronicStorageChecks
         Assert(offers.Count == 2 && offers.All(offer => offer.ItemId == ElectronicStorageRuntime.DiskBoxId) &&
             catalog.GiftItems().Count == 3 && catalog.GiftItems().All(offer => offer.ItemId == ElectronicStorageRuntime.EmptyDiskId),
             "Independent stock quantities can offer packages while retaining loose disks in gifts.");
+    }
+
+    private static void CheckSupplierPackages(IReadOnlyList<ItemDefinition> definitions)
+    {
+        const string csv = "section,itemIds,count,chance,dataAmount,minimumProductionSpeed,memoryGb,computeBonus,durability,trainingWork,trainingData\n" +
+            "gifts,age_of_agi.disk_box,1,100,-1,0,0,0,0,0,0\nstock,age_of_agi.disk_box,1,100,-1,0,0,0,0,0,0\n";
+        var catalog = NightShiftCatalog.Parse(csv, definitions);
+        var supplier = new WeeklyElectronicsSupplier(NightShiftClient.ClientId, NightShiftClient.UpgradeId,
+            "fixture_package_portrait", "fixture_package_state", "night_shift", "fixture_portrait");
+        supplier.Configure(catalog, null);
+        PlayerStore.Instance = new PlayerStore();
+        EmporiumEntry.Instance = new EmporiumEntry();
+        PlayerStore.Instance.UnlockedServices.Add(NightShiftClient.UpgradeId);
+        ClientDialogueCatalog.Configure();
+        try
+        {
+            supplier.Unlock();
+            GameItem gift = EmporiumEntry.Instance.GetAllItems().Single();
+            Assert(GeneralHelper.IsItemOwned(gift), "The gifted package belongs to the player.");
+            AssertPacked(gift);
+            var client = supplier.Create(StoreStation.Instance.dayCounter, catalog.Roll(31, 0), debug: true);
+            PlayerStore.Instance.currentClientInstance = new StoreClientInstance { Client = client };
+            var tail = client.mainDialogue;
+            while (tail.nextDialogue != null) tail = tail.nextDialogue;
+            tail.ExecuteEndAction();
+            GameItem stock = EmporiumEntry.Instance.frontInvinvElement.childItems.Single();
+            Assert(!GeneralHelper.IsItemOwned(stock), "The sale package stays unpurchased merchandise.");
+            AssertPacked(stock);
+            var taken = Inventory(gift).childItems[0];
+            Inventory(gift).Remove(taken);
+            int remaining = Inventory(gift).childItems.Count;
+            supplier.DeliverGifts();
+            tail.ExecuteEndAction();
+            Assert(Inventory(gift).childItems.Count == remaining && EmporiumEntry.Instance.GetAllItems().Count == 2,
+                "Gift retries and repeated stock dialogue never refill used packages or duplicate offers.");
+        }
+        finally
+        {
+            supplier.Shutdown();
+            ClientDialogueCatalog.Shutdown();
+        }
+    }
+
+    private static void AssertPacked(GameItem box)
+    {
+        var inventory = Inventory(box);
+        int occupied = inventory.childItems.Sum(disk => Enumerable.Range(0, disk.modifiedShape.width)
+            .Sum(x => Enumerable.Range(0, disk.modifiedShape.height).Count(y => disk.modifiedShape.GetLocal(x, y) != 0)));
+        Assert(inventory.childItems.All(disk => disk.identifier == ElectronicStorageRuntime.EmptyDiskId) &&
+            occupied == inventory.inventoryShape.width * inventory.inventoryShape.height,
+            "Gifted and sold packages fill their entire native grid with real blank disks.");
     }
 
     private static void CheckJackson()

@@ -4,7 +4,7 @@ using System.Linq;
 using AgeOfAgi;
 using AgeOfAgi.Items;
 using AgeOfAgi.Items.Helpers;
-using AgeOfAgi.Items.Logic.StoryDocuments;
+using AgeOfAgi.Story;
 using AgeOfAgi.Npcs;
 using AgeOfAgi.Npcs.Stories;
 using UnityEngine;
@@ -54,18 +54,19 @@ internal static class StoryClientChecks
             Sprite reused = null; QuorraPortraitPatch.Prefix(QuorraStoryClient.SpriteId, ref reused);
             Assert(ReferenceEquals(portrait, reused) && QuorraPortraitPatch.Prefix("mentor", ref reused), "Cache only the mod portrait.");
             StoreStation.Instance.dayCounter = 41;
+            Mainline.Mark("scavenger");
             ModHook.RaiseUpgradeUnlocked("unrelated"); ModHook.RaiseStoryGenerate(PlayerStore.Instance.storeClientManager);
             Assert(PlayerStore.Instance.storeClientManager.clientStack.Count == 0, "Unrelated upgrade cannot trigger arrival.");
             ModHook.RaiseUpgradeUnlocked(ElectronicsTrader.UpgradeId); ModHook.RaiseStoryGenerate(PlayerStore.Instance.storeClientManager);
             Assert(PlayerStore.Instance.storeClientManager.clientStack.Count == 0, "Do not arrive on purchase day.");
-            StoreStation.Instance.dayCounter++;
+            StoreStation.Instance.dayCounter += 13;
             ModHook.RaiseUpgradeUnlocked(ElectronicsTrader.UpgradeId);
             var prior = new StoreClient { identifier = "prior" };
             PlayerStore.Instance.storeClientManager.clientStack.Add(prior);
             ModHook.RaiseStoryGenerate(PlayerStore.Instance.storeClientManager); ModHook.RaiseStoryGenerate(PlayerStore.Instance.storeClientManager);
             var queue = PlayerStore.Instance.storeClientManager.clientStack;
-            Assert(queue.Count == 2 && queue[1] == prior && StoryDirector.Read(QuorraStoryClient.ClientId).TriggerDay == 41,
-                "Queue once on the next day, with priority; repeated unlock cannot reset the date.");
+            Assert(queue.Count == 2 && queue[1] == prior && StoryDirector.Read(QuorraStoryClient.ClientId).TriggerDay == 53,
+                "Queue on story day 13, with priority; repeated unlock cannot reset the epoch.");
             StoreClient girl = queue[0]; queue.RemoveAt(0); Activate(girl);
             Assert(!girl.dismissable && girl.nonShootable && girl.clientFaction == "FACTION_LOWER_LEVEL", "Use a safe dialogue-only citizen visit.");
             Dialogue hide = Play(girl.mainDialogue);
@@ -75,7 +76,7 @@ internal static class StoryClientChecks
                 "Selecting the response commits the hiding reply without starting the blackout early.");
             seen.Clear();
             Dialogue police = Play(hide.choices[0].Item2.nextDialogue);
-            Assert(StoreUIManager.Instance.Blackouts == 1 && girl.displayName == "fixture_officer" && police.choices.Count == 2,
+            Assert(StoreUIManager.Instance.Blackouts == 1 && girl.displayName == "fixture_officer" && police.choices.Count == 1,
                 "Shelter cuts through one blackout to the officer and report choices.");
             Assert(seen.Take(3).SequenceEqual(new[] { "fixture_hide_a", "fixture_hide_b", "fixture_hide_c" }) &&
                 seen[3] == "fixture_officer_search_a", "All three reply bubbles finish before the officer arrival and dialogue.");
@@ -101,19 +102,22 @@ internal static class StoryClientChecks
             Assert(girl.displayName == "fixture_officer" && girl.spriteName == "native_officer",
                 "A resumed officer visit uses the officer identity before the native arrival animation starts.");
             police = Play(girl.mainDialogue);
-            Assert(police.choices.Count == 2 && girl.displayName == "fixture_officer" && PlayerStore.Instance.FindAllItem().Count == 0,
+            Assert(police.choices.Count == 1 && girl.displayName == "fixture_officer" && PlayerStore.Instance.FindAllItem().Count == 0,
                 "Load resumes the officer decision without duplicating its previously delivered document.");
             seen.Clear();
-            Dialogue doubt = Choose(police, 1);
+            Dialogue doubt = Choose(police, 0);
             Assert(seen[0] == "... ..." && seen[1] == "fixture_officer_doubt_a",
                 "The officer's authored pause is displayed once as one bubble before the follow-up question.");
             var server = new GameItem { Id = "age_of_agi.serverbox", Owned = true };
             var illegal = new GameItem { Id = "fixture_illegal", Owned = true }; illegal.EnableTag("CONTRABAND_ITEM_TAG");
             GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, server); GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, illegal);
-            seen.Clear(); Choose(doubt, 1);
+            seen.Clear(); Choose(doubt, 0);
             StoryState state = StoryDirector.Read(QuorraStoryClient.ClientId);
-            Assert(state.Outcome == "protected" && state.Has("contact_received") && state.CompletedDay == 42 &&
+            Assert(state.Outcome == "protected" && state.Has("contact_received") && state.CompletedDay == 54 &&
                 seen.Contains("fixture_contraband_a") && seen.Contains("fixture_server_a"), "Protection records contact and conditional shop lines.");
+            Assert(Mainline.Read().Days["first_visit"] == 54 && MainlinePhone.CallKey(false) == "identity_first" &&
+                PlayerStore.Instance.PhoneClientDict[MainlinePhone.QuorraNumber].phoneState == StorePhoneClient.PhoneState.Regular,
+                "Completing the protection scene immediately registers a callable Quorra contact without reopening or advancing the day.");
             GameItem phone = PlayerStore.Instance.FindAllItem().Single(item => item.identifier == QuorraDocuments.PhoneCardItemId);
             var front = EmporiumEntry.Instance.frontInvinvElement;
             Assert(phone.parentInventory == front && phone.modifiedShape.minX == (front.Width - 2) / 2 && phone.modifiedShape.minY == front.Height - 1 &&
@@ -148,29 +152,12 @@ internal static class StoryClientChecks
                 "Reopening or retrying never duplicates an awarded phone card.");
             PlayerStore.Instance.storeClientManager.clientStack.Clear(); ModHook.RaiseStoryGenerate(PlayerStore.Instance.storeClientManager);
             Assert(PlayerStore.Instance.storeClientManager.clientStack.Count == 0, "Completed stories do not return naturally.");
-            foreach (bool denyFirst in new[] { false, true })
-            {
-                ResetScene(); girl = QuorraStoryClient.Create(); Activate(girl);
-                police = Choose(Play(girl.mainDialogue), 0); if (denyFirst) police = Choose(police, 1);
-                Choose(police, 0); state = StoryDirector.Read(QuorraStoryClient.ClientId);
-                Assert(state.Outcome == "arrested" && state.Has("reported") && !state.Has("contact_received") &&
-                    !state.Has("phone_card_pending") && !PlayerStore.Instance.FindAllItem().Any(item => item.identifier == QuorraDocuments.PhoneCardItemId) &&
-                    StoreUIManager.Instance.ArrestFinishes == 1 && StoreUIManager.Instance.secGameObject.Snaps == 1 &&
-                    StoreUIManager.Instance.secGameObject2.Snaps == 1 && PlayerStore.Instance.ClientFlags == 0,
-                    "Both report routes use two officers and native arrest cleanup without contact or leaked flags.");
-            }
-            ResetScene();
-            StoryDirector.Save(QuorraStoryClient.ClientId, new StoryState { TriggerDay = 40, Node = "arrest_warning" });
-            ModHook.RaiseStoryGenerate(PlayerStore.Instance.storeClientManager);
-            girl = PlayerStore.Instance.storeClientManager.clientStack[0]; Activate(girl); Play(girl.mainDialogue);
-            Assert(StoryDirector.Read(QuorraStoryClient.ClientId).Outcome == "arrested" && StoreUIManager.Instance.secGameObject.Snaps == 1,
-                "Reload in the arrest warning reconstructs both actors and completes the saved route.");
             ResetScene();
             foreach (var inv in Inventories()) inv.overrideLockInsert = true;
             girl = QuorraStoryClient.Create(); Activate(girl); police = Choose(Play(girl.mainDialogue), 0);
             Assert(!StoryDirector.Read(QuorraStoryClient.ClientId).Has("wanted_delivered"), "Full storage cannot claim delivery success.");
             EmporiumEntry.Instance.invElement.overrideLockInsert = false; QuorraDocuments.DeliverPending();
-            seen.Clear(); Choose(Choose(police, 1), 1);
+            seen.Clear(); Choose(Choose(police, 0), 0);
             Assert(StoryDirector.Read(QuorraStoryClient.ClientId).Has("wanted_delivered") &&
                 !seen.Contains("fixture_contraband_a") && !seen.Contains("fixture_server_a") && seen.Contains("fixture_card_a"),
                 "Retry survives writes from an active session; an empty shop skips optional claims and still receives contact.");
@@ -191,7 +178,7 @@ internal static class StoryClientChecks
             PlayerStore.ForbidLazyCreation = false; lifecycle.OnDisable(); PlayerStore.Instance = null; SpriteDict.Instance = null;
             ModHelper.Translations.Clear(); ModHelper.Locale = "en";
         }
-        Console.WriteLine("PASS: next-day story, arrest/protection routes, supplied document images, 2x2 notice/2x1 phone card, separate detail panels, pending delivery/reload and lifecycle guards.");
+        Console.WriteLine("PASS: relative-day story, shelter-only protection route, supplied document images, 2x2 notice/2x1 phone card, separate detail panels, pending delivery/reload and lifecycle guards.");
     }
 
     private static void CheckPendingPhoneReload()
@@ -199,9 +186,9 @@ internal static class StoryClientChecks
         ResetScene();
         var girl = QuorraStoryClient.Create(); Activate(girl);
         Dialogue police = Choose(Play(girl.mainDialogue), 0);
-        Dialogue doubt = Choose(police, 1);
+        Dialogue doubt = Choose(police, 0);
         foreach (var inv in Inventories()) inv.overrideLockInsert = true;
-        Choose(doubt, 1);
+        Choose(doubt, 0);
         StoryState state = StoryDirector.Read(QuorraStoryClient.ClientId);
         Assert(state.Outcome == "protected" && state.Has("contact_received") && state.Has("phone_card_pending") &&
             !state.Has("phone_card_delivered") && !AudioManager.Instance.Played.Contains("carton_card_drop"),
@@ -226,7 +213,7 @@ internal static class StoryClientChecks
         front.TryInventorySlot(obstruction, position).TryAcceptOnce();
         var girl = QuorraStoryClient.Create(); Activate(girl);
         Dialogue police = Choose(Play(girl.mainDialogue), 0);
-        Choose(Choose(police, 1), 1);
+        Choose(Choose(police, 0), 0);
         var card = front.childItems.Single(item => item.identifier == QuorraDocuments.PhoneCardItemId);
         Assert(StoryDirector.Read(QuorraStoryClient.ClientId).Has("phone_card_delivered") &&
             card.modifiedShape.minX == (front.Width - 2) / 2 + 1 && card.modifiedShape.minY == front.Height - 1 &&
@@ -274,7 +261,7 @@ internal static class StoryClientChecks
         PlayerStore.Instance = new PlayerStore(); EmporiumEntry.Instance = new EmporiumEntry(); StoreUIManager.Instance = new StoreUIManager();
         AudioManager.Instance.Played.Clear();
         SpriteDict.Instance = new SpriteDict(); SpriteDict.Instance.spriteDictionary.Add("mentor", new Sprite { pixelsPerUnit = 80 });
-        StoreStation.Instance.dayCounter = 42; ModHelper.Locale = "en";
+        StoreStation.Instance.dayCounter = 54; ModHelper.Locale = "en";
     }
     private static void Activate(StoreClient client) => PlayerStore.Instance.currentClientInstance = new StoreClientInstance { Client = client };
     private static Dialogue Play(Dialogue head, bool started = false)

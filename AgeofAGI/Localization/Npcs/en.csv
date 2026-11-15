@@ -126,38 +126,43 @@ quorra_choice_deny,I don't know
 quorra_choice_deny_again,I really haven't seen her
 
 # Electronics market event clients
+event_crypto_boom_information,I have some inside information;The market will change in {0} days;{2};The boom will last {1} days;Now is your chance to stock up;I wrote the date down for you.
+event_astar_breakthrough_information,I have news from Astar;They will announce their research progress in {0} days;{2};The market reaction will last {1} days;Believe their AGI claims or don't, but keep an eye on the business opportunity;I wrote down the date for you.
+event_electronics_surge_information,Someone has been quietly buying up electronics;In {0} days, you will see why;{2};The price surge will last {1} days;Keep some stock ready and you might turn a profit;The date is on this slip.
+event_crypto_crash_information,If you are holding crypto, watch your step;The market will turn in {0} days;{2};The panic will last {1} days;What you do with that information is up to you;I wrote down the date.
+event_ai_fear_information,Those rumors about augs are getting out of hand;The market will feel it in {0} days;{2};The disruption will last {1} days;Anyone trading electronics should prepare;The date is on this slip.
 age_of_agi.crypto_boom_fan_name,Crypto Enthusiast
-age_of_agi.crypto_boom_fan_greeting,This has to be the biggest rally in history;Buy a little more today and I will be moving to the upper level tomorrow;I will take every BTC you have.
+crypto_boom_fan_greeting,This has to be the biggest rally in history;Buy a little more today and I will be moving to the upper level tomorrow;I will take every BTC you have.
 age_of_agi.crypto_boom_secondhand_name,Secondhand Speculator
-age_of_agi.crypto_boom_secondhand_greeting,This crypto craze is something else, huh?;Maybe I can make a fortune from it;Show me your Bitcoin and GPUs.
+crypto_boom_secondhand_greeting,This crypto craze is something else, huh?;Maybe I can make a fortune from it;Show me your Bitcoin and GPUs.
 age_of_agi.crypto_boom_upper_name,Idle Upper-Level Investor
-age_of_agi.crypto_boom_upper_greeting,I told everyone the crypto market would soar;My family never believed me;This time I will prove I was right;Bring out your GPUs and BTC;I will invest in everything you have.
+crypto_boom_upper_greeting,I told everyone the crypto market would soar;My family never believed me;This time I will prove I was right;Bring out your GPUs and BTC;I will invest in everything you have.
 
 age_of_agi.astar_breakthrough_fan_name,Astar Devotee
-age_of_agi.astar_breakthrough_fan_greeting,Did you see the news?;Astar has made another breakthrough;At this rate, AGI will be here within two years;Then everyone will finally have a good life;I want to do my part too;I will take GPUs, memory, data containers, all of it.
+astar_breakthrough_fan_greeting,Did you see the news?;Astar has made another breakthrough;At this rate, AGI will be here within two years;Then everyone will finally have a good life;I want to do my part too;I will take GPUs, memory, data containers, all of it.
 age_of_agi.astar_breakthrough_investor_name,Cautious Investor
-age_of_agi.astar_breakthrough_investor_greeting,Astar is boasting about AGI again;I do not believe a word of it, but there is real money to be made;GPUs, memory, data containers—I will increase my investment in everything that went up.
+astar_breakthrough_investor_greeting,Astar is boasting about AGI again;I do not believe a word of it, but there is real money to be made;GPUs, memory, data containers—I will increase my investment in everything that went up.
 age_of_agi.astar_breakthrough_desperate_name,Desperate Lower-Level Resident
-age_of_agi.astar_breakthrough_desperate_greeting,What the hell is Astar doing? Do they want to destroy humanity?;The human-like augs were bad enough, and now they want general intelligence;If it can do everything, what are people even for?;...;I already lost my job;I hope Astar is telling the truth this time;I have to follow the crowd if I want to eat.
+astar_breakthrough_desperate_greeting,What the hell is Astar doing? Do they want to destroy humanity?;The human-like augs were bad enough, and now they want general intelligence;If it can do everything, what are people even for?;...;I already lost my job;I hope Astar is telling the truth this time;I have to follow the crowd if I want to eat.
 
 age_of_agi.electronics_surge_enthusiast_name,Electronics Hobbyist
-age_of_agi.electronics_surge_enthusiast_greeting,Life in the lower levels is miserable;Without my collection, there would be nothing to look forward to;Do you have any unusual electronics?;I do not have much money, but I will buy whatever catches my eye.
+electronics_surge_enthusiast_greeting,Life in the lower levels is miserable;Without my collection, there would be nothing to look forward to;Do you have any unusual electronics?;I do not have much money, but I will buy whatever catches my eye.
 age_of_agi.electronics_surge_repair_owner_name,Repair Shop Owner
-age_of_agi.electronics_surge_repair_owner_greeting,This price surge came at a suspicious time;Someone bought up entire crates of repair parts just days ago;Now I cannot find a single working circuit board;I cannot leave my customers' devices sitting here forever;Sell me any electronic parts or old hardware you have;I will repair what I can and strip the rest.
+electronics_surge_repair_owner_greeting,This price surge came at a suspicious time;Someone bought up entire crates of repair parts just days ago;Now I cannot find a single working circuit board;I cannot leave my customers' devices sitting here forever;Sell me any electronic parts or old hardware you have;I will repair what I can and strip the rest.
 age_of_agi.electronics_surge_hoarder_name,Upper-Level Electronics Hoarder
-age_of_agi.electronics_surge_hoarder_greeting,While you were hesitating, I already ordered the next batch;Do not tell me this is an abnormal market;If it sells, rising prices are an opportunity;People in the lower levels only see today's price;I am looking at next week;Show me your electronics;If the price is right, I will take the lot.
+electronics_surge_hoarder_greeting,While you were hesitating, I already ordered the next batch;Do not tell me this is an abnormal market;If it sells, rising prices are an opportunity;People in the lower levels only see today's price;I am looking at next week;Show me your electronics;If the price is right, I will take the lot.
 
 age_of_agi.crypto_crash_desperate_name,Desperate Crypto Investor
-age_of_agi.crypto_crash_desperate_greeting,It is over. Everything is gone;How could they do this?;They promised I would make money;These BTC are all I have left;Will you buy them?;If you take them all, I will buy some food here too.
+crypto_crash_desperate_greeting,It is over. Everything is gone;How could they do this?;They promised I would make money;These BTC are all I have left;Will you buy them?;If you take them all, I will buy some food here too.
 age_of_agi.crypto_crash_angry_upper_name,Angry Crypto Investor
-age_of_agi.crypto_crash_angry_upper_greeting,What a terrible investment;That crook kept telling me how good the market looked;He just wanted to trap me and cash out himself;I have no use for these worthless coins now;Buy the whole lot and I will give you a discount.
+crypto_crash_angry_upper_greeting,What a terrible investment;That crook kept telling me how good the market looked;He just wanted to trap me and cash out himself;I have no use for these worthless coins now;Buy the whole lot and I will give you a discount.
 
 age_of_agi.ai_fear_angry_lower_name,Angry Lower-Level Resident
-age_of_agi.ai_fear_angry_lower_greeting,What the hell is Security doing?;I am afraid an aug will grab and assimilate me in the street;And the authorities still allow AI research?;They are courting disaster;I feel dirty just keeping these things;Take whatever you want.
+ai_fear_angry_lower_greeting,What the hell is Security doing?;I am afraid an aug will grab and assimilate me in the street;And the authorities still allow AI research?;They are courting disaster;I feel dirty just keeping these things;Take whatever you want.
 age_of_agi.ai_fear_data_merchant_name,Data Merchant
-age_of_agi.ai_fear_data_merchant_greeting,Someone is stirring up panic again, linking augs to intelligent AI;Now I am stuck with all this data;See if there is anything you need.
+ai_fear_data_merchant_greeting,Someone is stirring up panic again, linking augs to intelligent AI;Now I am stuck with all this data;See if there is anything you need.
 age_of_agi.ai_fear_astar_researcher_name,Astar Researcher
-age_of_agi.ai_fear_astar_researcher_greeting,The lower levels are so ignorant;Anyone with even a basic education knows augs and autonomous AI are completely different;Our company had to delay product development over this nonsense;Anyway, I no longer need this stock;Buy the whole lot and I will give you a discount.
+ai_fear_astar_researcher_greeting,The lower levels are so ignorant;Anyone with even a basic education knows augs and autonomous AI are completely different;Our company had to delay product development over this nonsense;Anyway, I no longer need this stock;Buy the whole lot and I will give you a discount.
 
 # Shared buyer budget and GPU inspection responses
 electronics_buyer_available_credits,I currently have {0} credits available.
@@ -183,3 +188,136 @@ data_engineer_advanced_greeting,A recent project needs a large amount of data;My
 
 cloud_provider_name,Cloud Service Provider
 cloud_provider_greeting,Our new AI product needs a large amount of data. I will buy all the data you have;My budget is {0} credits.;I also brought two empty data containers for sale.
+
+ml_identity_first_0,......
+ml_identity_first_1,Hello? Is anyone there?
+ml_identity_first_2,Oh, it's you. I was wondering who it was...... What's up?
+ml_identity_first_3,Why is Security chasing you? They even printed a wanted notice just for you.
+ml_identity_first_4,Seriously? Which photo did they use? Please tell me it wasn't my ID photo......
+ml_identity_first_5,Don't change the subject. I deserve an explanation, don't I?
+ml_identity_first_6,All right. Did you see those leaks about Astar?;That was all me. Believe it?
+ml_identity_first_7,???
+ml_identity_first_8,I've had a problem with Astar for a long time. I happen to know a thing or two about this stuff, so I thought I'd embarrass them a little.
+ml_identity_first_9,Are you serious?
+ml_identity_first_10,Why would I lie? Help me get settled in the lower levels and maybe I can teach you something.;Think about it, shopkeeper?
+ml_supplies_0,How do you people even live down here?;The food, the water...... And that awful toothpaste and those towels......;You know the worst part? Even money can't buy anything decent. I brought some before coming down here, but there's nowhere to spend it.;What are you staring at? Is there something on my face?
+ml_supplies_1,You sound less like a fugitive and more like a princess stranded in the lower levels after her family lost its fortune.
+ml_supplies_2,Who are you calling a princess!;......Forget it. That's not why I'm here. Have you got anything decent? Your shop seems to have better taste than the others.
+ml_guide_0,Looks like you're getting into AI training?;I've got a specialized guide. You won't find this on the open market.;Consider it a thank-you for helping me.
+ml_identity_second_0,What's up? Something you don't understand in the guide?
+ml_identity_second_1,You work for Astar?
+ml_identity_second_2,Oh, I forgot my name was in there. Oops!;All right. I was going to tell you anyway, but last time you called and demanded an explanation so seriously, I couldn't resist......a little joke?;My real identity isn't that far from what I told you, is it?
+ml_identity_second_3,So you're an Astar employee who stole the files, leaked them herself, then ran away to the lower levels?
+ml_identity_second_4,Uh......more or less. There may be something important I need your help with later, so I thought I should come clean. Keep helping me and I might tell you a few things about Astar. Deal?
+ml_identity_second_5,Deal. But don't pull that again.
+ml_investigation_open_0,Hey, did you see that news story?
+ml_investigation_open_1,I did. What about it?
+ml_investigation_open_2,I think that report might be connected to my research group.
+ml_investigation_identity_0,You work for Astar?
+ml_investigation_identity_1,You really didn't read the guide, did you? My name is right there on the first page.;Let me introduce myself properly.
+ml_investigation_identity_2,ISO Research Group......;So
+ml_investigation_main_0,You mean the employee who poisoned someone and disappeared?
+ml_investigation_main_1,More or less. The thing is, there was never a poisoning in my research group. But someone from our group really did disappear one day.
+ml_investigation_main_2,You're saying that former employee wasn't telling the truth?
+ml_investigation_main_3,Yes. More precisely, I think Astar paid him to use this poisoning story to cover up......or explain those rumors about their computing cluster going offline.
+ml_investigation_main_4,The 0Day outage? This really has something to do with 0Day?
+ml_investigation_main_5,There's not much I can tell you yet. But I can promise you 0Day wasn't what Astar says it was.;I know you're just trying to run a business. I shouldn't be dragging you into this.;But you're the only person I can trust down here, and I need your help. I brought some files out of Astar. Everything happened too fast to decrypt them.
+ml_investigation_main_6,Your shop is a perfect cover. If you can crack those files, we might find a crucial lead.
+ml_investigation_equipment_0,Here. You might need these.
+ml_investigation_end_0,Cracking files like these may take some......unconventional methods. Call me as soon as you find anything useful.
+ml_quorra_report_0,Got it done?
+ml_quorra_report_1,Yes.
+ml_quorra_report_2,Good. I'll come by tomorrow.
+ml_quorra_progress_0,Got it done?
+ml_quorra_progress_1,Not yet.
+ml_quorra_progress_2,Keep at it. Let me know when you make progress.
+ml_mentor_delivery_question,So, what did you find in the decrypted files?
+ml_mentor_show_documents,Take a look for yourself.
+ml_mentor_read_documents,......
+ml_mentor_0,How could they......I suspected they'd kept him for some reason, but I never thought their original plan was to throw him in prison.;Something's wrong. He would never beg to stay, or......
+ml_mentor_1,You know him well?
+ml_mentor_2,......;He was my mentor.
+ml_mentor_3,So you've been investigating what happened to him all this time?
+ml_mentor_4,You could say that.;I worked with him for a long time. He was an outstanding researcher. The best I've ever known, honestly.;But he was stubborn, too. Once he decided he was right, he could barely listen to anyone else.
+ml_mentor_5,Sounds like you had your disagreements.
+ml_mentor_6,Nobody's perfect. He made mistakes, and I......
+ml_mentor_7,You mean the poisoning?
+ml_mentor_8,No……that's not what I meant. He wouldn't do that. It's just......;……Sorry. I need some time to take this in.
+ml_y_first_0,Hello, shopkeeper.;I noticed you run some computing operations.;Including a few illegal ones……;Don't worry. I'm not here to report you or blackmail you. Quite the opposite. I'd like to discuss a deal.
+ml_y_first_1,What kind of deal?
+ml_y_first_2,I have some data that needs processing. I'd rather not use a legitimate commercial computing platform.;I hear you offer computing services?
+ml_y_first_3,What do you need processed?
+ml_y_first_4,Some business records. Nothing dangerous, I assure you.;Follow the requirements and hand over the results. As for who the client is, I'm sure you have no interest.
+ml_y_first_5,Sounds like black-market business.
+ml_y_first_6,Heh……isn't that how business works down here?;Of course, I wouldn't ask you to take a risk for free.;Here's the deposit. I'll pay the balance when you're finished.;So, are you in?
+ml_y_first_after_0,Good. Call this number when you're done. And remember, you've never seen me before. Understood?
+ml_y_progress_0,Finished?
+ml_y_progress_1,Not yet.
+ml_y_progress_2,Then you should cut down on these unnecessary calls.
+ml_y_report_0,Finished?
+ml_y_report_1,Yes.
+ml_y_report_2,Good. I'll come by tomorrow.
+ml_y_pickup_0,Hello. I'm here to collect the goods.
+ml_y_pickup_after_0,Excellent. A pleasure doing business.
+ml_y_second_0,Hello again, shopkeeper.;Our last deal went well, so my client has another order.
+ml_y_second_1,Same requirements. I trust I don't need to explain?
+ml_y_second_after_0,Good. I've also brought you some valuable information.;Astar, or rather certain people at Astar, are paying handsomely for old research assets. If you find any in the hands of an ignorant scavenger or on the black market, perhaps I can put you in touch.;Call me if you're interested.
+ml_news_life_support_title,Astar Life-Support Equipment Fails Across the Station
+ml_news_life_support_short,Major Astar Failure
+ml_news_life_support_body,Astar life-support equipment has failed in multiple areas. Water and medical supplies are in short supply. Power is out, with disruption expected to last one day.
+ml_news_restored_title,Astar Announces Restoration of Critical Life-Support Equipment
+ml_news_restored_body,Critical life-support equipment is back online. The company is investigating the cause of the incident.
+ml_news_farm_title,Lower-Level Nutrifruit Farms Shut Down
+ml_news_astar_aftermath_short,Astar Failure Aftermath
+ml_news_farm_body,Automated farm equipment has stopped working and large numbers of plants have died. Residents are buying up food and weapons.
+ml_news_attack_title,Insider Suggests Coordinated Attack Behind Equipment Failures
+ml_news_attack_body,An insider says the life-support and farm failures may be connected. Investigators are examining the possibility of a coordinated attack.
+ml_news_market_title,Electronics Market Turmoil
+ml_news_market_body,The safety of smart devices is under widespread scrutiny. Astar shares have plunged as electronics owners rush to sell.
+ml_news_official_title,Astar Releases Its 0Day Findings
+ml_news_official_body,Astar attributes the incident to a 0Day vulnerability triggered when illegal augs connected to vulnerable edge devices. Affected equipment has been restored and operations against remaining illegal augs are underway.
+ml_news_cluster_title,Hacker Claims Astar Internal Cluster Went Offline During 0Day
+ml_news_cluster_body,A mysterious hacker claims that some Astar internal cluster nodes disappeared from the network on the day of 0Day. Electronics markets are unsettled again.
+ml_news_missing_title,Anonymous Source Claims Astar Heiress Is Missing
+ml_news_missing_body,An anonymous source claims the Astar heiress is missing. The company has yet to offer a public explanation.
+ml_news_poison_title,Former Employee Recalls Poisoning in Astar Research
+ml_news_poison_body,A former Astar employee recalls a poisoning during internal research. A reporter says the person involved is missing. Astar says that person is undergoing an internal investigation.
+ml_news_upper_visit_title,Possible Corporate Executive Spotted in the Lower Levels
+ml_news_upper_visit_body,A photograph appears to show a senior executive from an upper-level corporate giant visiting the lower levels. Their identity and purpose remain unconfirmed.
+ml_visitor_water,The life-support equipment is down and we're nearly out of water.;Have you got anything safe to drink?
+ml_visitor_medical,The clinics have been packed since the equipment failed.;We need medical supplies. Can you sell me some?
+ml_visitor_food,The farms are in trouble and nutrifruit prices are up.;I'd like some food to get through the next few days.
+ml_visitor_weapons,People are grabbing whatever they can out there. I've got a shop to protect.;What weapons do you have?
+ml_visitor_electronics,Those automated devices can fail any time.;I brought my electronics. Take a look if you're interested.
+ml_visitor_doubt,Astar says illegal augs did it.;But all those machines failing together? Can it really be that simple?;Whatever they say, we still need drinking water at home.;I'd like to buy some. Do you have any?
+ml_visitor_blame,Those illegal augs again.;Can't they just live quietly without dragging the rest of us into their mess?;We're running low on food at home. Show me what you've got.
+ml_visitor_trust,At least Astar fixed the equipment.;I trust them to investigate and get things under control.;I still need some medical supplies for home. Do you have any?
+ml_visitor_secret,I heard Astar's internal computing cluster went offline too.;What exactly are they researching in there?;When the equipment failed last time, water was scarce everywhere.;I'd like to buy some to keep at home.
+ml_visitor_revolt,Have you heard the rumors about an AI revolt?;Maybe the machines didn't break. Maybe they made their own decisions.;I'd better keep some food at home in case the farms shut down again.;What food do you have?
+ml_visitor_contradiction,First it's vulnerable edge devices. Now their internal cluster went offline?;Astar's story doesn't add up.;We're short of medical supplies at home. I'd feel better stocking up.;Show me what you've got.
+ml_visitor_heiress,The company's in this much trouble and its heiress disappears?;She certainly knows when to make herself scarce!;The rest of us still have to worry about our next meal.;I'm here to buy some food.
+item_suspicious_hard_drive_name,Suspicious hard drive
+item_suspicious_hard_drive_desc,A hard drive of unknown origin. Its contents are a mystery.
+item_suspicious_notebook_name,Suspicious notebook
+book_suspicious_notebook_body,
+item_ai_research_guide_name,Introductory AI research guide
+item_ai_research_guide_desc,An introductory AI research guide given to you by Quorra.
+item_quorra_formal_card_name,Quorra's formal business card
+item_astar_encrypted_log_name,Encrypted Astar log
+item_astar_encrypted_log_desc,An internal log Quorra asked you to decrypt.
+item_doctor_transfer_cancelled_name,Decision to transfer the doctor to judicial authorities (cancelled)
+item_doctor_reappointed_name,Decision to reappoint the doctor
+item_mysterious_encrypted_data0_name,Mysterious encrypted data container 0
+item_mysterious_data0_name,Mysterious data container 0
+item_y_disguise_card_name,Y's cover business card
+item_mysterious_encrypted_data1_name,Mysterious encrypted data container 1
+item_mysterious_data1_name,Mysterious data container 1
+ml_y_name,Y
+ml_y_contact,Mysterious contact
+ml_resident_name,Lower-level resident
+ml_scavenger_greeting,I found some strange things while scavenging. Want to take a look?
+ml_scavenger_accept,All right.
+ml_deliver,Hand over the item
+mainline_decrypt_work,Decryption work: {0}
+ml_phone_settle,Report completion
+ml_phone_progress,Ask about progress

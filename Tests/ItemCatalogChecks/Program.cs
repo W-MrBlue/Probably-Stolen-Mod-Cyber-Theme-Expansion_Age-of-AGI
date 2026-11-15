@@ -141,6 +141,8 @@ internal static class Program
         GpuGuideChecks.Run(definitions);
         ElectronicScannerChecks.Run(definitions);
         StoryClientChecks.Run(definitions);
+        MainlineChecks.Run(definitions);
+        MainlineItemChecks.Run();
         NightShiftChecks.Run(definitions);
         ElectronicsIndustryChecks.Run(definitions);
         ElectronicsMarketChecks.Run(definitions);
@@ -228,7 +230,7 @@ internal static class Program
         Assert(ModHelper.DebugActions.Keys.OrderBy(name => name).SequenceEqual(ModDebugMenu.All.Select(menu => menu.Title).OrderBy(name => name)),
             "F9 must expose only the four grouped mod menu entrances.");
         Assert(definitions.All(item => ModDebugMenu.Items.Actions.ContainsKey("Spawn " + item.ItemId.Substring(ModConstants.ModId.Length + 1))) &&
-            ModDebugMenu.Stories.Actions.ContainsKey(AgeOfAgi.Items.Logic.StoryDocuments.QuorraDocuments.ClaimActionName), "Register every item button and pending story-document collection in their groups.");
+            ModDebugMenu.Stories.Actions.ContainsKey(AgeOfAgi.Story.QuorraDocuments.ClaimActionName), "Register every item button and pending story-document collection in their groups.");
         Assert(ModHelper.LocalizationReads == 0, "Translation must be deferred until an item is created.");
         Assert(directory.AddCalls == definitions.Count, "Repeated enable subscribed the directory hook twice.");
         CheckDebugMenuWindows();

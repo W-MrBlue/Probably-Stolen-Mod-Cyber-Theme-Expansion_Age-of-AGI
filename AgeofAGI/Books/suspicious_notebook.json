@@ -1,0 +1,61 @@
+{
+  "id": "suspicious_notebook",
+  "title": "suspicious_notebook",
+  "background": "gpu_guide_background",
+  "width": 628,
+  "height": 804,
+  "posX": 47.5,
+  "posY": 4.5,
+  "chrome": [
+    {
+      "type": "button",
+      "id": "close",
+      "x": 297,
+      "y": 4,
+      "w": 14,
+      "h": 15,
+      "sprite": "age_of_agi:paper_buttons_close3",
+      "action": "close"
+    },
+    {
+      "type": "button",
+      "id": "zoom",
+      "x": 277,
+      "y": 4.5,
+      "w": 14,
+      "h": 15,
+      "sprite": "paper_buttons_screen_0",
+      "action": "zoom"
+    }
+  ],
+  "templates": [],
+  "pages": [
+    {
+      "name": "page1",
+      "slots": {},
+      "elements": [
+        {
+          "id": "title",
+          "x": 26,
+          "y": 30,
+          "w": 262,
+          "h": 45,
+          "loc": "item_suspicious_notebook_name",
+          "style": "title",
+          "color": "303030",
+          "wrap": true
+        },
+        {
+          "id": "body",
+          "x": 26,
+          "y": 82,
+          "w": 262,
+          "h": 270,
+          "loc": "book_suspicious_notebook_body",
+          "color": "525252",
+          "wrap": true
+        }
+      ]
+    }
+  ]
+}

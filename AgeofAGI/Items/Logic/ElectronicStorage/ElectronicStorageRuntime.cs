@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 namespace AgeOfAgi.Items.Logic.ElectronicStorage
 {
@@ -8,6 +9,8 @@ namespace AgeOfAgi.Items.Logic.ElectronicStorage
         internal const string DiskBoxId = "age_of_agi.disk_box";
         internal const string CodeContainerId = "age_of_agi.code_container";
         internal const string EmptyDiskId = "age_of_agi.disk_empty";
+        private static readonly ConditionalWeakTable<GameItem, ElectronicStorageRuntime> runtimes =
+            new ConditionalWeakTable<GameItem, ElectronicStorageRuntime>();
         private readonly GameInventory inventory;
 
         internal ElectronicStorageRuntime(GameItem item, int width, int height,
@@ -19,9 +22,20 @@ namespace AgeOfAgi.Items.Logic.ElectronicStorage
             // Native child-value aggregation already adds the actual disk/model values.
             // No lateUnitValue copy is needed, which would count the contents twice.
             ContainerHelper.InitContainerItem(inventory, item, allowedTags, allowedIds);
+            runtimes.Add(item, this);
         }
 
-        internal void FillDisks()
+        internal static void CompleteCreation(GameItem item)
+        {
+            if (item == null || item.identifier != DiskBoxId || SaveManager.IsDecoding ||
+                !runtimes.TryGetValue(item, out var runtime) || runtime.inventory.childItems.Count != 0) return;
+            // DirectoryMaster.Item discards factory-created children. Pack only
+            // after that native cleanup, never while saved nodes are decoding.
+            try { runtime.FillDisks(); }
+            catch { item.Destroy(); throw; }
+        }
+
+        private void FillDisks()
         {
             var created = new List<GameItem>();
             try

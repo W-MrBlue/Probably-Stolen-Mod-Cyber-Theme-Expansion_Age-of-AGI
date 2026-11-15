@@ -2,6 +2,8 @@ using AgeOfAgi.Items.Logic.ComplexData;
 using AgeOfAgi.Items.Logic.AiModel;
 using AgeOfAgi.Items.Definitions;
 using Newtonsoft.Json;
+using System;
+using System.Linq;
 
 namespace AgeOfAgi.Items.Logic.Server
 {
@@ -21,6 +23,8 @@ namespace AgeOfAgi.Items.Logic.Server
         [JsonProperty] internal int SourceId;
         [JsonProperty] internal string SourceItemId;
         [JsonProperty] internal string OutputItemId;
+        [JsonProperty] internal string[] AdditionalOutputItemIds = Array.Empty<string>();
+        [JsonProperty] internal int RequiredSwitchUpgradesMask;
         [JsonProperty] internal int SeedId;
         [JsonProperty] internal string TraitId;
         [JsonProperty] internal string SeedSignature;
@@ -43,7 +47,11 @@ namespace AgeOfAgi.Items.Logic.Server
             string source = extracting || encrypted ? SourceItemId : RecipeId == "bio" ? ComplexDataState.ItemId : RecipeId == "intelligence" ? ServerProduction.FolderEmptyId :
                 RecipeId == "btc_normal" ? ServerProduction.NormalInputId : RecipeId == "btc_rare" ? ServerProduction.RareInputId : null;
             return Version == (encrypted ? 2 : 1) && source != null && SourceItemId == source && SourceId > 0 && ModelId > 0 && taskMatches &&
-                (!encrypted || (ValidItemId(SourceItemId) && ValidItemId(OutputItemId) && SourceItemId != OutputItemId)) &&
+                RequiredSwitchUpgradesMask >= 0 && (RequiredSwitchUpgradesMask & ~15) == 0 &&
+                (encrypted || RequiredSwitchUpgradesMask == 0) &&
+                (!encrypted || (ValidItemId(SourceItemId) && ValidItemId(OutputItemId) && SourceItemId != OutputItemId &&
+                    AdditionalOutputItemIds != null && AdditionalOutputItemIds.All(id => ValidItemId(id) && id != SourceItemId && id != OutputItemId) &&
+                    AdditionalOutputItemIds.Distinct().Count() == AdditionalOutputItemIds.Length)) &&
                 AiModelState.ValidTraits(Traits, BatchSize) && MemoryGb > 0 &&
                 (Intrinsic ? ComputeBonus == 0 && Durability == 0 && Traits == AiModelTraits.None && BatchSize == 1 : Positive(ComputeBonus) && Positive(Durability) && Durability >= 1) && Positive(TotalWork) &&
                 !float.IsNaN(Progress) && Progress >= 0 && Progress < TotalWork && WorkNights >= 0 &&

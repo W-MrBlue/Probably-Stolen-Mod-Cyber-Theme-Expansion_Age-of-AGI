@@ -341,6 +341,34 @@ internal static class ServerChecks
         broken.Night(2);
         Assert(Energy(broken.Battery.childItem) == 100 && (broken.State() == null || broken.State().Progress == 0),
             "A supply fault pauses the server with no charge or progress even when its label claims normal operation.");
+        foreach (bool faultFirst in new[] { false, true })
+        {
+            var mixed = Ready(work: 2000);
+            ServerHardware healthy = mixed.Hardware();
+            GameItem added = DirectoryMaster.Item("age_of_agi.gpu0");
+            GameItem faulty = faultFirst ? mixed.Gpu.childItems.Single() : added;
+            GpuTestState.SetReal(faulty, compute: 999, power: 31, supply: false);
+            Put(mixed.Gpu, added);
+            ServerHardware available = mixed.Hardware();
+            Near(available.ComputePerNight, healthy.ComputePerNight, "A failed GPU contributes no compute in either installation order");
+            Assert(available.Power == healthy.Power && available.MemoryGb == healthy.MemoryGb &&
+                MachineParameters.GetPowerPerCycle(mixed.Machine) == healthy.Power,
+                "An unusable GPU does not add active power demand or disable the remaining hardware.");
+            mixed.Night(1);
+            Near(mixed.State().Progress, healthy.ComputePerNight, "Training continues on the working GPU");
+            Assert(Energy(mixed.Battery.childItem) == 100 - healthy.Power,
+                "A mixed GPU night charges only the functioning hardware.");
+            faulty.unitCount = 2;
+            Assert(ServerHardware.PowerCost(mixed.Cpu, mixed.Gpu, mixed.Network) < 0 &&
+                !ServerHardware.TryRead(mixed.Cpu, mixed.Gpu, mixed.Memory, mixed.Network, ServerCatalog.Load().Definition, out _),
+                "Ignoring a failed GPU must not bypass single-unit validation.");
+            faulty.unitCount = 1;
+            GpuTestState.SetReal(mixed.Gpu.childItems.Single(card => !ReferenceEquals(card, faulty)), supply: false);
+            mixed.Night(2);
+            Near(mixed.State().Progress, healthy.ComputePerNight, "Losing the last functioning GPU pauses the existing task");
+            Assert(Energy(mixed.Battery.childItem) == 100 - healthy.Power,
+                "A bay containing only failed GPUs cannot charge a work night.");
+        }
     }
 
     private static void CheckNetworkSwitch()

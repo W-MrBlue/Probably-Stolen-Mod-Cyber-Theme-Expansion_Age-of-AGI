@@ -29,8 +29,15 @@ internal sealed partial class PlayerStore
 
 internal static class RNG
 {
-    internal static int GetRandomInt(int min, int max) => min;
-    internal static bool Roll(int chance) => chance > 0;
+    internal static readonly Queue<int> IntResults = new();
+    internal static readonly Queue<int> RollSamples = new();
+    internal static int GetRandomInt(int min, int max)
+    {
+        int result = IntResults.Count > 0 ? IntResults.Dequeue() : min;
+        if (result < min || result > max) throw new Exception("Scripted random integer is outside the requested range.");
+        return result;
+    }
+    internal static bool Roll(int chance) => RollSamples.Count > 0 ? RollSamples.Dequeue() < chance : chance > 0;
     internal static int GetOdd(List<int> weights) => weights.IndexOf(weights.Max());
 }
 

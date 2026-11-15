@@ -101,6 +101,7 @@ internal static class WildNetworkUI
 
 internal sealed class EmporiumEntry
 {
+    internal void OneSecPrefixFunction() { }
     internal static EmporiumEntry Instance;
     internal readonly GameGridInventory backInvinvElement = new GameGridInventory(30, 30);
     internal readonly GameGridInventory invElement = new GameGridInventory(30, 30);

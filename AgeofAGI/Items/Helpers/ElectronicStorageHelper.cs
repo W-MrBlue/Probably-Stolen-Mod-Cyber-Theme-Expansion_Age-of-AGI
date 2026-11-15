@@ -15,7 +15,6 @@ namespace AgeOfAgi.Items.Helpers
             initializeAudio(item);
             item.onLoaded += runtime.OnLoaded;
             item.onLoaded += loaded => loaded.EnableTag("STORABLE_PACKAGE_TAG");
-            if (!SaveManager.IsDecoding) runtime.FillDisks();
         }
 
         internal static void InitCodeContainer(GameItem item, Action<GameItem> initializeAudio)

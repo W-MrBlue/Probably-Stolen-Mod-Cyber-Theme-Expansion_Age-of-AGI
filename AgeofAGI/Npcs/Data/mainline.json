@@ -1,0 +1,661 @@
+{
+  "SupplyBudget": 1200,
+  "YDeposit": 500,
+  "YPayment": 1500,
+  "Scripts": {
+    "identity_first": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_identity_first_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_identity_first_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_identity_first_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_identity_first_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_identity_first_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_identity_first_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_identity_first_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_identity_first_7",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_identity_first_8",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_identity_first_9",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_identity_first_10",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "supplies": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_supplies_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_supplies_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_supplies_2",
+        "Before": "",
+        "After": "supplies"
+      }
+    ],
+    "guide": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_guide_0",
+        "Before": "",
+        "After": "guide"
+      }
+    ],
+    "identity_second": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_identity_second_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_identity_second_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_identity_second_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_identity_second_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_identity_second_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_identity_second_5",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "investigation_open": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_investigation_open_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_investigation_open_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_investigation_open_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "investigation_identity": [
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_investigation_identity_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_investigation_identity_1",
+        "Before": "",
+        "After": "formal_card"
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_investigation_identity_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "investigation_main": [
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_investigation_main_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_investigation_main_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_investigation_main_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_investigation_main_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_investigation_main_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_investigation_main_5",
+        "Before": "",
+        "After": "log"
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_investigation_main_6",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "investigation_equipment": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_investigation_equipment_0",
+        "Before": "",
+        "After": "equipment"
+      }
+    ],
+    "investigation_end": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_investigation_end_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "quorra_report": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_quorra_report_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_quorra_report_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_quorra_report_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "quorra_progress": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_quorra_progress_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_quorra_progress_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_quorra_progress_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "mentor_delivery": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_mentor_delivery_question",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "mentor_handover": [
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_mentor_show_documents",
+        "Before": "present_evidence",
+        "After": ""
+      }
+    ],
+    "mentor_read": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_mentor_read_documents",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "mentor": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_mentor_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_mentor_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_mentor_2",
+        "Before": "",
+        "After": "mentor"
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_mentor_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_mentor_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_mentor_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_mentor_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_mentor_7",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_mentor_8",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "y_first": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_first_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_y_first_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_first_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_y_first_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_first_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_y_first_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_first_6",
+        "Before": "",
+        "After": "y_offer0"
+      }
+    ],
+    "y_first_after": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_first_after_0",
+        "Before": "",
+        "After": "y_card"
+      }
+    ],
+    "y_progress": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_progress_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_y_progress_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_progress_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "y_report": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_report_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml_y_report_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_report_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "y_pickup": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_pickup_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "y_pickup_after": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_pickup_after_0",
+        "Before": "y_handover",
+        "After": ""
+      }
+    ],
+    "y_second": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_second_0",
+        "Before": "",
+        "After": "y_offer1"
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_second_1",
+        "Before": "y_offer1",
+        "After": ""
+      }
+    ],
+    "y_second_after": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml_y_second_after_0",
+        "Before": "",
+        "After": ""
+      }
+    ]
+  },
+  "News": [
+    {
+      "Id": "life_support",
+      "ShortNameKey": "ml_news_life_support_short",
+      "Day": 1,
+      "Duration": 1,
+      "TitleKey": "ml_news_life_support_title",
+      "BodyKey": "ml_news_life_support_body",
+      "Modifiers": {
+        "WATER": 40,
+        "WATER_RATION": 40,
+        "MEDICAL": 40
+      }
+    },
+    {
+      "Id": "restored",
+      "Day": 2,
+      "Duration": 1,
+      "TitleKey": "ml_news_restored_title",
+      "BodyKey": "ml_news_restored_body",
+      "Modifiers": {}
+    },
+    {
+      "Id": "farm",
+      "ShortNameKey": "ml_news_astar_aftermath_short",
+      "Day": 2,
+      "Duration": 2,
+      "TitleKey": "ml_news_farm_title",
+      "BodyKey": "ml_news_farm_body",
+      "Modifiers": {
+        "FOOD": 40,
+        "WEAPON": 35
+      }
+    },
+    {
+      "Id": "attack",
+      "Day": 2,
+      "Duration": 1,
+      "TitleKey": "ml_news_attack_title",
+      "BodyKey": "ml_news_attack_body",
+      "Modifiers": {}
+    },
+    {
+      "Id": "market",
+      "ShortNameKey": "ml_news_market_title",
+      "Day": 3,
+      "Duration": 2,
+      "TitleKey": "ml_news_market_title",
+      "BodyKey": "ml_news_market_body",
+      "Modifiers": {
+        "electronics": -40
+      }
+    },
+    {
+      "Id": "official",
+      "Day": 4,
+      "Duration": 1,
+      "TitleKey": "ml_news_official_title",
+      "BodyKey": "ml_news_official_body",
+      "Modifiers": {}
+    },
+    {
+      "Id": "cluster",
+      "Day": 12,
+      "Duration": 2,
+      "TitleKey": "ml_news_cluster_title",
+      "BodyKey": "ml_news_cluster_body",
+      "Modifiers": {
+        "electronics": -35
+      }
+    },
+    {
+      "Id": "missing",
+      "Day": 12,
+      "Duration": 1,
+      "TitleKey": "ml_news_missing_title",
+      "BodyKey": "ml_news_missing_body",
+      "Modifiers": {}
+    },
+    {
+      "Id": "poison",
+      "Day": 0,
+      "Duration": 1,
+      "TitleKey": "ml_news_poison_title",
+      "BodyKey": "ml_news_poison_body",
+      "Modifiers": {}
+    },
+    {
+      "Id": "upper_visit",
+      "Day": 0,
+      "Duration": 1,
+      "TitleKey": "ml_news_upper_visit_title",
+      "BodyKey": "ml_news_upper_visit_body",
+      "Modifiers": {}
+    }
+  ],
+  "Visitors": [
+    {
+      "Id": "water",
+      "FromDay": 1,
+      "ThroughDay": 1,
+      "Template": "water"
+    },
+    {
+      "Id": "medical",
+      "FromDay": 1,
+      "ThroughDay": 1,
+      "Template": "medical"
+    },
+    {
+      "Id": "food",
+      "FromDay": 2,
+      "ThroughDay": 2,
+      "Template": "food"
+    },
+    {
+      "Id": "weapons",
+      "FromDay": 3,
+      "ThroughDay": 3,
+      "Template": "weapons"
+    },
+    {
+      "Id": "electronics",
+      "FromDay": 3,
+      "ThroughDay": 3,
+      "Template": "electronics"
+    },
+    {
+      "Id": "doubt",
+      "FromDay": 4,
+      "ThroughDay": 4,
+      "Template": "water"
+    },
+    {
+      "Id": "blame",
+      "FromDay": 4,
+      "ThroughDay": 4,
+      "Template": "food"
+    },
+    {
+      "Id": "trust",
+      "FromDay": 4,
+      "ThroughDay": 4,
+      "Template": "medical"
+    },
+    {
+      "Id": "secret",
+      "FromDay": 12,
+      "ThroughDay": 12,
+      "Template": "water"
+    },
+    {
+      "Id": "revolt",
+      "FromDay": 12,
+      "ThroughDay": 12,
+      "Template": "food"
+    },
+    {
+      "Id": "contradiction",
+      "FromDay": 13,
+      "ThroughDay": 13,
+      "Template": "medical"
+    },
+    {
+      "Id": "heiress",
+      "FromDay": 13,
+      "ThroughDay": 13,
+      "Template": "food"
+    }
+  ]
+}

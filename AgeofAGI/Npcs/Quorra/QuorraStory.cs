@@ -1,6 +1,6 @@
 using System.Linq;
 using AgeOfAgi.Npcs.Stories;
-using AgeOfAgi.Items.Logic.StoryDocuments;
+using AgeOfAgi.Story;
 
 namespace AgeOfAgi.Npcs
 {
@@ -40,7 +40,6 @@ namespace AgeOfAgi.Npcs
 
         private static void AddReportChoices(StoryNode node, string denyKey, string denyTarget)
         {
-            node.Choices.Add(new StoryChoice("quorra_choice_report", "arrest", "reported"));
             node.Choices.Add(new StoryChoice(denyKey, denyTarget, "denied_sighting"));
         }
 

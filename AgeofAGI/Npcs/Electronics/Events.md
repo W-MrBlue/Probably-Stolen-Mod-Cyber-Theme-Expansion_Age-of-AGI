@@ -14,6 +14,12 @@
 
 数据容器只具有`data_container`类型，不再附带`electronics`，所以上述两条修正不会在容器上重复累加。GPU使用独立`gpu`分类，中英文均显示GPU。成品和未完成BTC均具有`crypto`分类，中文为“加密货币”、英文为“Crypto”；未完成品另保留`encrypted_carrier`，中文显示“已加密”、英文显示“Encrypted”。
 
+## 可疑客人的付费情报
+
+五组电子市场事件全部可由可疑客人的付费情报触发。`ElectronicsInformationSelectionPatch`仅在`HandleInformationDialog`选取情报时先做一次20%判定，命中后在所有未冷却的模组事件中等概率选择；另外80%执行原版情报抽取，保留其相对权重与冷却规则。五组都可用时，每组占总概率4%；部分冷却时，20%在剩余可用模组事件中均分；全部冷却、模组未就绪或没有PlayerStore时完全沿用原版。原版三张情报列表不再追加模组条目，避免第二次进入模组池导致概率偏离20%。`HasAvailableInformation`的Postfix在有模组情报可用时允许可疑客人来访，即使原版情报全部冷却。
+
+选中时冻结本次事件及2～3天后的发生日期，五组各有独立中英文情报对白，行情说明引用事件本身的描述。完整成交对白结束后，通过原版`CreateAndAddSlip`交付情报纸条，并以`QueueFuturEvent`排定已知事件，持续时间沿用事件定义；收费、议价及成交流程仍由原版处理。原版`CompleteClientCreation`在新的对白末节点绑定`OnDealAccepted`，离场补执行仍走原版单次`ExecuteEndAction`。重复注册不累积情报条目；禁用后抽取、可用性和未交付对白均回到原版行为。
+
 ## 收购规则
 
 - 狂热虚拟币投资者：仅`crypto`，成品与未完成BTC同等接受。
@@ -41,6 +47,7 @@
 ## 代码组织
 
 - `ElectronicsEvents.cs`：事件定义、注册、每日抽取及清理。
+- `ElectronicsEventInformation.cs`：20%情报分流、模组内等概率选择、可用性补充及成交后纸条/未来事件交付。
 - `ElectronicsEventClients.cs`：客人工厂、收购predicate、预算、批发和条件食物交易。
 - `ElectronicsEventStockCatalog.cs`：出售表解析、引用／数量／数据比例校验与冻结货单展开。
 - `ElectronicsEventChecks.cs`（测试项目）：独立事件类型修正、注册清理、收购规则、条件成交与数据比例测试，不读取实际可调货单。

@@ -25,6 +25,7 @@
     <Compile Include="..\..\AgeofAGI\AgeOfAgiMod.cs" Link="AgeOfAgiMod.cs" />
     <Compile Include="..\..\AgeofAGI\Debugging\**\*.cs" Link="Debugging\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="..\..\AgeofAGI\Npcs\**\*.cs" Link="Npcs\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\AgeofAGI\Story\**\*.cs" Link="Story\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="..\..\AgeofAGI\ModConstants.cs" Link="ModConstants.cs" />
   </ItemGroup>
   <ItemGroup>

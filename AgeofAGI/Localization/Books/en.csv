@@ -22,3 +22,151 @@ book_gpu_guide_core_normal_caption,Standard GPU
 book_gpu_guide_core_vector_caption,"""Vector"" GPU"
 book_gpu_guide_core_matrix_caption,"""Matrix"" GPU"
 book_gpu_guide_core_mismatch_warning,A GPU cannot be used if its core does not match its model.
+
+# BEGIN ASTAR INTERNAL DOCUMENTS
+book_doctor_transfer_cancelled_company,"Astar Intelligent Technology Group"
+book_doctor_transfer_cancelled_reference,"AST-HR-22030726-INV"
+book_doctor_transfer_cancelled_block_01,"<b>Decision on Accountability and Judicial Referral for Researcher X's Serious Failure in Research Safety Management</b>"
+book_doctor_transfer_cancelled_block_02,"<b>Document number:</b> AST-HR-22030726-INV"
+book_doctor_transfer_cancelled_block_03,"<b>Related project:</b> 22021130-ISO-TS-Y"
+book_doctor_transfer_cancelled_block_04,"<b>Classification:</b> Top Secret"
+book_doctor_transfer_cancelled_block_05,"<b>Proposed issue date:</b> 26 July 2203"
+book_doctor_transfer_cancelled_block_06,"<b>Proposed issuing department:</b> Group Executive Management Office"
+book_doctor_transfer_cancelled_block_07,"<b>To:</b> Group Legal and Intellectual Property Department, Human Resources Department, Information Security Department, Research and Development Management Committee"
+book_doctor_transfer_cancelled_block_08,"<b>Cc:</b> Group Chief Technology Officer's Office, Research Asset Management Department"
+book_doctor_transfer_cancelled_block_10,"I. Background to the investigation"
+book_doctor_transfer_cancelled_block_11,"Following the major operational anomalies affecting some of the Group's computing infrastructure and associated business systems on 24 July 2203, the Group initiated a special incident investigation and an internal accountability review."
+book_doctor_transfer_cancelled_block_12,"The investigation to date indicates that the research project had experienced repeated operational anomalies before the incident. The project lead failed to take the necessary risk control measures promptly under the applicable safety management rules. Some anomalies were not submitted to the formal safety review process."
+book_doctor_transfer_cancelled_block_13,"These management failures may have been a significant factor in the incident and its subsequent effects."
+book_doctor_transfer_cancelled_block_14,"Following preliminary deliberations by the Group Executive Management Office and the Legal Department, further accountability proceedings will be initiated against the personnel concerned."
+book_doctor_transfer_cancelled_block_15,"II. Findings on responsibility"
+book_doctor_transfer_cancelled_block_16,"The preliminary investigation identified the following failures by Researcher X, the project's chief research lead, in project management and safety risk control:"
+book_doctor_transfer_cancelled_block_17,"1. Failure to discharge the project lead's safety management duties or promptly and fully assess the risks of anomalies in the experimental environment."
+book_doctor_transfer_cancelled_block_18,"2. Failure to initiate the prescribed safety review and anomaly reporting procedures."
+book_doctor_transfer_cancelled_block_19,"3. Continuing to organize research activities before the relevant safety risks had been adequately eliminated."
+book_doctor_transfer_cancelled_block_20,"4. Failure to ensure compliance with the Group's current research safety management and risk control requirements."
+book_doctor_transfer_cancelled_block_21,"These actions constitute a serious failure in research safety management."
+book_doctor_transfer_cancelled_block_22,"III. Proposed measures"
+book_doctor_transfer_cancelled_block_23,"Under the Group's research safety management rules and major incident accountability procedures, the following measures are proposed:"
+book_doctor_transfer_cancelled_block_24,"<b>1. Remove Researcher X from all research and management positions within the Group.</b>"
+book_doctor_transfer_cancelled_block_25,"Terminate authorization to participate in the research project and revoke all access to experimental environments and all research asset management permissions."
+book_doctor_transfer_cancelled_block_26,"<b>2. Suspend access to Group research materials and computing facilities.</b>"
+book_doctor_transfer_cancelled_block_27,"The Information Security and Research Asset Management Departments shall inventory, register and seal the research data, experimental equipment and technical results managed or used by Researcher X."
+book_doctor_transfer_cancelled_block_28,"<b>3. Initiate judicial referral proceedings.</b>"
+book_doctor_transfer_cancelled_block_29,"The Group Legal and Intellectual Property Department shall compile the incident investigation materials and evidence of responsibility for referral to the station's judicial authorities, which shall investigate the suspected breaches of major research safety management rules in accordance with the law."
+book_doctor_transfer_cancelled_block_30,"<b>4. Reserve the right to pursue further accountability.</b>"
+book_doctor_transfer_cancelled_block_31,"The Group will determine separate measures for any additional violations and resulting actual losses established by subsequent investigation."
+book_doctor_transfer_cancelled_block_32,"IV. Implementation requirements"
+book_doctor_transfer_cancelled_block_33,"1. The Human Resources Department shall process the removal from office and changes to personnel status."
+book_doctor_transfer_cancelled_block_34,"2. The Information Security Department shall revoke system permissions and secure research equipment, experimental records and access credentials."
+book_doctor_transfer_cancelled_block_35,"3. The Research Asset Management Department shall inventory and assume control of the relevant research assets."
+book_doctor_transfer_cancelled_block_36,"4. The Legal and Intellectual Property Department shall prepare the referral materials and coordinate subsequent investigation with the judicial authorities."
+book_doctor_transfer_cancelled_block_37,"5. All departments concerned shall preserve incident investigation materials and shall not disclose them to unrelated personnel without authorization."
+book_doctor_transfer_cancelled_block_38,"V. Approval status"
+book_doctor_transfer_cancelled_block_39,"<b>Legal review:</b> Passed"
+book_doctor_transfer_cancelled_block_40,"<b>Information security review:</b> Passed"
+book_doctor_transfer_cancelled_block_41,"<b>HR implementation confirmation:</b> Awaiting approval"
+book_doctor_transfer_cancelled_block_42,"<b>Final issuance:</b> Incomplete"
+book_doctor_transfer_cancelled_block_44,"<b>Document status: Approval terminated / Withdrawn</b>"
+book_doctor_transfer_cancelled_block_45,"<b>Withdrawal date:</b> 28 July 2203"
+book_doctor_transfer_cancelled_block_46,"<b>Grounds for withdrawal:</b> Subsequent special handling decision of the Group Executive Management Office"
+book_doctor_transfer_cancelled_block_47,"<b>Note:</b> This document was never formally issued. The listed disciplinary measures and judicial referral were not implemented. Subsequent personnel action shall follow the formally effective document."
+book_doctor_reappointed_company,"Astar Intelligent Technology Group"
+book_doctor_reappointed_reference,"AST-HR-22030729-ADJ"
+book_doctor_reappointed_block_01,"<b>Notice on Changes to Researcher X's Position and Research Permissions</b>"
+book_doctor_reappointed_block_02,"<b>Document number:</b> AST-HR-22030729-ADJ"
+book_doctor_reappointed_block_03,"<b>Classification:</b> Confidential"
+book_doctor_reappointed_block_04,"<b>Issue date:</b> 29 July 2203"
+book_doctor_reappointed_block_05,"<b>Issuing department:</b> Group Human Resources Management Department"
+book_doctor_reappointed_block_06,"<b>Approving department:</b> Group Executive Management Office"
+book_doctor_reappointed_block_07,"<b>To:</b> Research and Development Management Committee, Group Chief Technology Officer's Office, Information Security Department, Research Asset Management Department"
+book_doctor_reappointed_block_08,"<b>Cc:</b> Legal and Intellectual Property Department, research departments concerned"
+book_doctor_reappointed_block_10,"I. Background to the adjustment"
+book_doctor_reappointed_block_11,"The Group's recent special research safety review identified management deficiencies in anomaly handling, safety review implementation and risk control within the research project."
+book_doctor_reappointed_block_12,"As the project's chief research lead, Researcher X failed to discharge research safety management duties fully, respond promptly to certain anomalies, and strictly follow established safety review and reporting procedures."
+book_doctor_reappointed_block_13,"Following special deliberations, Group management has decided to adjust Researcher X's current position and research permissions."
+book_doctor_reappointed_block_14,"II. Position adjustment"
+book_doctor_reappointed_block_15,"<b>1. Changes to current duties</b>"
+book_doctor_reappointed_block_16,"Remove Researcher X from the position of chief research lead of the relevant research project."
+book_doctor_reappointed_block_17,"Revoke project management, personnel allocation, research resource approval and independent experimental asset management authority."
+book_doctor_reappointed_block_18,"<b>2. Retention of researcher status</b>"
+book_doctor_reappointed_block_19,"Retain Researcher X's position as Senior Researcher and permit continued participation in research within the scope designated by the Group."
+book_doctor_reappointed_block_20,"The adjusted position shall carry no decision-making responsibility for project organization, research resource allocation or safety management."
+book_doctor_reappointed_block_21,"<b>3. Changes to reporting arrangements</b>"
+book_doctor_reappointed_block_22,"Researcher X's subsequent work shall be assigned by the Group Research and Development Management Committee and directly supervised by a designated project lead."
+book_doctor_reappointed_block_23,"Major decisions involving research direction, experimental plans or the use of technical results must be submitted for approval under the applicable procedures."
+book_doctor_reappointed_block_24,"III. Research permission management"
+book_doctor_reappointed_block_25,"1. Researcher X shall retain approved access to research data necessary for the assigned work."
+book_doctor_reappointed_block_26,"2. High-privilege operations, including experimental sample replication, state migration, research asset export and changes to safety mechanisms, may not be performed independently."
+book_doctor_reappointed_block_27,"3. Access to restricted research materials, historical experimental records and associated data assets shall comply with the Group's unified research asset management rules."
+book_doctor_reappointed_block_28,"4. The Information Security Department shall reassess system access permissions and conduct the necessary security audits of subsequent research activities."
+book_doctor_reappointed_block_29,"IV. Implementation arrangements"
+book_doctor_reappointed_block_30,"1. The Human Resources Management Department shall complete the position and personnel reporting changes."
+book_doctor_reappointed_block_31,"2. The Research and Development Management Committee shall arrange subsequent research assignments, management and supervision."
+book_doctor_reappointed_block_32,"3. The Information Security Department shall complete changes to experimental environment access permissions."
+book_doctor_reappointed_block_33,"4. The Research Asset Management Department shall receive and register the research assets formerly managed independently by Researcher X."
+book_doctor_reappointed_block_34,"5. Researcher X shall cooperate with the handover and submit a written self-examination as required."
+book_doctor_reappointed_block_35,"This adjustment shall not disrupt the normal continuation of the research project."
+book_doctor_reappointed_block_36,"V. Effect of the notice"
+book_doctor_reappointed_block_37,"This notice takes effect on 29 July 2203."
+book_doctor_reappointed_block_38,"All other research management and confidentiality rules not expressly amended by this notice remain in force."
+book_doctor_reappointed_block_40,"<b>Human Resources Management Department, Astar Intelligent Technology Group</b>"
+book_doctor_reappointed_block_41,"<b>29 July 2203</b>"
+book_doctor_reappointed_block_42,"<b>Approval result: Approved</b>"
+book_doctor_reappointed_block_43,"<b>Document status: Formally effective / Distributed</b>"
+book_doctor_reappointed_block_44,"<b>Personnel status: Employed</b>"
+book_doctor_reappointed_block_45,"<b>Position category: Senior Researcher</b>"
+# END ASTAR INTERNAL DOCUMENTS
+
+# BEGIN AI RESEARCH GUIDE
+book_ai_guide_tools_title,Tools and machines
+book_ai_guide_writer_heading,Disk writer
+book_ai_guide_writer,"Write a blank disk into an encoder or decoder. The source chip selects the family, and the selector chooses its shape."
+book_ai_guide_compiler_heading,Autoencoder
+book_ai_guide_compiler,"Install a base and arrange code components on its grid. Review the attributes, then compile an untrained AI model."
+book_ai_guide_server_heading,Server chassis
+book_ai_guide_server,"Fit hardware and a battery to train a model with data, or run a trained AI overnight to turn inputs into valuable goods."
+book_ai_guide_equipment_title,Preparing your equipment
+book_ai_guide_hardware_heading,Compute and memory
+book_ai_guide_hardware,"A server needs a CPU, a working GPU, memory and a battery. CPUs improve efficiency and GPUs supply compute. Installed memory must meet the model requirement. Check battery charge and the GPU’s actual condition."
+book_ai_guide_storage,"Data containers change appearance as they fill. Install one in a server to supply training data or collect extracted data. A data storage unit holds containers, while a code storage unit holds components and models."
+book_ai_guide_printing_title,Printing components
+book_ai_guide_print_setup_heading,Load the writer
+book_ai_guide_print_setup,"Open the disk writer. Put a battery in the power slot, a blank disk in the input slot, and an encoder or decoder chip in the chip slot."
+book_ai_guide_print_select_heading,Choose a shape and execute
+book_ai_guide_print_select,"Choose a component shape, check the preview, then press Execute. Encoders and decoders each offer several shapes for your later assembly."
+book_ai_guide_print_cost,Each successful write uses one blank disk and battery energy. The source chip stays in place for reuse. Collect the output and prepare the next component.
+book_ai_guide_components_title,Assembly components
+book_ai_guide_basic_parts_heading,"Encoders, decoders and bases"
+book_ai_guide_basic_parts,A model needs at least one encoder and one decoder. These provide performance and add memory and training requirements. The base sets the grid space and affects model memory demand.
+book_ai_guide_special_parts,"Links, feedback units, regularizers and similar parts are code components with special effects. Add them as needed. Certain combinations can provide extra bonuses for you to discover."
+book_ai_guide_task_head,A task head sets the model’s task type. Use at most one per assembly. A model assembled without a task head defaults to computing.
+book_ai_guide_compiling_title,Compiling your model
+book_ai_guide_assembly_figure,Assembly and attribute preview in the autoencoder
+book_ai_guide_assembly_place_heading,Install a base and place parts
+book_ai_guide_assembly_place,"Load a battery and base into the autoencoder. Place, rotate or flip components on the grid. You can leave empty spaces. Remove the components before changing the base."
+book_ai_guide_assembly_review_heading,Review and compile
+book_ai_guide_assembly_review,"Review memory, performance, durability, training work and data demand against your server’s capacity. Successful compilation immediately produces an untrained AI, consumes every grid component and uses energy. The base is retained."
+book_ai_guide_training_title,Training a model
+book_ai_guide_train_setup_heading,Install the model and data
+book_ai_guide_train_setup,"Put the untrained AI in the server’s model slot and a filled data container in the data slot. With CPU, GPU, memory and power ready, training advances overnight."
+book_ai_guide_train_budget_heading,Compute advances training and uses data
+book_ai_guide_train_budget,"Training work is the compute budget, while data demand is the total data consumed. Data is charged as progress advances. If a night’s data or energy is insufficient, training pauses until replenished."
+book_ai_guide_train_finish,"Main inputs lock during training. You can replace the battery and data container. Collect the trained AI from the output, then install it in the model slot to deploy it. Training preserves its durability."
+book_ai_guide_production_title,Deployment and production
+book_ai_guide_btc_heading,Computing tasks
+book_ai_guide_btc,Install a trained computing AI and unfinished BTC. Processing advances overnight. Collect finished BTC from the output. Rare BTC requires higher model performance and sufficient memory.
+book_ai_guide_intelligence,"<b>Intelligence production is in development.</b> Planned use combines a malicious-task AI, empty folders, Network Access and Packet Disguise. Check each decryption order’s requirements."
+book_ai_guide_production_cost,Each delivered batch spends one AI durability. Its final use still delivers. Keep output space free and replenish inputs and energy.
+book_ai_guide_extraction_title,Extracting reusable data
+book_ai_guide_extract_setup_heading,Load a carrier and a destination
+book_ai_guide_extract_setup,"With a trained computing or malicious-task AI, place a raw data carrier in the input and a container with free space in the data slot. Extracted data goes directly into the container for training or sale."
+book_ai_guide_extract_permissions_heading,Check the carrier type
+book_ai_guide_extract_permissions,"Computing or malicious-task AI can extract common and enterprise carriers. Military carriers require malicious-task AI. Local extraction works independently. More memory increases batch capacity, bounded by source data and free container space."
+book_ai_guide_extract_pause,A missing or full destination pauses extraction. Replace it to continue. Depleted carriers retain their shells. Each delivered batch costs one AI durability and supplies data for future training.
+book_ai_guide_expansion_title,Expanding your workshop
+book_ai_guide_network_heading,Coordinate work through a terminal
+book_ai_guide_network,"Upgrade switches with High-speed Connection, pair them, and install them in servers, a terminal and data storage units. Put the model and inputs in the terminal to use idle servers’ compute, memory and shared data. Power each device."
+book_ai_guide_biology_heading,Biological gameplay (in development)
+book_ai_guide_biology,"Planned biological tasks combine a trained model, a seed and an empty complex data container. A present, unlocked and extractable seed trait would provide data for DNA equipment. Gameplay is still being developed."
+# END AI RESEARCH GUIDE

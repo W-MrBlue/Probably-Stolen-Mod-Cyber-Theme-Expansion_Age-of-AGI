@@ -17,6 +17,7 @@
     <RetiredItemTexture Include="Textures\Items\common_data_disk.png;Textures\Items\common_data_disk_shabby.png;Textures\Items\enterprise_databox.png;Textures\Items\enterprise_databox_shabby.png;Textures\Items\military_terminal.png;Textures\Items\military_termina_shabby.png" />
     <RetiredItemTexture Include="Textures\Items\serverbox_stage3.png;Textures\Items\serverbox_stage4.png;Textures\Items\template_placeholder.png" />
     <RetiredItemTexture Include="Textures\Items\gpu_color_checker.png" />
+    <RetiredItemTexture Include="Textures\Items\doctor_transfer_cancelled.png;Textures\Items\doctor_reappointed.png" />
     <RetiredNpcTexture Include="Textures\Tasha_V1.png;Textures\npcs\Tasha_V1.png" />
     <ModRuntimeAsset Include="manifest.xml;Data\**\*;Textures\**\*.png;Textures\**\*.jpg;Sounds\*.wav;Sounds\*.ogg;Sounds\*.mp3;LootTables\*.json;Books\*.json" />
     <!-- Native UI sprite lookup scans Paper, not icons; keep icon source assets in icons. -->
@@ -29,7 +30,9 @@
     <ModStoryDocumentIcon Include="Textures\npcs\Quorra_wanted_small.png;Textures\npcs\Quorra_number_small.png" />
     <ModStoryDocumentDetail Include="Textures\npcs\Quorra_wanted.png;Textures\npcs\Quorra_number.png" />
     <ModRuntimeAsset Include="Textures\gpu_details\pos.csv" />
+    <ModRuntimeAsset Include="Npcs\Data\mainline.json" />
     <ModRuntimeAsset Include="preview.png" Condition="Exists('preview.png')" />
+    <ModRuntimeAsset Include="preview.jpg" Condition="Exists('preview.jpg')" />
     <None Update="@(ModRuntimeAsset)">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -74,6 +77,10 @@
     </Reference>
     <Reference Include="0Harmony">
       <HintPath>..\..\Probably Stolen_Data\Managed\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Febucci.TextAnimator.Runtime">
+      <HintPath>..\..\Probably Stolen_Data\Managed\Febucci.TextAnimator.Runtime.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

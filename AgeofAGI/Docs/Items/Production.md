@@ -10,6 +10,8 @@
 
 工作量、阈值与配方参数由 [server.csv](../../Data/Definitions/server.csv) 和 [encrypted_items.csv](../../Data/Definitions/encrypted_items.csv) 提供；物品初始价格仍只来自 [items.csv](../../Data/items.csv)。不应在 Helper、运行类或文档中建立第二套配置常量。
 
+加密配方通过 `required_switch_upgrades` 指定所需交换机升级。葵拉第一次解密任务（Astar加密日志）要求网络槽内装有网络交换机，并同时具备网络访问（2）和包体伪装（3）。条件不足时，机器状态及悬停信息显示“缺少交换机或必要交换机升级”；每次推进与事务提交前重新检查，暂停期间保留进度且不扣电、不扣原料或AI耐久。升级条件随当前批次冻结和保存，补齐条件后继续解密，交换机和升级均不按批次消耗。
+
 基因选择由 [ServerGeneSelector.cs](../../Items/Logic/Server/ServerGeneSelector.cs) 绑定种子身份。提取不改变种子数量、性状等级或热量；[ComplexDataState.cs](../../Items/Logic/ComplexData/ComplexDataState.cs) 沿用原生 DNA 字段，写入 rank 1、初始 4 次使用。显示补丁只处理模组的复杂数据容器；原生使用流程负责销毁耗尽容器。
 
 原始数据载体的抽取使用独立批次条件，不经过普通输出容量判断，详见 [DataExtraction.md](DataExtraction.md)。训练数据费用只适用于未训练模型的训练，不能加入成品 AI 生产。

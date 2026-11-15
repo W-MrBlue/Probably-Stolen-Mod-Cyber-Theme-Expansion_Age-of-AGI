@@ -1,6 +1,5 @@
 using System;
 using System.Globalization;
-using System.Collections;
 using System.Linq;
 using AgeOfAgi.Npcs;
 using HarmonyLib;
@@ -48,9 +47,12 @@ namespace AgeOfAgi.Items.Logic.Gpu
         private static void BuildNativeCalculator(InspectionUIManager manager)
         {
             TMP_InputField template = manager.apprisalServiceInputField;
-            Button[] buttons = manager.appraisalPanel.GetComponentsInChildren<Button>(true);
-            Button minus = buttons.First(button => NativeStep(button) < 0);
-            Button plus = buttons.First(button => NativeStep(button) > 0);
+            Button[] buttons = manager.appraisalPanel.GetComponentsInChildren<Button>(true)
+                .Where(IsNativePriceButton)
+                .OrderBy(button => manager.appraisalPanel.transform.InverseTransformPoint(button.transform.position).x)
+                .ToArray();
+            Button minus = buttons.First();
+            Button plus = buttons.Last();
             // The price panel's amount font may contain digits only. Use a native
             // language-aware label for all descriptive text instead.
             TextMeshProUGUI label = manager.confrontTitleTMP;
@@ -128,18 +130,16 @@ namespace AgeOfAgi.Items.Logic.Gpu
             calculatorRoot.SetActive(true);
         }
 
-        private static int NativeStep(Button button)
+        private static bool IsNativePriceButton(Button button)
         {
-            // Native price buttons serialize their signed step as an integer UnityEvent argument.
-            object group = AccessTools.Field(typeof(UnityEngine.Events.UnityEventBase), "m_PersistentCalls").GetValue(button.onClick);
-            var calls = (IEnumerable)AccessTools.Field(group.GetType(), "m_Calls").GetValue(group);
-            foreach (object call in calls)
+            // Identify the native controls through Unity's public event metadata.
+            // Their left/right layout selects the artwork; cloned listeners are replaced.
+            for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
             {
-                if ((string)AccessTools.Field(call.GetType(), "m_MethodName").GetValue(call) != nameof(InspectionUIManager.ChangeAppraisalServicePrice)) continue;
-                object arguments = AccessTools.Field(call.GetType(), "m_Arguments").GetValue(call);
-                return (int)AccessTools.Field(arguments.GetType(), "m_IntArgument").GetValue(arguments);
+                if (button.onClick.GetPersistentMethodName(i) == nameof(InspectionUIManager.ChangeAppraisalServicePrice))
+                    return true;
             }
-            return 0;
+            return false;
         }
 
         private static void ConfigureLocalization(GameObject node)

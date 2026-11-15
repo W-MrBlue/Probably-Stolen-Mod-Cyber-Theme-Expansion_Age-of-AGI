@@ -31,9 +31,39 @@ internal sealed class BehaviorTestFixture : IDisposable
                 string[] cells = line.Split(',');
                 WriteSprite(Path.Combine(fixture.Root, cells[0]), int.Parse(cells[1]), int.Parse(cells[2]), cells[3]);
             }
+            WriteMainlineFixture(fixture.Root);
             return fixture;
         }
         catch { fixture.Dispose(); throw; }
+    }
+
+    private static void WriteMainlineFixture(string root)
+    {
+        var catalog = new AgeOfAgi.Npcs.Stories.MainlineCatalog { SupplyBudget = 73, YDeposit = 17, YPayment = 29 };
+        foreach (string block in new[] { "supplies", "guide", "investigation_open", "investigation_identity", "investigation_main",
+            "investigation_equipment", "investigation_end", "mentor_delivery", "mentor_handover", "mentor_read", "mentor", "y_first", "y_first_after", "y_pickup", "y_pickup_after",
+            "y_second", "y_second_after", "identity_first", "identity_second", "quorra_progress", "quorra_report", "y_progress", "y_report" })
+        {
+            string action = block switch { "supplies" => "supplies", "guide" => "guide", "investigation_identity" => "formal_card",
+                "investigation_main" => "log", "investigation_equipment" => "equipment", "y_first" => "y_offer0",
+                "y_first_after" => "y_card", "y_second" => "y_offer1", _ => "" };
+            catalog.Scripts.Add(block, new() { new() { TextKey = "fixture_" + block, After = action,
+                Before = block == "y_pickup_after" ? "y_handover" : block == "mentor_handover" ? "present_evidence" : "" } });
+            if (block.EndsWith("_report") || block.EndsWith("_progress"))
+                catalog.Scripts[block].Add(new() { Speaker = "PLAYER", TextKey = "fixture_reply" });
+            if (block == "y_second")
+                catalog.Scripts[block].Add(new() { TextKey = "fixture_confirmation", Before = "y_offer1" });
+        }
+        foreach (string id in new[] { "life_support", "poison", "upper_visit" })
+            catalog.News.Add(new() { Id = id, TitleKey = "fixture_title", BodyKey = "fixture_body" });
+        Directory.CreateDirectory(Path.Combine(root, "Npcs", "Data"));
+        File.WriteAllText(Path.Combine(root, "Npcs", "Data", "mainline.json"), Newtonsoft.Json.JsonConvert.SerializeObject(catalog));
+        using var greetings = File.AppendText(Path.Combine(root, "Data", "client_dialogues.csv"));
+        foreach (var pair in new[] { ("supplies", "supplies"), ("guide_visit", "guide"), ("investigation", "investigation_open"),
+            ("mentor", "mentor_delivery"), ("y_first", "y_first"), ("y_pickup", "y_pickup"), ("y_second", "y_second"), ("scavenger", "scavenger") })
+            greetings.WriteLine("age_of_agi.story_" + pair.Item1 + ",1,fixture_" + pair.Item2 + ",");
+        foreach (string template in new[] { "water", "food", "medical" })
+            greetings.WriteLine("age_of_agi.story_visitor_fixture_" + template + ",1,fixture_news_topic_" + template + ",");
     }
 
     public void Dispose()

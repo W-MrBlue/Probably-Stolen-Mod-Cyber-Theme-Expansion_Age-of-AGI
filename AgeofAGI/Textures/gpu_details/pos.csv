@@ -24,8 +24,8 @@ memory_square_right_2,*,230,44,gpu_mem_normal_square,gpu_mem_lowfrequency_square
 memory_square_right_3,*,230,66,gpu_mem_normal_square,gpu_mem_lowfrequency_square,gpu_mem_mismatch_square,60,20,10,10
 memory_square_right_4,*,230,88,gpu_mem_normal_square,gpu_mem_lowfrequency_square,gpu_mem_mismatch_square,60,20,10,10
 memory_square_right_5,*,230,130,gpu_mem_normal_square,gpu_mem_lowfrequency_square,gpu_mem_mismatch_square,60,20,10,10
-goldfinger_up,*,42,15,gpu_goldfinger_up,gpu_goldfinger_up_wrongcolor,gpu_goldfinger_up_wrongcolor1,70,5,15,10
-goldfinger_down,*,74,163,gpu_goldfinger_down,gpu_goldfinger_down_wrongcolor,gpu_goldfinger_down_wrongcolor1,70,5,15,10
+goldfinger_up,*,42,15,gpu_goldfinger_up,gpu_goldfinger_up_wrongcolor,gpu_goldfinger_up_wrongcolor1,180,5,5,10
+goldfinger_down,*,74,163,gpu_goldfinger_down,gpu_goldfinger_down_wrongcolor,gpu_goldfinger_down_wrongcolor1,180,5,5,10
 power_interface,*,285,10,gpu_power_interface,,,90,0,0,10
 # Power modules: right column from top to bottom.
 power_module_1,*,303,43,gpu_power_module,,,60,0,0,40
