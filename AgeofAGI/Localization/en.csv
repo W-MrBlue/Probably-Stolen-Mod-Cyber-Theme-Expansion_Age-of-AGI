@@ -176,7 +176,7 @@ ai_stat_predicted_durability,Predicted initial durability: {0:0.####}
 ai_task_computing,Computing
 ai_task_biological_analysis,Biochemical
 item_part_head_awareness_name,Perception Task Head
-item_part_head_awareness_desc,Sets the model task to sensory analysis. At most one task head.
+item_part_head_awareness_desc,Doubles base durability and uses parsed data and compute to forecast market events after training. One task head per model.
 item_part_head_awareness_comment,
 item_part_head_aggression_name,Malicious Task Head
 item_part_head_aggression_desc,Sets the model task to intelligence intrusion. At most one task head.
@@ -225,17 +225,21 @@ item_ns_upgrade_module1_name,High-speed Connection Upgrade
 item_ns_upgrade_module1_desc,A network switch upgrade. Its effect is planned for future development.
 item_ns_upgrade_module1_comment,
 item_ns_upgrade_module2_name,Network Access Upgrade
-item_ns_upgrade_module2_desc,Enables network access as a server recipe condition.
+item_ns_upgrade_module2_desc,Used to upgrade network switch functions.
 item_ns_upgrade_module2_comment,
 item_ns_upgrade_module3_name,Packet Disguise Upgrade
-item_ns_upgrade_module3_desc,Enables packet disguise as a server recipe condition.
+item_ns_upgrade_module3_desc,Used to upgrade network switch functions.
 item_ns_upgrade_module3_comment,
 net_switch_stat_upgrade,Installed: {0}
 compiler_multiple_regularizers,At most one regularization component is allowed.
 ai_task_sensory_analysis,Perception
 ai_task_intelligence_intrusion,Malicious
 server_invalid_production_model,The trained AI has invalid attributes or insufficient durability.
-server_no_recipe,No matching production task. Sensory analysis tasks are not implemented yet.
+server_no_recipe,No matching production task.
+server_forecast_data,Insufficient parsed data for a market forecast.
+server_forecast_cooldown,Waiting for a market event to become available.
+server_forecast_remaining,Data still required for forecast: {0}
+server_forecast_progress,Market forecast progress: {0:0.##}/{1:0.##} ({2:0.#}%)
 server_choose_gene,Insert an empty complex data container and a seed. Choose a gene entry.
 server_network_upgrades_required,Missing network switch or required switch upgrades
 server_gene_panel,Gene data

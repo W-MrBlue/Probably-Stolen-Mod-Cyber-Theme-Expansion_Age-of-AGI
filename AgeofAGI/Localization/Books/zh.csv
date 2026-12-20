@@ -23,10 +23,12 @@ book_gpu_guide_core_vector_caption,"""矢量""显卡"
 book_gpu_guide_core_matrix_caption,"""矩阵""显卡"
 book_gpu_guide_core_mismatch_warning,若核心与显卡型号不匹配，则显卡无法使用
 
+
+
 # BEGIN ASTAR INTERNAL DOCUMENTS
 book_doctor_transfer_cancelled_company,"Astar智能科技集团"
 book_doctor_transfer_cancelled_reference,"AST-HR-22030726-INV"
-book_doctor_transfer_cancelled_block_01,"<b>关于X研究员重大研究安全管理失职的责任追究及司法移送决定</b>"
+book_doctor_transfer_cancelled_block_01,"<b>关于拉斐尔博士重大研究安全管理失职的责任追究及司法移送决定</b>"
 book_doctor_transfer_cancelled_block_02,"<b>文件编号：</b> AST-HR-22030726-INV"
 book_doctor_transfer_cancelled_block_03,"<b>关联项目编号：</b> 22021130-ISO-TS-Y"
 book_doctor_transfer_cancelled_block_04,"<b>密级：</b> 绝密"
@@ -40,7 +42,7 @@ book_doctor_transfer_cancelled_block_12,"根据现阶段调查结果，相关研
 book_doctor_transfer_cancelled_block_13,"上述管理失职行为可能对事故的发生及后续影响构成重要因素。"
 book_doctor_transfer_cancelled_block_14,"经集团执行管理办公室与法务部门初步审议，决定对相关责任人员启动进一步追责程序。"
 book_doctor_transfer_cancelled_block_15,"二、责任认定"
-book_doctor_transfer_cancelled_block_16,"经初步调查，X研究员作为相关项目首席研究负责人，在项目管理及安全风险控制过程中存在以下问题："
+book_doctor_transfer_cancelled_block_16,"经初步调查，拉斐尔博士作为相关项目首席研究负责人，在项目管理及安全风险控制过程中存在以下问题："
 book_doctor_transfer_cancelled_block_17,"1. 未充分履行项目负责人安全管理职责，对实验环境中出现的异常情况未作及时、完整的风险评估。"
 book_doctor_transfer_cancelled_block_18,"2. 未按照既定程序启动必要的安全审查及异常上报流程。"
 book_doctor_transfer_cancelled_block_19,"3. 在相关安全风险尚未得到充分排除的情况下，继续组织实施部分研究活动。"
@@ -48,7 +50,7 @@ book_doctor_transfer_cancelled_block_20,"4. 未能确保项目运行过程符合
 book_doctor_transfer_cancelled_block_21,"上述行为已构成重大研究安全管理失职。"
 book_doctor_transfer_cancelled_block_22,"三、拟处理决定"
 book_doctor_transfer_cancelled_block_23,"根据集团研究安全管理规定及重大事故责任追究程序，拟作出以下处理："
-book_doctor_transfer_cancelled_block_24,"<b>一、解除X研究员在集团内担任的全部研究及管理职务。</b>"
+book_doctor_transfer_cancelled_block_24,"<b>一、解除拉斐尔博士在集团内担任的全部研究及管理职务。</b>"
 book_doctor_transfer_cancelled_block_25,"终止其参与相关研究项目的授权，撤销其全部实验环境访问权限及研究资产管理权限。"
 book_doctor_transfer_cancelled_block_26,"<b>二、暂停其对集团研究资料及计算设施的访问。</b>"
 book_doctor_transfer_cancelled_block_27,"由信息安全部、研发资产管理部对其管理及使用的研究数据、实验设备和相关技术成果进行统一清点、登记与封存。"
@@ -73,7 +75,7 @@ book_doctor_transfer_cancelled_block_46,"<b>撤回依据：</b> 集团执行管�
 book_doctor_transfer_cancelled_block_47,"<b>备注：</b> 本文件未正式签发，所列处分及司法移送事项未进入执行程序。后续人员处理以正式生效文件为准。"
 book_doctor_reappointed_company,"Astar智能科技集团"
 book_doctor_reappointed_reference,"AST-HR-22030729-ADJ"
-book_doctor_reappointed_block_01,"<b>关于X研究员岗位调整及研究权限变更的通知</b>"
+book_doctor_reappointed_block_01,"<b>关于拉斐尔博士岗位调整及研究权限变更的通知</b>"
 book_doctor_reappointed_block_02,"<b>文件编号：</b> AST-HR-22030729-ADJ"
 book_doctor_reappointed_block_03,"<b>密级：</b> 机密"
 book_doctor_reappointed_block_04,"<b>签发日期：</b> 2203年7月29日"
@@ -83,20 +85,20 @@ book_doctor_reappointed_block_07,"<b>主送：</b> 研发管理委员会、集�
 book_doctor_reappointed_block_08,"<b>抄送：</b> 法务与知识产权部、相关研究部门"
 book_doctor_reappointed_block_10,"一、调整背景"
 book_doctor_reappointed_block_11,"根据集团近期研究安全专项审查结果，相关研究项目在异常情况处置、安全审查执行及风险控制方面存在管理问题。"
-book_doctor_reappointed_block_12,"X研究员作为项目首席研究负责人，未能充分履行研究安全管理职责，对部分异常情况处置不及时，未严格执行既定安全审查及上报程序。"
-book_doctor_reappointed_block_13,"经集团管理层专项审议，决定对X研究员现有岗位及研究权限进行调整。"
+book_doctor_reappointed_block_12,"拉斐尔博士作为项目首席研究负责人，未能充分履行研究安全管理职责，对部分异常情况处置不及时，未严格执行既定安全审查及上报程序。"
+book_doctor_reappointed_block_13,"经集团管理层专项审议，决定对拉斐尔博士现有岗位及研究权限进行调整。"
 book_doctor_reappointed_block_14,"二、岗位调整"
 book_doctor_reappointed_block_15,"<b>1. 现任职务调整</b>"
-book_doctor_reappointed_block_16,"免去X研究员相关研究项目首席研究负责人职务。"
+book_doctor_reappointed_block_16,"免去拉斐尔博士相关研究项目首席研究负责人职务。"
 book_doctor_reappointed_block_17,"撤销其项目管理、人员调配、研究资源审批及实验资产独立管理权限。"
 book_doctor_reappointed_block_18,"<b>2. 研究人员资格保留</b>"
-book_doctor_reappointed_block_19,"保留X研究员高级研究员职务，允许其继续参与集团指定范围内的研究工作。"
+book_doctor_reappointed_block_19,"保留拉斐尔博士高级研究员职务，允许其继续参与集团指定范围内的研究工作。"
 book_doctor_reappointed_block_20,"调整后不再承担项目组织、研究资源分配及安全管理决策职责。"
 book_doctor_reappointed_block_21,"<b>3. 管理关系调整</b>"
-book_doctor_reappointed_block_22,"X研究员后续研究工作由集团研发管理委员会统一安排，并接受指定项目负责人的直接监督。"
+book_doctor_reappointed_block_22,"拉斐尔博士后续研究工作由集团研发管理委员会统一安排，并接受指定项目负责人的直接监督。"
 book_doctor_reappointed_block_23,"涉及研究方向、实验计划及技术成果使用的重大事项，须按规定提交审批。"
 book_doctor_reappointed_block_24,"三、研究权限管理"
-book_doctor_reappointed_block_25,"1. X研究员保留经批准的必要研究数据访问权限。"
+book_doctor_reappointed_block_25,"1. 拉斐尔博士保留经批准的必要研究数据访问权限。"
 book_doctor_reappointed_block_26,"2. 不得独立执行实验样本复制、状态迁移、研究资产导出及安全机制修改等高权限操作。"
 book_doctor_reappointed_block_27,"3. 涉及受限研究资料、历史实验记录及相关数据资产的访问，须遵守集团统一研发资产管理规定。"
 book_doctor_reappointed_block_28,"4. 信息安全部负责重新核定相关系统访问权限，并对后续研究活动实施必要的安全审计。"
@@ -104,8 +106,8 @@ book_doctor_reappointed_block_29,"四、执行安排"
 book_doctor_reappointed_block_30,"1. 人力资源管理部负责完成岗位及人员管理关系调整。"
 book_doctor_reappointed_block_31,"2. 研发管理委员会负责安排后续研究任务及管理监督工作。"
 book_doctor_reappointed_block_32,"3. 信息安全部负责完成实验环境访问权限变更。"
-book_doctor_reappointed_block_33,"4. 研发资产管理部负责接收并登记原由X研究员独立管理的相关研究资产。"
-book_doctor_reappointed_block_34,"5. X研究员应配合完成工作交接，并按照要求提交书面检讨。"
+book_doctor_reappointed_block_33,"4. 研发资产管理部负责接收并登记原由拉斐尔博士独立管理的相关研究资产。"
+book_doctor_reappointed_block_34,"5. 拉斐尔博士应配合完成工作交接，并按照要求提交书面检讨。"
 book_doctor_reappointed_block_35,"本次调整不影响相关研究项目的正常开展。"
 book_doctor_reappointed_block_36,"五、通知效力"
 book_doctor_reappointed_block_37,"本通知自2203年7月29日起生效。"
@@ -119,54 +121,74 @@ book_doctor_reappointed_block_45,"<b>岗位类别：高级研究员</b>"
 # END ASTAR INTERNAL DOCUMENTS
 
 # BEGIN AI RESEARCH GUIDE
-book_ai_guide_tools_title,工具与机器
-book_ai_guide_writer_heading,磁盘写入器
-book_ai_guide_writer,将空白磁盘写成编码器或解码器。源芯片决定组件家族，选择按钮决定输出形状。
-book_ai_guide_compiler_heading,自动编码器
-book_ai_guide_compiler,安装基座后，在网格内摆放代码组件。查看属性预览，再点击编译，取得未训练的AI模型。
-book_ai_guide_server_heading,服务器机箱
-book_ai_guide_server,装好硬件与电池，用数据训练模型，或让已训练的AI在夜间处理原料、产出有价值的物品。
-book_ai_guide_equipment_title,工具与机器 · 准备工作
-book_ai_guide_hardware_heading,算力与内存
-book_ai_guide_hardware,服务器需要CPU、可用显卡、内存和电池。CPU提升计算效率，显卡提供算力。安装内存须达到模型要求。检查电量与显卡真实状态，再安排工作。
-book_ai_guide_storage,解析数据容器随内容量改变外观，可放入服务器供训练或接收抽取结果。数据存储器用于集中容纳这些容器，代码存储器用于收纳组件与模型。
-book_ai_guide_printing_title,组件打印
-book_ai_guide_print_setup_heading,装入电池、硬盘与芯片
-book_ai_guide_print_setup,打开磁盘写入器，将电池装入供电槽，空白磁盘放入输入槽，编码器芯片或解码器芯片放入芯片槽。
-book_ai_guide_print_select_heading,选择形状并执行
-book_ai_guide_print_select,点击“选择组件”，挑选需要的形状，确认预览后点击“执行”。编码器与解码器各有多种形状，可为后续装配预先准备。
-book_ai_guide_print_cost,每次成功写入消耗一块空白磁盘和电量，源芯片保留，可重复使用。取走输出组件后，继续准备下一块。
-book_ai_guide_components_title,编译装配 · 认识组件
-book_ai_guide_basic_parts_heading,编码器、解码器与基座
-book_ai_guide_basic_parts,一个模型至少需要一个编码器和一个解码器。它们提供基础性能，也增加内存与训练需求。基座决定网格空间，并影响模型内存要求。
-book_ai_guide_special_parts,链接器、反馈器、正则化组件等是具有特殊效果的代码组件，可按需要加入装配。某些特殊的组合配置还能带来额外加成，值得自行尝试。
-book_ai_guide_task_head,任务头决定模型的任务方向。每次装配最多放一个任务头。不放任务头时，模型默认执行计算任务。
-book_ai_guide_compiling_title,编译装配 · 制作模型
-book_ai_guide_assembly_figure,自动编码器中的装配与编译预览示例
-book_ai_guide_assembly_place_heading,安装基座，摆放组件
-book_ai_guide_assembly_place,在自动编码器中装入电池与基座，将准备好的组件放入网格。可以旋转或翻转组件。无需填满网格。网格内仍有组件时，先取出组件再更换基座。
-book_ai_guide_assembly_review_heading,检查属性，再点击编译
-book_ai_guide_assembly_review,查看内存要求、性能、耐久、训练量和数据需求，确认现有服务器能够负担。成功编译立即生成未训练的AI，消耗网格内全部组件与本次电量，保留基座。
-book_ai_guide_training_title,训练 · 让模型学会工作
-book_ai_guide_train_setup_heading,模型与数据各归其位
-book_ai_guide_train_setup,将未训练的AI装入服务器模型槽，将装有解析数据的容器放入数据容器槽。确认CPU、显卡、内存和供电就绪，服务器会在夜间推进训练。
-book_ai_guide_train_budget_heading,算力决定进度，数据随进度消耗
-book_ai_guide_train_budget,训练量表示需要完成的计算工作，数据需求表示训练总共要消耗的解析数据。每晚按进度扣数据。当晚所需数据或电量不足时暂停，补足后继续。
-book_ai_guide_train_finish,训练期间主要输入会锁定，电池与数据容器仍可更换。完成后从输出区取走AI模型，再装回模型槽用于部署。训练保留模型耐久。
-book_ai_guide_production_title,部署 · 加工产生价值
-book_ai_guide_btc_heading,计算任务
-book_ai_guide_btc,把已训练的计算AI装入模型槽，将未完成的BTC放入输入区。服务器夜间推进加工，完成品进入输出区。稀有BTC还要求更高的模型性能与足够内存。
-book_ai_guide_intelligence,<b>情报生产正在开发中。</b>计划由恶意任务AI将空文件夹加工为机密情报，并配合网络访问与包体伪装升级。解密委托的要求以各任务说明为准。
-book_ai_guide_production_cost,生产按实际完成并交付的批次消耗AI耐久。最后一次使用仍会交付产物，随后模型耗尽。及时腾出输出空间，并检查原料和电量。
-book_ai_guide_extraction_title,部署 · 抽取与补充数据
-book_ai_guide_extract_setup_heading,载体放输入，容器接数据
-book_ai_guide_extract_setup,使用已训练的计算或恶意任务AI，将原始数据载体放入输入区，并在数据容器槽安装有空余空间的容器。抽取结果直接写入容器，可留作训练或出售。
-book_ai_guide_extract_permissions_heading,先确认载体类型
-book_ai_guide_extract_permissions,普通与企业载体可由计算或恶意任务AI抽取。军用载体需要恶意任务AI。本地载体抽取可以独立进行。装更多内存可提高标准批量，实际批量也受源数据与容器余量限制。
-book_ai_guide_extract_pause,容器缺失或已满时会暂停，可更换容器后继续。载体耗尽后保留外壳。每完成一批抽取消耗一次AI耐久，取得的数据可以补充下一轮训练。
-book_ai_guide_expansion_title,部署 · 扩展用途
-book_ai_guide_network_heading,通过终端集中处理
-book_ai_guide_network,为交换机安装高速连接升级，再将交换机相互配对，分别装入服务器、终端与数据存储器。终端放置模型和任务原料，可使用网络内空闲服务器的算力、内存和共享数据。各设备仍需供电。
-book_ai_guide_biology_heading,生物玩法（正在开发中）
-book_ai_guide_biology,计划让带有生化任务头的模型配合种子与空复杂数据容器工作，选择种子已有、已解锁且可提取的性状，制作供DNA设备使用的数据。具体玩法仍在开发中。
+book_server_guide_title,炼丹从入门入土
+book_server_guide_subtitle,服务器使用说明
+book_server_guide_1_title,服务器准备
+book_server_guide_1_p0,服务器可用于训练AI模型，以及部署已训练的AI处理各类任务。使用前，将CPU、显卡、内存和电池安装到对应槽位。
+book_server_guide_1_p1,显卡提供基础算力，CPU提高计算效率。安装的内存容量必须满足模型要求，电池应具有足够的剩余电量。显卡的实际状态可能与标签标注不同，使用前应检查硬件。
+book_server_guide_1_p2,服务器在夜间进行工作。未能开始工作时，可查看机器状态，确认硬件、模型、原料和供电是否符合要求。
+book_server_guide_2_title,AI训练
+book_server_guide_2_p0,将未训练的AI模型放入模型槽，并在数据容器槽中安装装有解析数据的容器。满足硬件、内存和供电要求后，服务器将在夜间推进训练。
+book_server_guide_2_p1,模型的训练量表示需要完成的计算工作，数据需求表示完成训练所需的解析数据总量。训练进度由算力决定，解析数据随实际进度消耗。当晚所需的数据或电量不足时，训练暂停，补足后继续。
+book_server_guide_2_p2,训练期间，模型及主要硬件会被锁定。电池和数据容器仍可更换。
+book_server_guide_2_p3,训练完成后，从输出区取出AI模型。将其重新放入模型槽，即可用于部署任务。训练不会消耗模型耐久。
+book_server_guide_3_title,AI部署
+book_server_guide_3_p0,将已训练的AI模型放入模型槽，再向输入区放入与其任务类型对应的原料。服务器将在夜间进行处理，完成后将产物送入输出区。
+book_server_guide_3_p1,计算型AI可以加工未完成的BTC。稀有BTC还需满足相应的模型性能和内存要求。
+book_server_guide_3_p2,生化任务AI可以配合种子和空复杂数据容器制作性状数据。放入原料后，在基因面板选择种子已有、已解锁且可以提取的性状。完成处理后，种子保留，制成的数据可供DNA设备使用。
+book_server_guide_3_p3,生产速度受硬件算力和模型性能共同影响。每成功完成并交付一批产物，消耗一次模型耐久。最后一次使用仍会先交付产物，随后模型耗尽。
+book_server_guide_3_p4,感知AI从数据容器读取解析数据，无需输入原料。至少运行三晚后，输出一张未来市场情报单，事件同步标入日历。
+book_server_guide_4_title,数据解析
+book_server_guide_4_p0,数据解析可将原始数据载体中的内容转入解析数据容器。
+book_server_guide_4_p1,将载体放入服务器输入区，安装已训练的计算型或恶意任务AI，并在数据容器槽中放入具有剩余容量的容器。解析所得数据直接写入容器。
+book_server_guide_4_p2,普通和企业数据载体可由计算型或恶意任务AI处理。军用载体需要恶意任务AI。本地数据解析不要求安装交换机。
+book_server_guide_4_p3,内存容量决定标准解析批量，实际批量还受载体剩余数据和目标容器剩余容量限制。容器缺失或已满时，任务暂停并保留进度；更换合适的容器后继续。
+book_server_guide_4_p4,每完成一批解析，消耗一次AI耐久。载体中的数据耗尽后，其外壳保留。取得的解析数据可以用于后续训练。
+book_server_guide_5_title,加密物品解密
+book_server_guide_5_p0,部分加密物品可以交由服务器处理。使用前，检查物品要求的AI任务类型及附加条件。
+book_server_guide_5_p1,将加密物品放入输入区，安装对应的已训练AI。若配方要求交换机升级，须在机器的网络槽中装入具备相应升级的自有交换机。
+book_server_guide_5_p2,缺少交换机或必要升级时，任务暂停。暂停期间保留进度，不消耗电量、原料或AI耐久。补齐条件后继续处理。
+book_server_guide_5_p3,解密完成时，消耗任务原料并交付结果，同时消耗一次AI耐久。部分物品会产生多份文件，应为全部产物预留输出空间。交换机及其已安装升级不会随解密消耗。
+book_ai_research_guide_title,AI研究入门指南
+book_ai_research_guide_subtitle,模块化模型构建与分布式部署研究
+book_ai_research_guide_1_title,研究对象与组件制备
+book_ai_research_guide_1_p0,模块化AI构建以代码组件为基本研究对象，通过组件选择、空间布局及功能连接形成具有不同属性的模型。模型设计需要同时考虑性能、内存占用、耐久，以及后续训练所需的计算工作和数据。
+book_ai_research_guide_1_p1,磁盘写入器用于制备基础代码组件。设备安装电池后，将空白磁盘放入输入槽，将编码器或解码器源芯片放入芯片槽，再选择所需形状并执行写入。成功写入消耗空白磁盘及电量，源芯片保留，可重复使用。
+book_ai_research_guide_1_p2,同一家族的组件具有不同形状。形状影响其在网格中的排列方式及与其他组件建立有效接触的可能性。因此，组件制备宜与布局设计结合进行。制备完成的组件及模型可存放于代码存储器，便于后续装配与对照。
+book_ai_research_guide_2_title,基座约束与模型构成
+book_ai_research_guide_2_p0,基座规定自动编码器的可用装配空间，并影响最终模型的内存需求。较大的装配空间能够容纳更多组件，同时也可能形成超出既有硬件承载能力的模型。基座选择应以目标用途及可用内存为约束。
+book_ai_research_guide_2_p1,一个有效模型至少包含一个编码器和一个解码器。基础组件提供性能，同时增加内存、训练工作及训练数据需求。相同组件的重复使用还可能降低模型耐久，因此，组件数量增加并不必然带来更合理的设计。
+book_ai_research_guide_2_p2,装配无需占满全部网格。应结合模型预期用途，在性能、训练成本与可用寿命之间进行取舍。
+book_ai_research_guide_3_title,装配方法与属性评估
+book_ai_research_guide_3_p0,装配在自动编码器中进行。安装电池和基座后，将代码组件放入网格，通过移动、旋转及翻转调整布局。网格中存在组件时，基座保持锁定；更换基座前须先移出组件。
+book_ai_research_guide_3_p1,编译将消耗网格内全部组件及本次所需电量，生成一个未训练的AI模型。基座保留，可用于后续装配。
+book_ai_research_guide_continued,续页
+book_ai_research_guide_3_p2,属性预览可用于检查基础性能、内存、耐久及训练预算，但部分由整体布局形成的结构效应仅在编译后体现。模型评估应同时记录编译前的布局与编译后的实际属性，避免仅依据单项性能判断方案优劣。
+book_ai_research_guide_3_p3,比较不同设计时，宜尽量保持其余条件一致，分别观察组件选择、空间安排及功能连接带来的变化。
+book_ai_research_guide_4_title,连接与反馈机制
+book_ai_research_guide_4_p0,连接器能够提高有效配对的编码器与解码器的性能贡献。有效连接要求连接器两条短边外侧的相邻格分别接触编码器和解码器的实际占用部分。长边接触、对角接触及外框内空白区域均不能建立该连接。
+book_ai_research_guide_4_p1,连接关系采用一对一配对。同一基础组件不会因周围存在多个连接器而重复取得连接收益。
+book_ai_research_guide_4_p2,反馈器同样通过两条短边外侧建立编解码配对，其主要作用是降低相关组件的训练工作需求。反馈机制由此为计算资源受限的模型训练提供了调整空间。
+book_ai_research_guide_4_p3,连接与反馈应作为布局设计的一部分进行考察。组件在图形上接近，并不等同于已经形成有效功能关系。
+book_ai_research_guide_5_title,特殊组件与任务分化
+book_ai_research_guide_5_p0,特殊代码组件用于调整模型的训练特征、使用寿命及执行方式。
+book_ai_research_guide_5_p1,正则化组件提高模型耐久，每次装配最多使用一个。残差桥在满足相应连接条件时降低训练工作需求，同时增加内存需求。批处理器通过组织编码器形成批处理能力，使模型能够在同一夜间尝试更多批次，但各批次仍共享可用算力，且模型训练工作随之增加。
+book_ai_research_guide_5_p2,任务头决定模型的任务方向。未安装任务头时，模型执行计算任务；安装恶意、生化或感知任务头后，模型转向相应任务。每次装配最多安装一个任务头。感知模型初始耐久翻倍。
+book_ai_research_guide_5_p3,部分组件组合与编解码布局能够产生额外的结构效应，其结果不能完全由各组件的独立作用推断。此类效应可通过保留布局记录、比较编译产物及重复验证加以研究。
+book_ai_research_guide_6_title,网络连接与模块功能
+book_ai_research_guide_6_p0,交换机为设备之间的资源协作提供连接基础。单台服务器的独立训练及本地数据解析可以在未安装交换机的条件下进行。
+book_ai_research_guide_6_p1,建立本地网络时，应先为参与连接的交换机安装高速连接升级，再通过将一个交换机用于另一个交换机建立配对，最后将其分别安装至设备的网络槽。交换机编号及配对关系随物品保存，需要重新组织网络时可清空配对。
+book_ai_research_guide_6_p2,高速连接、网络访问和包体伪装具有不同用途。高速连接用于设备互联；网络访问与包体伪装可作为特定任务的执行条件。
+book_ai_research_guide_6_p3,网络模块的选择应依据具体任务要求。安装更多模块并不直接构成通用的性能提升。
+book_ai_research_guide_7_title,数据存储与共享
+book_ai_research_guide_7_p0,解析数据容器承载模型训练及载体解析所使用的数据。普通与高容量容器具有不同的容量，其外观随装填程度变化。容器耗空后保留外壳，可以再次装填。
+book_ai_research_guide_7_p1,服务器中的数据容器既可以为训练提供数据，也可以接收解析结果。代码存储器则用于保存代码组件及AI模型，两者承担不同的存储职责。
+book_ai_research_guide_7_p2,数据存储器用于集中容纳解析数据容器。安装电池及已配对的交换机后，其容器内的数据与剩余容量可供同网终端使用。设备本身不生成解析数据。向机器投入六块空白硬盘，可以进行一次容量扩建。
+book_ai_research_guide_7_p3,容器允许取放。移走所需数据或耗尽可用容量时，依赖该资源的任务可能暂停。因此，研究系统的持续运行能力时，应同时考察数据供给和目标容量。
+book_ai_research_guide_8_title,分布式执行与调度约束
+book_ai_research_guide_8_p0,分布式处理终端用于组织同网设备完成模型训练及生产任务。终端安装电池、交换机和模型，并根据任务放入原料；同网服务器提供可用的基础硬件算力与内存，数据存储器提供共享数据及容纳空间。
+book_ai_research_guide_8_p1,生产任务采用终端自身模型的性能与耐久。供给服务器中安装的AI不会为终端任务额外叠加性能。
+book_ai_research_guide_8_p2,服务器优先执行自身的本地任务。同一台供给服务器在同一调度中仅分配给一个终端，因此，网络中的设备总数不能直接等同于某个终端实际取得的资源规模。
+book_ai_research_guide_8_p3,终端的批处理上限受实际分配的服务器数量及模型批处理能力影响，各批次共享当晚的总算力预算。训练仅推进一份聚合计算工作。各参与设备仍需满足供电要求，成功交付生产批次时消耗终端模型的耐久。
+book_ai_research_guide_8_p4,分布式方案的评估应以实际分配资源、任务进度和资源消耗为依据，同时检查本地任务竞争、数据供应及供电条件。
 # END AI RESEARCH GUIDE

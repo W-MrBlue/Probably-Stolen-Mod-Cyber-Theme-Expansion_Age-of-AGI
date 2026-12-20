@@ -1,0 +1,82 @@
+{
+  "id": "quorra_note",
+  "title": "quorra_note",
+  "background": "age_of_agi:Quorra_msg",
+  "width": 536,
+  "height": 352,
+  "designWidth": 268,
+  "designHeight": 176,
+  "posX": 47.5,
+  "posY": 4.5,
+  "chrome": [
+    {
+      "type": "button",
+      "id": "close",
+      "x": 251,
+      "y": 4,
+      "w": 14,
+      "h": 15,
+      "sprite": "age_of_agi:paper_buttons_close3",
+      "action": "close"
+    },
+    {
+      "type": "button",
+      "id": "zoom",
+      "x": 231,
+      "y": 4.5,
+      "w": 14,
+      "h": 15,
+      "sprite": "age_of_agi:paper_buttons_screen_0",
+      "action": "zoom"
+    }
+  ],
+  "templates": [],
+  "pages": [
+    {
+      "name": "page1",
+      "slots": {},
+      "elements": [
+        {
+          "type": "text",
+          "id": "book2_quorra_note_0",
+          "loc": "book2_quorra_note_0",
+          "x": 28,
+          "y": 42,
+          "w": 212,
+          "h": 22,
+          "fontSize": 13,
+          "style": "body",
+          "color": "303030",
+          "wrap": false
+        },
+        {
+          "type": "text",
+          "id": "book2_quorra_note_1",
+          "loc": "book2_quorra_note_1",
+          "x": 28,
+          "y": 68,
+          "w": 212,
+          "h": 22,
+          "fontSize": 13,
+          "style": "body",
+          "color": "303030",
+          "wrap": false
+        },
+        {
+          "type": "text",
+          "id": "book2_quorra_note_2",
+          "loc": "book2_quorra_note_2",
+          "x": 28,
+          "y": 112,
+          "w": 212,
+          "h": 22,
+          "fontSize": 13,
+          "style": "body",
+          "color": "303030",
+          "wrap": false,
+          "align": "right"
+        }
+      ]
+    }
+  ]
+}

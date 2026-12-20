@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace AgeOfAgi.Npcs.Stories
 {
-    internal static class MainlineStories
+    internal static partial class MainlineStories
     {
         private static System.Action pendingOffer;
         private static StoreClient offerClient;
@@ -55,6 +55,8 @@ namespace AgeOfAgi.Npcs.Stories
             var second = Visit("y_second", "y_second", null, true);
             AddBlock(second, "y_second_after", null, "y_second");
             yield return second;
+            if (Mainline.Catalog.Scripts.ContainsKey("y_pickup1"))
+                foreach (var continuation in ContinuationDefinitions()) yield return continuation;
         }
 
         private static StoryDefinition Visit(string id, string block, string outcome, bool y = false)
@@ -78,6 +80,7 @@ namespace AgeOfAgi.Npcs.Stories
                     TextKey = line.TextKey, Speaker = line.Speaker,
                     Next = last ? next : block + "_" + (index + 1),
                     Enter = session => Action(line.Before, session),
+                    RequiredItems = EvidenceItems(line.Before),
                     AfterText = session => Action(line.After, session),
                     Outcome = last ? outcome : null
                 };
@@ -94,10 +97,23 @@ namespace AgeOfAgi.Npcs.Stories
 
         private static StoryNode Last(StoryDefinition story, string block) => story.Nodes[block + "_" + (Mainline.Catalog.Scripts[block].Count - 1)];
 
+        private static string[] EvidenceItems(string action)
+        {
+            switch (action)
+            {
+                case "present_drive": return new[] { Id("suspicious_hard_drive") };
+                case "present_notebook": return new[] { Id("suspicious_notebook") };
+                case "present_iso_evidence": return new[] { Id("suspicious_hard_drive"), Id("iso_metadata") };
+                case "present_metadata": return new[] { Id("iso_metadata") };
+                default: return null;
+            }
+        }
+
         private static StoreClient Blueprint(string id, bool y)
         {
             var client = new StoreClient { identifier = id, displayName = Mainline.Text(y ? "ml_y_name" : "npc_quorra_name"),
                 spriteName = y ? MainlinePortrait.SpriteId : QuorraStoryClient.SpriteId,
+                bubbleColor = y ? "dark" : "DEFAULT",
                 clientIntent = StoreClient.ClientIntent.DIALOGUE, dismissable = false, nonShootable = true };
             StoreClientFactionSetup.InitLowerLevelCitizen(client);
             if (id == Mainline.Prefix + "supplies") client.OnDismiss = CompleteSupplies;

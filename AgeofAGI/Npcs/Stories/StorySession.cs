@@ -27,34 +27,56 @@ namespace AgeOfAgi.Npcs.Stories
             {
                 tail = ClientDialogueCatalog.Apply(Client, Definition.Id);
                 head = Client.mainDialogue;
+                if (node.Speaker != "CLIENT")
+                    for (Dialogue line = head; line != null; line = line.nextDialogue) line.title = node.Speaker;
             }
             else
             {
                 head = new Dialogue();
-                tail = ClientDialogueText.SetText(head, node.Speaker, Text(node.TextKey));
+                tail = node.ChoiceOnly ? head.SetText(node.Speaker, string.Empty) :
+                    ClientDialogueText.SetText(head, node.Speaker, Text(node.TextKey));
             }
             head.SetStartAction(() =>
             {
                 if (!Current) return;
                 State.Node = id;
                 Save();
+                if (node.RequiredItems != null) StoryEvidencePresentation.Ensure(this, id, node.RequiredItems);
                 if (applyEnter) node.Enter?.Invoke(this);
             });
-            foreach (StoryChoice choice in node.Choices)
+            if (node.CanAdvance != null || node.RequiredItems != null)
             {
-                // Native bubble choices require a player dummy, then advance to its nextDialogue.
-                var player = new Dialogue().SetText("PLAYER", Text(choice.TextKey)).SetDummy();
-                if (!Definition.Nodes[choice.Target].Blackout) player.nextDialogue = Build(choice.Target);
-                tail.AddChoice(DirectoryMaster.Item("yes"), Text(choice.TextKey), "", player, () =>
+                Action start = tail.startAction;
+                tail.SetStartAction(() =>
                 {
-                    if (!Current) return;
-                    tail.ExecuteEndAction();
-                    State.Node = choice.Target;
-                    if (choice.Flag != null) Flag(choice.Flag);
-                    else Save();
-                    if (Definition.Nodes[choice.Target].Blackout) TransitionScene(choice.Target);
+                    start?.Invoke();
+                    if (Current) StoryAdvanceGate.Wait(this, tail, session =>
+                        (node.RequiredItems == null || StoryEvidencePresentation.Ensure(session, id, node.RequiredItems)) &&
+                        (node.CanAdvance == null || node.CanAdvance(session)));
                 });
             }
+            if (node.RefreshChoices)
+            {
+                string signature = null;
+                Func<bool> refresh = () =>
+                {
+                    string current = "";
+                    foreach (var choice in node.Choices) current += choice.Condition == null || choice.Condition(this) ? "1" : "0";
+                    if (signature == current) return false;
+                    PopulateChoices(node, tail);
+                    signature = current;
+                    return true;
+                };
+                Action start = tail.startAction;
+                tail.SetStartAction(() =>
+                {
+                    start?.Invoke();
+                    if (!Current) return;
+                    refresh();
+                    StoryChoiceMenu.Watch(this, tail, refresh);
+                });
+            }
+            else PopulateChoices(node, tail);
             if (node.Choices.Count == 0)
             {
                 if (node.Outcome != null)
@@ -84,7 +106,36 @@ namespace AgeOfAgi.Npcs.Stories
                     consequence?.Invoke();
                 });
             }
+            if (node.ChoiceOnly) StoryChoiceMenu.Register(head, this);
             return head;
+        }
+
+        private void PopulateChoices(StoryNode node, Dialogue tail)
+        {
+            tail.choices.Clear();
+            foreach (StoryChoice choice in node.Choices)
+            {
+                if (choice.Condition != null && !choice.Condition(this)) continue;
+                // Native bubble choices require a player dummy, then advance to its nextDialogue.
+                var player = new Dialogue().SetText("PLAYER", Text(choice.TextKey)).SetDummy();
+                if (!Definition.Nodes[choice.Target].Blackout) player.nextDialogue = Build(choice.Target);
+                tail.AddChoice(DirectoryMaster.Item("yes"), Text(choice.TextKey), "", player, () =>
+                {
+                    if (!Current) return;
+                    if (choice.Condition != null && !choice.Condition(this)) return;
+                    tail.ExecuteEndAction();
+                    State.Node = choice.Target;
+                    if (choice.Flag != null) Flag(choice.Flag);
+                    else Save();
+                    if (Definition.Nodes[choice.Target].Blackout) TransitionScene(choice.Target);
+                }, choiceEnabled: () => Current && (choice.Condition == null || choice.Condition(this)));
+            }
+            if (tail.choices.Count == 0 && !string.IsNullOrEmpty(node.MissingChoiceTextKey))
+            {
+                string hint = Text(node.MissingChoiceTextKey);
+                tail.AddChoice(DirectoryMaster.Item("yes"), hint, "",
+                    new Dialogue().SetText("PLAYER", hint).SetDummy(), choiceEnabled: () => false);
+            }
         }
 
         private void LinkNext(Dialogue tail, string id)
@@ -117,11 +168,18 @@ namespace AgeOfAgi.Npcs.Stories
             };
             Action after = () =>
             {
-                transitioning = false;
                 if (!Current) return;
-                Client.mainDialogue = Build(id, applyEnter: false);
-                if (Definition.Nodes[id].NormalArrival) StoreUIManager.Instance.QueueClientArriveAnimation();
-                else DialogUIManager.Instance.StartDialogue(Client.mainDialogue, forcedStart: true);
+                Action resume = () =>
+                {
+                    if (!Current) return;
+                    transitioning = false;
+                    Client.mainDialogue = Build(id, applyEnter: false);
+                    if (Definition.Nodes[id].NormalArrival) StoreUIManager.Instance.QueueClientArriveAnimation();
+                    else DialogUIManager.Instance.StartDialogue(Client.mainDialogue, forcedStart: true);
+                };
+                float delay = Definition.Nodes[id].AfterBlackoutDelay;
+                if (delay > 0) StoreUIManager.Instance.StartCoroutine(MetaHelper.WaitAndDo(delay, resume));
+                else resume();
             };
             StoreUIManager.Instance.StartBlackscreenSequence(true, during, after);
         }

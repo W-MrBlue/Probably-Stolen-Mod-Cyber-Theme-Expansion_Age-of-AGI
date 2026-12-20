@@ -1,31 +1,18 @@
-# Artwork sources and exported visual assets
-/AgeofAGI/art_src/
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.webp
-*.bmp
-*.tga
-*.tif
-*.tiff
-*.dds
-*.svg
-*.ico
-*.psd
-*.psb
-*.ase
-*.aseprite
-*.kra
-*.ora
-*.xcf
-*.ai
-*.eps
-*.blend
-*.fbx
-*.obj
+# Local development files
+/Tests/
+/AgeofAGI/Docs/
+/AgeofAGI/story_scripts/
+/AgeofAGI/Build/*.py
+/AgeofAGI/**/*.md
+__pycache__/
+*.pyc
 
-# Keep configuration files such as Textures/gpu_details/pos.csv trackable.
+# Generated artwork previews and working data
+/AgeofAGI/preview.png.png
+/AgeofAGI/art_src/**/previews/
+/AgeofAGI/art_src/**/preview*.png
+/AgeofAGI/art_src/**/*_preview.png
+/AgeofAGI/art_src/**/*.json
 
 # Build output
 **/bin/

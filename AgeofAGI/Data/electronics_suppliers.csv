@@ -1,6 +1,6 @@
 seller,slot,probability,min_reputation,item_ids
 dealer,low,60,0,age_of_agi.btc_normal_unfinish;age_of_agi.dc_common_data_disk_shabby
-dealer,medium,30,0,age_of_agi.ns_upgrade_module0;age_of_agi.ns_upgrade_module1;age_of_agi.ns_upgrade_module2;age_of_agi.dc_common_data_disk;age_of_agi.pcb_rare;age_of_agi.gpu_memory_rare;age_of_agi.wave_sampler;age_of_agi.old_gamer
+dealer,medium,30,0,age_of_agi.ns_upgrade_module1;age_of_agi.ns_upgrade_module2;age_of_agi.dc_common_data_disk;age_of_agi.pcb_rare;age_of_agi.gpu_memory_rare;age_of_agi.wave_sampler;age_of_agi.old_gamer
 dealer,high,10,0,age_of_agi.cpu1;age_of_agi.gpu1;age_of_agi.mem1;age_of_agi.solar_ar
 advanced_dealer,low,0,0,
 advanced_dealer,medium,30,0,age_of_agi.pcb_rare;age_of_agi.gpu_memory_rare

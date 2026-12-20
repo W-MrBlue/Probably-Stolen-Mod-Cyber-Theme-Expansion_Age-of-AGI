@@ -5,12 +5,16 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>AgeOfAgi</RootNamespace>
     <DeployModOnBuild Condition="'$(DeployModOnBuild)' == ''">true</DeployModOnBuild>
-    <ModDeployDirectory>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\Mods\AgeofAGI'))</ModDeployDirectory>
+    <GameRoot Condition="'$(GameRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..'))</GameRoot>
+    <GameManagedDir>$(GameRoot)\Probably Stolen_Data\Managed</GameManagedDir>
+    <ModDeployDirectory>$(GameRoot)\Mods\AgeofAGI</ModDeployDirectory>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- Exact retired configuration paths only; do not remove unrelated mod data. -->
     <RetiredDataAsset Include="Data\Definitions\data_content.csv" />
+    <RetiredDataAsset Include="Books\quorra_letter.json" />
+    <RetiredDataAsset Include="Books\suspicious_notebook.json" />
     <RetiredDataAsset Include="Data\electronics_stock_progression.csv" />
     <RetiredDataAsset Include="Data\electronics_market.csv;Data\electronics_salvage.csv" />
     <RetiredDataAsset Include="Data\night_shift.json;Data\data_content.csv;Data\Definitions\ai_parts.json;Data\Definitions\base_model.json;Data\Definitions\compiler.json;Data\Definitions\cpu.json;Data\Definitions\disk_writer.json;Data\Definitions\gpu.json;Data\Definitions\machines.json;Data\Definitions\memory.json;Data\Definitions\server.json" />
@@ -19,7 +23,7 @@
     <RetiredItemTexture Include="Textures\Items\gpu_color_checker.png" />
     <RetiredItemTexture Include="Textures\Items\doctor_transfer_cancelled.png;Textures\Items\doctor_reappointed.png" />
     <RetiredNpcTexture Include="Textures\Tasha_V1.png;Textures\npcs\Tasha_V1.png" />
-    <ModRuntimeAsset Include="manifest.xml;Data\**\*;Textures\**\*.png;Textures\**\*.jpg;Sounds\*.wav;Sounds\*.ogg;Sounds\*.mp3;LootTables\*.json;Books\*.json" />
+    <ModRuntimeAsset Include="manifest.xml;Data\**\*.csv;Textures\**\*.png;Textures\**\*.jpg;Sounds\*.wav;Sounds\*.ogg;Sounds\*.mp3;LootTables\*.json;Books\*.json" />
     <!-- Native UI sprite lookup scans Paper, not icons; keep icon source assets in icons. -->
     <ModUiIcon Include="Textures\icons\*.png" />
     <!-- GPU inspection reads Textures directly; the paper editor reads Paper sprites. -->
@@ -40,50 +44,55 @@
 
   <ItemGroup>
     <Reference Include="Newtonsoft.Json">
-      <HintPath>..\..\Probably Stolen_Data\Managed\Newtonsoft.Json.dll</HintPath>
+      <HintPath>$(GameManagedDir)\Newtonsoft.Json.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\..\Probably Stolen_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(GameManagedDir)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine">
-      <HintPath>..\..\Probably Stolen_Data\Managed\UnityEngine.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\..\Probably Stolen_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>..\..\Probably Stolen_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Unity.TextMeshPro">
-      <HintPath>..\..\Probably Stolen_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+      <HintPath>$(GameManagedDir)\Unity.TextMeshPro.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.UI">
-      <HintPath>..\..\Probably Stolen_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.UI.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.UIModule">
-      <HintPath>..\..\Probably Stolen_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.UIModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.AudioModule">
-      <HintPath>..\..\Probably Stolen_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
+      <HintPath>$(GameManagedDir)\UnityEngine.AudioModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">
-      <HintPath>..\..\Probably Stolen_Data\Managed\0Harmony.dll</HintPath>
+      <HintPath>$(GameManagedDir)\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Febucci.TextAnimator.Runtime">
-      <HintPath>..\..\Probably Stolen_Data\Managed\Febucci.TextAnimator.Runtime.dll</HintPath>
+      <HintPath>$(GameManagedDir)\Febucci.TextAnimator.Runtime.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+
+  <Target Name="CheckGameRoot" BeforeTargets="ResolveAssemblyReferences" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!Exists('$(GameManagedDir)\Assembly-CSharp.dll')"
+           Text="Cannot find Probably Stolen in $(GameRoot). Set -p:GameRoot=&quot;path to the Probably Stolen installation&quot;." />
+  </Target>
 
   <Target Name="RemoveRetiredDataOutput" AfterTargets="CopyFilesToOutputDirectory"
           Condition="'$(DesignTimeBuild)' != 'true'">

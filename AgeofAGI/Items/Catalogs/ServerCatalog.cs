@@ -21,13 +21,13 @@ namespace AgeOfAgi.Items.Catalogs
         {
             var entries = CatalogCsvReader.ReadDefinitionEntries(csv, CatalogPath, "Server",
                 new[] { "id", "trainedOutputId", "coolingMultiplier", "cpuUpgradeUnitsStep1", "cpuUpgradeUnitsStep2", "gpuUpgradeUnitsPerStep",
-                    "intelligenceWork", "bioBaseWork", "bioComplexityWork", "dataUnitsPer8Gb", "dataWorkPerUnit", "memoryUpgradeUnits" },
+                    "intelligenceWork", "bioBaseWork", "bioComplexityWork", "dataUnitsPer8Gb", "dataWorkPerUnit", "memoryUpgradeUnits", "forecastWork", "forecastData" },
                 (entry, id) => new ServerDefinition(id, entry.ReadItemId("trainedOutputId"), entry.ReadFloat("coolingMultiplier"),
                     entry.ReadInt("cpuUpgradeUnitsStep1"), entry.ReadInt("cpuUpgradeUnitsStep2"), entry.ReadInt("gpuUpgradeUnitsPerStep"),
                     entry.ReadFloat("intelligenceWork"),
                     entry.ReadFloat("bioBaseWork"), entry.ReadFloat("bioComplexityWork"),
                     entry.ReadInt("dataUnitsPer8Gb"), entry.ReadFloat("dataWorkPerUnit"),
-                    entry.ReadInt("memoryUpgradeUnits")));
+                    entry.ReadInt("memoryUpgradeUnits"), entry.ReadFloat("forecastWork"), entry.ReadInt("forecastData")));
             if (entries.Count != 1 || entries[0].Key != ServerId || entries[0].Value.TrainedOutputId != "age_of_agi.ai_trained")
             {
                 throw CatalogCsvReader.Error(CatalogPath, "items", "Exactly one serverbox definition producing age_of_agi.ai_trained is required.");

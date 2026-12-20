@@ -29,7 +29,7 @@ namespace AgeOfAgi.Story
             var cells = new byte[document.GridWidth * document.GridHeight];
             for (int i = 0; i < cells.Length; i++) cells[i] = 1;
             item.SetShape(new GridShapeBuilder().SetData(cells, document.GridWidth));
-            item.EnableTag("IMPORTANT_TAG");
+            Items.Logic.Story.StoryItemProtection.Bind(item);
             item.mayActivateSlotItemFunc = (_, _, _) => true;
             item.canActivateSlotItemFunc = (_, _, _) => true;
             item.onActivateSlotItemFunc = (_, _, _) => Open(document);

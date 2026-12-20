@@ -45,6 +45,7 @@ namespace AgeOfAgi.Items.Logic.Server
         internal const int OutputIndex = 7;
         internal const int DataContainerIndex = 8;
         internal const string TrainingDataTag = "AGE_OF_AGI_SERVER_TRAINING_DATA_REMAINING";
+        internal const string ForecastDataTag = "AGE_OF_AGI_SERVER_FORECAST_DATA_REMAINING";
         internal const string CpuUnitsTag = "AGE_OF_AGI_SERVER_CPU_UPGRADE_UNITS";
         internal const string GpuUnitsTag = "AGE_OF_AGI_SERVER_GPU_UPGRADE_UNITS";
         internal const string MemoryUnitsTag = "AGE_OF_AGI_SERVER_MEMORY_UPGRADE_UNITS";

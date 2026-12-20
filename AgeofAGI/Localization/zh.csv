@@ -175,7 +175,7 @@ ai_stat_predicted_durability,预测初始耐久：{0:0.####}
 ai_task_computing,计算
 ai_task_biological_analysis,生化
 item_part_head_awareness_name,感知任务头
-item_part_head_awareness_desc,将模型任务设为感知；任务头总数最多一个。
+item_part_head_awareness_desc,编译高耐久感知模型，训练后消耗解析数据和算力预测市场事件。每个模型最多一个任务头。
 item_part_head_awareness_comment,
 item_part_head_aggression_name,恶意任务头
 item_part_head_aggression_desc,将模型任务设为恶意；任务头总数最多一个。
@@ -224,10 +224,10 @@ item_ns_upgrade_module1_name,高速连接升级
 item_ns_upgrade_module1_desc,提升网络交换机的带宽和传输速度，升级后交换机可以互相配对组成本地网络。
 item_ns_upgrade_module1_comment,
 item_ns_upgrade_module2_name,网络访问升级
-item_ns_upgrade_module2_desc,为交换机开启网络访问能力，开发中。
+item_ns_upgrade_module2_desc,用于网络交换机功能的升级
 item_ns_upgrade_module2_comment,
 item_ns_upgrade_module3_name,包体伪装升级
-item_ns_upgrade_module3_desc,为交换机开启包体伪装能力，开发中。
+item_ns_upgrade_module3_desc,用于网络交换机功能的升级
 item_ns_upgrade_module3_comment,
 net_switch_stat_upgrade,已安装：{0}
 compiler_multiple_regularizers,正则化组件最多为一个。
@@ -235,6 +235,10 @@ ai_task_sensory_analysis,感知
 ai_task_intelligence_intrusion,恶意
 server_invalid_production_model,成品AI属性无效或耐久不足。
 server_no_recipe,空闲
+server_forecast_data,感知预测所需解析数据不足，请补充数据。
+server_forecast_cooldown,暂无可预测的市场事件，等待冷却。
+server_forecast_remaining,市场预测剩余所需数据：{0}
+server_forecast_progress,市场预测进度：{0:0.##}/{1:0.##}（{2:0.#}%）
 server_choose_gene,请放入空复杂数据容器和种子，并选择数据条目。
 server_network_upgrades_required,缺少交换机或必要交换机升级
 server_gene_panel,基因数据

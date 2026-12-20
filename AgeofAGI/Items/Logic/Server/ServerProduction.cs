@@ -50,9 +50,13 @@ namespace AgeOfAgi.Items.Logic.Server
         internal bool HasProgress => !fault && state != null && state.WorkNights > 0;
         internal float Progress => state?.Progress ?? 0;
         internal float TotalWork => state?.TotalWork ?? 0;
+        internal bool IsForecast => state?.Forecast == true;
+        internal int ForecastDataRemaining => IsForecast ? state.ForecastCost(state.TotalWork) : 0;
+        internal double ForecastNightLimit => TotalWork / 3.0;
         internal int WorkNights => state?.WorkNights ?? 0;
-        internal GameItem ProcessingItem => Source();
-        internal string ProgressTextKey => state?.RecipeId == "data_extract" ? "server_extraction_progress_tooltip" :
+        internal GameItem ProcessingItem => state?.Forecast == true ? Worker : Source();
+        internal string ProgressTextKey => state?.Forecast == true ? "server_forecast_progress" :
+            state?.RecipeId == "data_extract" ? "server_extraction_progress_tooltip" :
             state?.RecipeId == "encrypted_item" ? "server_decoding_progress_tooltip" : "server_progress_tooltip";
         internal GameItem PendingOutput { get; private set; }
 
@@ -106,13 +110,14 @@ namespace AgeOfAgi.Items.Logic.Server
             string outputItemId = null;
             string[] additionalOutputs = Array.Empty<string>();
             GameItem source = null;
+            GameItem retainedInput = null;
             GameItem seed = null;
             PlantTrait trait = null;
             float work = 0;
             int batchData = 0;
             long batchMemory = ReadHardware()?.MemoryGb ?? 0;
             ServerDataPool data = ReadData();
-            foreach (GameItem item in OrderedInputs())
+            foreach (GameItem item in task == AiTaskTypes.Sensory ? Enumerable.Empty<GameItem>() : OrderedInputs())
             {
                 if (item.unitCount < 1 || !GeneralHelper.IsItemOwned(item)) continue;
                 if (intrinsic)
@@ -128,6 +133,9 @@ namespace AgeOfAgi.Items.Logic.Server
                 }
                 else if (encrypted.TryGet(item.identifier, out var processing) && task == processing.TaskType)
                 {
+                    retainedInput = processing.RetainedInputId.Length == 0 ? null : OrderedInputs().FirstOrDefault(value =>
+                        value.identifier == processing.RetainedInputId && value.unitCount > 0 && GeneralHelper.IsItemOwned(value));
+                    if (processing.RetainedInputId.Length > 0 && retainedInput == null) continue;
                     recipe = "encrypted_item";
                     work = processing.Work;
                     outputItemId = processing.OutputItemId;
@@ -146,7 +154,13 @@ namespace AgeOfAgi.Items.Logic.Server
                 }
                 if (recipe != null) { source = item; break; }
             }
-            if (source != null && work > 0 && !float.IsInfinity(work))
+            if (task == AiTaskTypes.Sensory)
+            {
+                recipe = "market_forecast";
+                work = definition.ForecastWork;
+                batchData = definition.ForecastData;
+            }
+            if (recipe != null && work > 0 && !float.IsInfinity(work))
             {
                 state = new ServerProductionState
                 {
@@ -154,15 +168,16 @@ namespace AgeOfAgi.Items.Logic.Server
                     AdditionalOutputItemIds = additionalOutputs.ToArray(),
                     RequiredSwitchUpgradesMask = recipe == "encrypted_item" && encrypted.TryGet(source.identifier, out var selectedRecipe)
                         ? selectedRecipe.RequiredSwitchUpgradesMask : 0,
-                    RecipeId = recipe, SourceId = source.GetUniqueID(), SourceItemId = source.identifier,
+                    RecipeId = recipe, SourceId = source?.GetUniqueID() ?? 0, SourceItemId = source?.identifier,
+                    RetainedInputUniqueId = retainedInput?.GetUniqueID() ?? 0, RetainedInputId = retainedInput?.identifier ?? "",
                     Intrinsic = intrinsic, ModelId = ai.GetUniqueID(), TaskType = task, MemoryGb = WorkerMemory,
                     ComputeBonus = WorkerBonus, Durability = WorkerDurability,
                     BatchSize = intrinsic ? 1 : AiModelState.GetBatchSize(ai),
                     Traits = intrinsic ? AiModelTraits.None : AiModelState.GetTraits(ai),
                     TotalWork = work, SeedId = seed?.GetUniqueID() ?? 0, TraitId = trait?.id,
                     SeedSignature = seed == null ? null : SeedSignature(seed),
-                    BatchData = batchData, BatchMemoryGb = batchData > 0 ? batchMemory : 0,
-                    SourceData = batchData > 0 ? DataContentState.Amount(source) : 0
+                    BatchData = batchData, BatchMemoryGb = recipe == "data_extract" ? batchMemory : 0,
+                    SourceData = recipe == "data_extract" ? DataContentState.Amount(source) : 0
                 };
             }
             Save();
@@ -188,8 +203,11 @@ namespace AgeOfAgi.Items.Logic.Server
                 (!intrinsic && AiModelState.GetTaskType(ai) != state.TaskType) || WorkerMemory != state.MemoryGb ||
                 WorkerBonus != state.ComputeBonus || WorkerDurability != state.Durability ||
                 (!intrinsic && (AiModelState.GetBatchSize(ai) != state.BatchSize || AiModelState.GetTraits(ai) != state.Traits)) ||
-                source == null || source.identifier != state.SourceItemId || source.unitCount < 1 ||
-                !GeneralHelper.IsItemOwned(source) || !GeneralHelper.IsItemOwned(ai)) return false;
+                !GeneralHelper.IsItemOwned(ai)) return false;
+            if (state.Forecast) return true;
+            if (source == null || source.identifier != state.SourceItemId || source.unitCount < 1 ||
+                !GeneralHelper.IsItemOwned(source)) return false;
+            if (state.RetainedInputUniqueId > 0 && RetainedInput() == null) return false;
             if (state.RecipeId == "data_extract") return DataContentState.CanExtract(source, state.TaskType) &&
                 DataContentState.Amount(source) == state.SourceData && state.BatchData > 0 && state.BatchData <= state.SourceData;
             if (state.RecipeId != "bio") return true;
@@ -198,6 +216,10 @@ namespace AgeOfAgi.Items.Logic.Server
             return IsSeed(seed) && seed.uniqueId == state.SeedId && ComplexDataState.IsEmpty(source) &&
                 trait?.id == state.TraitId && SeedSignature(seed) == state.SeedSignature;
         }
+
+        private GameItem RetainedInput() => state == null ? null : input.childItems.FirstOrDefault(item =>
+            item.uniqueId == state.RetainedInputUniqueId && item.identifier == state.RetainedInputId &&
+            item.unitCount > 0 && GeneralHelper.IsItemOwned(item));
 
         internal bool Conditions(out ServerHardware hardware, out string reason)
         {
@@ -215,6 +237,13 @@ namespace AgeOfAgi.Items.Logic.Server
             if (hardware.MemoryGb < WorkerMemory) return false;
             reason = !intrinsic && AiModelState.GetTaskType(ai) == AiTaskTypes.Biological ? "server_choose_gene" : "server_no_recipe";
             if (!Matches()) return false;
+            if (state.Forecast)
+            {
+                reason = "server_forecast_data";
+                if (ReadData().Amount < state.ForecastCost(ForecastProgress(hardware))) return false;
+                reason = "server_forecast_cooldown";
+                if (!MarketForecast.HasCandidate()) return false;
+            }
             if (state.RecipeId == "encrypted_item" && new[] { state.OutputItemId }.Concat(state.AdditionalOutputItemIds)
                 .Any(id => DirectoryMaster.GetFactory<GameItem>(id) == null))
             { reason = "server_invalid_state"; return false; }
@@ -245,6 +274,7 @@ namespace AgeOfAgi.Items.Logic.Server
 
         private GameItem CreateProduct()
         {
+            if (state.Forecast) return DirectoryMaster.Item("slip");
             string id = state.RecipeId == "encrypted_item" ? state.OutputItemId : state.RecipeId == "bio" ? ComplexDataState.ItemId : state.RecipeId == "intelligence" ?
                 ModConstants.ModId + ".folder_security" : ModConstants.ModId + "." + state.RecipeId;
             GameItem product = DirectoryMaster.Item(id);
@@ -356,6 +386,7 @@ namespace AgeOfAgi.Items.Logic.Server
                 GameItem originalWorker = Worker;
                 workRemaining = hardware.ComputePerNight * (1 + WorkerBonus / 100.0);
                 long limit = (long)(intrinsic ? 1 : AiModelState.GetBatchSize(originalWorker)) * Math.Max(1, BatchMultiplier());
+                if (state.Forecast) limit = 1;
                 if (!intrinsic) limit = Math.Min(limit, (long)WorkerDurability);
                 for (long step = 0; step < limit && workRemaining > 0; step++)
                 {
@@ -376,6 +407,12 @@ namespace AgeOfAgi.Items.Logic.Server
             }
         }
 
+        private float ForecastProgress(ServerHardware hardware)
+        {
+            double compute = hardware.ComputePerNight * (1 + WorkerBonus / 100.0);
+            return (float)Math.Min(state.TotalWork, state.Progress + Math.Min(compute, ForecastNightLimit));
+        }
+
         private void RunStep()
         {
             List<GameItem> batch = null;
@@ -390,34 +427,63 @@ namespace AgeOfAgi.Items.Logic.Server
                 }
                 GameItem ai = Worker, source = Source(), power = battery.childItem, installedSwitch = network.childItem;
                 GameItem seed = state.RecipeId == "bio" ? FindSeed() : null;
-                int sourceCount = source.unitCount;
-                float next = (float)Math.Min(state.TotalWork, state.Progress + workRemaining);
+                var data = state.Forecast ? ReadData() : null;
+                int? sourceCount = source?.unitCount;
+                float next = state.Forecast ? ForecastProgress(hardware) : (float)Math.Min(state.TotalWork, state.Progress + workRemaining);
                 double workUsed = next - (double)state.Progress;
                 if (next <= state.Progress) return;
                 state.Active = true;
                 Save();
                 bool completing = next >= state.TotalWork;
-                var inputs = new List<GameItem> { ai, source, power };
+                var inputs = new List<GameItem> { ai, power };
+                if (source != null) inputs.Add(source);
+                StoreEvent forecast = null;
+                int daysUntil = 0;
                 var recipe = new CraftingRecipe()
                     .AddTool(ai.name, item => ReferenceEquals(item, ai))
                     .AddTool(new CraftingCustomFilter(Text("server_power"), powerPaid ? 0 : hardware.Power, item => ReferenceEquals(item, power)));
+                if (state.RetainedInputUniqueId > 0)
+                {
+                    GameItem retained = RetainedInput();
+                    if (retained == null) return;
+                    inputs.Add(retained);
+                    recipe.AddTool(retained.name, item => ReferenceEquals(item, retained));
+                }
                 AddNetworkPower?.Invoke(recipe, inputs);
+                data?.AddTools(recipe, inputs);
                 if (seed != null) { inputs.Add(seed); recipe.AddTool(seed.name, item => ReferenceEquals(item, seed)); }
                 if (completing)
                 {
-                    batch = CreateProducts();
-                    recipe.AddMaterial(source.name, 1, item => ReferenceEquals(item, source))
-                        .SetCraftingFunc((_, _) => batch);
+                    if (state.Forecast)
+                    {
+                        forecast = MarketForecast.Roll();
+                        if (forecast == null) return;
+                        daysUntil = RNG.GetRandomInt(2, 4);
+                        batch = new List<GameItem> { forecast.CreateSlip(daysUntil) };
+                        GeneralHelper.SetItemOwned(batch[0]);
+                    }
+                    else
+                    {
+                        batch = CreateProducts();
+                        recipe.AddMaterial(source.name, 1, item => ReferenceEquals(item, source));
+                    }
+                    recipe.SetCraftingFunc((_, _) => batch);
                     if (!PlaceProducts(batch)) return;
                 }
-                else recipe.AddTool(source.name, item => ReferenceEquals(item, source));
+                else if (source != null) recipe.AddTool(source.name, item => ReferenceEquals(item, source));
                 if (!ReferenceEquals(Worker, ai) || !ReferenceEquals(battery.childItem, power) ||
-                    !ReferenceEquals(network.childItem, installedSwitch) || source.unitCount != sourceCount ||
+                    !ReferenceEquals(network.childItem, installedSwitch) || source?.unitCount != sourceCount ||
+                    (data != null && !data.Matches()) ||
                     !Matches() || !Conditions(out var currentHardware, out _) || !hardware.Matches(currentHardware) ||
                     (completing && batch.Any(product => !ReferenceEquals(product.parentInventory, output))) || !recipe.CanCraft(inputs)) return;
                 List<GameItem> products = recipe.Craft(inputs);
                 if (completing && batch.Any(product => !products.Contains(product))) return;
                 committed = true;
+                data?.Consume(state.ForecastCost(next));
+                // Machine work runs before the day advances. The new slip's first
+                // countdown runs the following night, but the calendar ticks now.
+                if (forecast != null)
+                    StoreStation.Instance.storeEventManager.QueueFuturEvent(forecast, daysUntil + 1, IsKnown: true);
                 workRemaining = Math.Max(0, workRemaining - workUsed);
                 powerPaid = true;
                 WorkCommitted?.Invoke();

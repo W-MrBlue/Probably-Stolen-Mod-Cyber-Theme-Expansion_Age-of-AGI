@@ -3,7 +3,7 @@ using HarmonyLib;
 
 namespace AgeOfAgi.Npcs.Stories
 {
-    internal static class MainlinePhone
+    internal static partial class MainlinePhone
     {
         internal const long QuorraNumber = 8891;
         internal const long YNumber = 6323;
@@ -22,11 +22,16 @@ namespace AgeOfAgi.Npcs.Stories
             int day = Mainline.Day;
             if (y)
             {
-                if (state.Has("y_second")) return state.Has("y_decrypted1") ? null : "y_progress";
+                if (state.Has("y_second")) return !MainlineContinuation.Enabled
+                    ? (state.Has("y_decrypted1") ? null : "y_progress")
+                    : state.Has("y_reported1") ? null : !state.Has("y_decrypted1") ? "y_progress" :
+                        state.Due("y_decrypted1", day, 2) ? "y_report1" : null;
                 if (!state.Has("y_first") || state.Has("y_reported")) return null;
                 if (!state.Has("y_decrypted")) return "y_progress";
                 return "y_report";
             }
+            string continuation = ExtraCallKey(state, day);
+            if (continuation != null) return continuation;
             if (!state.Has("first_identity")) return state.Due("first_visit", day) ? "identity_first" : null;
             if (state.Has("investigation_started") && !state.Has("decryption_reported"))
             {
@@ -66,9 +71,10 @@ namespace AgeOfAgi.Npcs.Stories
         private static Dialogue Build(StorePhoneClient caller, bool y)
         {
             string key = CallKey(y);
+            if (key == "quorra_farewell") return BuildFarewell(caller);
             if (key == null) return new Dialogue().SetText("CLIENT", "...").SetEndAction(() => PhoneUIManager.Instance.OnPhoneDialogEnd());
             Dialogue head = null, tail = null;
-            bool report = key == "quorra_report" || key == "y_report";
+            bool report = key == "quorra_report" || key == "y_report" || key == "y_report1" || key == "metadata_report";
             bool query = report || key == "quorra_progress" || key == "y_progress";
             foreach (var line in Mainline.Catalog.Scripts[key])
             {
@@ -106,6 +112,12 @@ namespace AgeOfAgi.Npcs.Stories
                             Mainline.Mark("y_reported");
                             Mainline.MarkAt("y_pickup_due", Mainline.Day + 1);
                             break;
+                        case "y_report1":
+                            Mainline.Mark("y_reported1");
+                            Mainline.MarkAt("y_pickup1_due", Mainline.Day + 1);
+                            break;
+                        case "metadata_report": Mainline.Mark("metadata_reported"); break;
+                        case "quorra_update": Mainline.Mark("quorra_update_done"); break;
                     }
                 }
                 PhoneUIManager.Instance.OnPhoneDialogEnd();

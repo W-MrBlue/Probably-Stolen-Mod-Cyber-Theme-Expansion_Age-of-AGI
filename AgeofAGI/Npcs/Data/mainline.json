@@ -486,6 +486,1088 @@
         "Before": "",
         "After": ""
       }
+    ],
+    "y_report1": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_y_report1_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_y_report1_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_y_report1_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "y_pickup1": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_y_pickup1_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "night_drive": [
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_drive_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_drive_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_drive_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_drive_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_drive_4",
+        "Before": "present_drive",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_drive_5",
+        "Before": "present_notebook",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_drive_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_drive_7",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "quorra_update": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_quorra_update_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_quorra_update_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_quorra_update_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "observations": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_observations_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_observations_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_observations_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_observations_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_observations_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_observations_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_observations_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_observations_7",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_observations_8",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "night_research": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_research_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_research_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_research_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_research_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_research_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_research_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_research_6",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "metadata_report": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_metadata_report_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_metadata_report_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_metadata_report_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "y_pressure": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_y_pressure_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_y_pressure_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_y_pressure_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_y_pressure_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_y_pressure_4",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "wild_advice": [
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_wild_advice_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_wild_advice_1",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "night_metadata": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_metadata_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_metadata_1",
+        "Before": "present_metadata",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_metadata_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_metadata_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_metadata_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_metadata_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_metadata_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_metadata_7",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_metadata_8",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_metadata_9",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_metadata_10",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_metadata_11",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "y_pickup1_after": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_y_pickup1_after_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_y_pickup1_after_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_y_pickup1_after_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "iso_open": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_open_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_open_1",
+        "Before": "present_iso_evidence",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_open_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_open_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_open_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_open_5",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "iso_question1": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question1_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question1_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question1_3",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "iso_question2": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question2_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question2_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question2_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question2_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question2_5",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "iso_question3": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question3_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question3_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question3_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question3_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question3_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question3_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question3_7",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question3_8",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question3_9",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question3_10",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question3_11",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question3_12",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question3_13",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question3_14",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question3_15",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_question3_16",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_question3_17",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "iso_end": [
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_end_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_end_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_end_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_end_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_end_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_end_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_end_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_end_7",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_iso_end_8",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_iso_end_9",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "karina_open": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_open_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_karina_open_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_open_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_karina_open_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_open_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_karina_open_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_open_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_karina_open_7",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_open_8",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "karina_identity": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_identity_0",
+        "Before": "karina",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_karina_identity_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_identity_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_karina_identity_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_identity_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_karina_identity_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_identity_6",
+        "Before": "",
+        "After": "karina_document"
+      }
+    ],
+    "karina_terms": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_terms_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "karina_accept": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_accept_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "karina_quorra": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_quorra_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "karina_refuse": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_karina_refuse_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "night_quorra_end": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_quorra_end_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_quorra_end_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_quorra_end_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_quorra_end_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_quorra_end_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_quorra_end_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_quorra_end_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_quorra_end_7",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_quorra_end_8",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_quorra_end_9",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_quorra_end_10",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "night_karina_end": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_karina_end_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_karina_end_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_karina_end_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_karina_end_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_karina_end_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_karina_end_5",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_karina_end_6",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_karina_end_7",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_karina_end_8",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "night_rescue": [
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_rescue_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_rescue_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_rescue_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_rescue_3",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "rescue_call": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_rescue_call_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_rescue_call_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_rescue_call_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_rescue_call_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_rescue_call_4",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "quorra_farewell": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_quorra_farewell_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_quorra_farewell_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_quorra_farewell_2",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "death_source": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_death_source_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "death_karina": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_death_karina_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "death_market": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_death_market_0",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "death_hidden": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_death_hidden_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_death_hidden_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_death_hidden_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_death_hidden_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_death_hidden_4",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "observations_after": [
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_observations_after_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_observations_after_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_observations_after_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_observations_after_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_observations_after_4",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_observations_after_5",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "night_research_after": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_research_after_0",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_research_after_1",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_research_after_2",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "PLAYER",
+        "TextKey": "ml2_night_research_after_3",
+        "Before": "",
+        "After": ""
+      },
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_night_research_after_4",
+        "Before": "",
+        "After": ""
+      }
+    ],
+    "quorra_courier": [
+      {
+        "Speaker": "CLIENT",
+        "TextKey": "ml2_quorra_courier_0",
+        "Before": "",
+        "After": ""
+      }
     ]
   },
   "News": [

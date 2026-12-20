@@ -46,7 +46,7 @@ namespace AgeOfAgi.Items.Logic.ElectronicStorage
                     created.Add(disk);
                     // Prepack unowned merchandise without relaxing the player insertion
                     // filter. Each blank disk occupies one 2x2 cell slot in the 8x8 box.
-                    disk.SetShape(new GridShapeBuilder(disk.modifiedShape).SetTransform(index % 4 * 2, index / 4 * 2, false, 0));
+                    disk.modifiedShape = new GridShapeBuilder(disk.modifiedShape).SetTransform(index % 4 * 2, index / 4 * 2, false, 0);
                     if (!inventory.UncheckedAccept(disk))
                         throw new InvalidOperationException("Could not pack the blank disks.");
                 }

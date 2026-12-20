@@ -18,7 +18,13 @@ namespace AgeOfAgi.Npcs.Stories
         internal bool Blackout;
         internal bool NormalArrival;
         internal bool UseClientGreeting;
+        internal bool ChoiceOnly;
+        internal bool RefreshChoices;
+        internal string MissingChoiceTextKey;
+        internal float AfterBlackoutDelay;
+        internal string[] RequiredItems;
         internal Func<StorySession, string> SelectNext;
+        internal Func<StorySession, bool> CanAdvance;
         internal Action<StorySession> Enter;
         internal Action<StorySession> PrepareClient;
         internal Action<StorySession> AfterText;
@@ -29,6 +35,7 @@ namespace AgeOfAgi.Npcs.Stories
     internal sealed class StoryChoice
     {
         internal string TextKey, Target, Flag;
+        internal Func<StorySession, bool> Condition;
         internal StoryChoice(string textKey, string target, string flag = null)
         { TextKey = textKey; Target = target; Flag = flag; }
     }

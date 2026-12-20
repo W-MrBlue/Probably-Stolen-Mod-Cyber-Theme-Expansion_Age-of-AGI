@@ -127,6 +127,7 @@ namespace AgeOfAgi.Items.Logic.Compiler
                 (regularizers == 1 ? recipe.RegularizationMultiplier : 1);
             AiModelTraits previewTraits = architecture.Traits & AiModelTraits.Batch;
             double previewTraining = training * (previewTraits != AiModelTraits.None ? recipe.BatchTrainingMultiplier : 1);
+            if (taskTypes.FirstOrDefault() == AiTaskTypes.Sensory) componentDurability *= 2;
             float previewDurability = AiModelState.RoundDurability(componentDurability);
             string taskType = taskTypes.FirstOrDefault() ?? AiTaskTypes.Computing;
             var preview = new CompilerAssemblyPreview(previewTraining, previewMemory, compute,

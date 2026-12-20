@@ -1,0 +1,88 @@
+{
+  "id": "astar_gift_note",
+  "title": "astar_gift_note",
+  "background": "age_of_agi:ordinary_story_paper",
+  "width": 628,
+  "height": 804,
+  "designWidth": 314,
+  "designHeight": 402,
+  "posX": 47.5,
+  "posY": 4.5,
+  "chrome": [
+    {
+      "type": "button",
+      "id": "close",
+      "x": 297,
+      "y": 4,
+      "w": 14,
+      "h": 15,
+      "sprite": "age_of_agi:paper_buttons_close3",
+      "action": "close"
+    },
+    {
+      "type": "button",
+      "id": "zoom",
+      "x": 277,
+      "y": 4.5,
+      "w": 14,
+      "h": 15,
+      "sprite": "age_of_agi:paper_buttons_screen_0",
+      "action": "zoom"
+    },
+    {
+      "type": "button",
+      "id": "flip_left",
+      "x": 124,
+      "y": 380.5,
+      "w": 16,
+      "h": 16,
+      "sprite": "age_of_agi:paper_buttons_l_3",
+      "action": "flip_left"
+    },
+    {
+      "type": "button",
+      "id": "flip_right",
+      "x": 176,
+      "y": 380.5,
+      "w": 14,
+      "h": 15,
+      "sprite": "age_of_agi:paper_buttons3",
+      "action": "flip_right"
+    },
+    {
+      "type": "text",
+      "id": "page_indicator",
+      "x": 141,
+      "y": 377,
+      "w": 33,
+      "h": 18,
+      "fontSize": 7,
+      "style": "body",
+      "align": "center",
+      "wrap": false,
+      "action": "page_indicator"
+    }
+  ],
+  "templates": [],
+  "pages": [
+    {
+      "name": "page1",
+      "slots": {},
+      "elements": [
+        {
+          "type": "text",
+          "id": "book2_astar_gift_note_0",
+          "loc": "book2_astar_gift_note_0",
+          "x": 26,
+          "y": 25,
+          "w": 262,
+          "h": 14.8,
+          "fontSize": 8,
+          "style": "body",
+          "color": "303030",
+          "wrap": true
+        }
+      ]
+    }
+  ]
+}

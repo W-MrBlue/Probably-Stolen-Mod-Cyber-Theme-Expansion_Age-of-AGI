@@ -174,7 +174,7 @@ namespace AgeOfAgi.Npcs
             client.AddBasicDialog();
             client.CompleteClientCreation();
             bool offered = false;
-            ClientDialogueCatalog.Apply(client, ClientId).SetEndAction(() =>
+            Dialogue supplierGreeting = ClientDialogueCatalog.Apply(client, ClientId).SetEndAction(() =>
             {
                 if (catalog == null || offered || !PlayerStore.HasInstance ||
                     PlayerStore.Instance.currentClientInstance?.GetClientBlueprint() != client) return;
@@ -189,8 +189,10 @@ namespace AgeOfAgi.Npcs
                 }
                 offered = true;
                 foreach (NightShiftOffer offer in offers)
-                    PlayerStore.Instance.AddDirectSellingItemToTable(CreateItem(offer));
+                    if (!Items.ItemDefinition.IsRetired(offer.ItemId))
+                        PlayerStore.Instance.AddDirectSellingItemToTable(CreateItem(offer));
             });
+            if (ClientId == NightShiftClient.ClientId) Stories.MainlineStories.AttachNightShift(client, supplierGreeting, debug);
             return client;
         }
 

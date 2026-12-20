@@ -377,17 +377,20 @@ namespace AgeOfAgi.Items.Logic.Machines
                 // tooltips do. Keep CPU boost internal to the compute formula.
                 double work = hardware?.ComputePerNight ?? 0;
                 if (AiModelState.CanProduce(model.childItem)) work *= AiModelState.GetComputeMultiplier(model.childItem);
+                if (production.IsForecast) work = Math.Min(work, production.ForecastNightLimit);
                 long capacity = Math.Max(0, brain || distributed ? hardware?.MemoryGb ?? 0 : ServerHardware.MemoryCapacity(memory));
                 if (distributed)
                 {
                     machine.ModifyTag("AGE_OF_AGI_TERMINAL_SERVER_COUNT", tag => tag.Enable().SetInt(terminal.Count));
                     long attempts = AiModelState.CanProduce(model.childItem) ? (long)terminal.Count * AiModelState.GetBatchSize(model.childItem) : 0;
+                    if (production.IsForecast) attempts = Math.Min(1L, attempts);
                     machine.ModifyTag("AGE_OF_AGI_TERMINAL_BATCH_LIMIT", tag => tag.Enable().SetLong(attempts));
                     machine.ModifyTag("AGE_OF_AGI_TERMINAL_DATA_AMOUNT", tag => tag.Enable().SetLong(ReadData().Amount));
                     machine.ModifyTag("AGE_OF_AGI_TERMINAL_DATA_FREE", tag => tag.Enable().SetLong(ReadData().Free));
                 }
                 machine.ModifyTag(TrainingDataTag, tag => tag.Enable().SetInt(
                     !stateFault && state != null ? state.DataNeededAt(state.TotalWork) - state.DataConsumed : 0));
+                machine.ModifyTag(ForecastDataTag, tag => tag.Enable().SetInt(production.ForecastDataRemaining));
                 int workNights = Producing ? production.WorkNights : state?.WorkNights ?? 0;
                 string statusKey = valid ? (production.HasShortExtractionBatch() ? "server_insufficient_extraction_data" :
                     workNights > 0 ? "server_running" : "server_ready") : reason ?? "";

@@ -12,6 +12,8 @@ namespace AgeOfAgi.Items.Definitions
         internal int CpuUpgradeUnitsTotal => CpuUpgradeUnitsStep1 + CpuUpgradeUnitsStep2;
         internal int GpuUpgradeUnitsPerStep { get; }
         internal int MemoryUpgradeUnits { get; }
+        internal float ForecastWork { get; }
+        internal int ForecastData { get; }
         internal float IntelligenceWork { get; }
         internal float BioBaseWork { get; }
         internal float BioComplexityWork { get; }
@@ -23,7 +25,7 @@ namespace AgeOfAgi.Items.Definitions
             float intelligenceWork = 120,
             float bioBaseWork = 40, float bioComplexityWork = 20,
             int dataUnitsPer8Gb = 8, float dataWorkPerUnit = 1,
-            int memoryUpgradeUnits = 8)
+            int memoryUpgradeUnits = 8, float forecastWork = 1200, int forecastData = 40)
         {
             DefinitionValidation.RequireItemId(itemId, nameof(itemId), "Server");
             DefinitionValidation.RequireItemId(trainedOutputId, nameof(trainedOutputId), "Trained AI");
@@ -53,6 +55,10 @@ namespace AgeOfAgi.Items.Definitions
             DefinitionValidation.RequireFinitePositive(bioBaseWork, nameof(bioBaseWork), "bioBaseWork");
             DefinitionValidation.RequireFinitePositive(bioComplexityWork, nameof(bioComplexityWork), "bioComplexityWork");
             IntelligenceWork = intelligenceWork;
+            DefinitionValidation.RequireFinitePositive(forecastWork, nameof(forecastWork), "forecastWork");
+            DefinitionValidation.RequirePositive(forecastData, nameof(forecastData), "forecastData");
+            ForecastWork = forecastWork;
+            ForecastData = forecastData;
             BioBaseWork = bioBaseWork;
             BioComplexityWork = bioComplexityWork;
             DefinitionValidation.RequirePositive(dataUnitsPer8Gb, nameof(dataUnitsPer8Gb), "dataUnitsPer8Gb");

@@ -18,12 +18,15 @@ namespace AgeOfAgi.Items.Catalogs
         {
             var catalog = new EncryptedItemCatalog();
             var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            string header = (csv ?? "").TrimStart('\uFEFF').Split('\n').FirstOrDefault(line => line.Trim().Length > 0 && !line.TrimStart().StartsWith("#"));
+            bool retained = header != null && header.Trim().Split(',').Contains("retained_input_id");
+            string[] columns = { "item_id", "work", "task_type", "output_item_id", "required_switch_upgrades" };
             foreach (var row in CatalogCsvReader.ReadRows(csv, CatalogPath,
-                new[] { "item_id", "work", "task_type", "output_item_id", "required_switch_upgrades" }))
+                retained ? columns.Concat(new[] { "retained_input_id" }).ToArray() : columns))
             {
                 var entry = row.Create("Encrypted item", () => new EncryptedItemDefinition(row.ReadItemId("item_id"),
                     row.ReadFloat("work"), row.ReadString("task_type"), row.ReadString("output_item_id"),
-                    row.ReadString("required_switch_upgrades")));
+                    row.ReadString("required_switch_upgrades"), retained ? row.ReadString("retained_input_id") : ""));
                 if (!ids.Add(entry.InputItemId)) throw row.Invalid("Duplicate encrypted item ID: " + entry.InputItemId);
                 catalog.entries.Add(entry.InputItemId, entry);
             }
@@ -35,7 +38,8 @@ namespace AgeOfAgi.Items.Catalogs
         {
             var ids = new HashSet<string>(items.Where(item => item.Kind == "data_item" || item.Kind == "story_item").Select(item => item.ItemId));
             foreach (var entry in entries.Values)
-                foreach (string id in new[] { entry.InputItemId, entry.OutputItemId }.Concat(entry.AdditionalOutputItemIds))
+                foreach (string id in new[] { entry.InputItemId, entry.OutputItemId }.Concat(entry.AdditionalOutputItemIds)
+                    .Concat(entry.RetainedInputId.Length > 0 ? new[] { entry.RetainedInputId } : Array.Empty<string>()))
                     if (!ids.Contains(id))
                         throw CatalogCsvReader.Error(CatalogPath, "items", "Require a registered data_item CSV row: " + id);
         }

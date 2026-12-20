@@ -14,14 +14,12 @@ namespace AgeOfAgi.Npcs
         internal static void Enable()
         {
             enabled = true;
-            ModHook.OnPlaceInventorInventoryItemLate -= OfferSign;
-            ModHook.OnPlaceInventorInventoryItemLate += OfferSign;
         }
 
         internal static void OfferSign(List<GameItem> ownedItems)
         {
             if (!enabled || !ElectronicsMarket.Ready || EmporiumEntry.Instance == null || ownedItems == null) return;
-            // The native hook also runs for the special inventory. Avoid duplicate unpurchased signs on the counter.
+            // Ordinary and special shop stock both use this entry point.
             if (EmporiumEntry.Instance.frontInvinvElement.childItems.Any(item => item.identifier == ElectronicsSignHelper.ItemId)) return;
             StoreClientList.AddIfNotOwn(ElectronicsSignHelper.ItemId,
                 new HashSet<string>(ownedItems.Select(item => item.identifier)));
@@ -63,7 +61,6 @@ namespace AgeOfAgi.Npcs
         internal static void Shutdown()
         {
             enabled = false;
-            ModHook.OnPlaceInventorInventoryItemLate -= OfferSign;
             ClearPrediction();
         }
     }

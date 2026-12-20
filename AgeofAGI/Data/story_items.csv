@@ -1,7 +1,8 @@
 item_id,book_id,detail_key
 age_of_agi.suspicious_hard_drive,,
-age_of_agi.suspicious_notebook,suspicious_notebook,
+age_of_agi.suspicious_notebook,,
 age_of_agi.ai_research_guide,ai_research_guide,
+age_of_agi.server_guide,server_guide,
 age_of_agi.quorra_formal_card,,quorra_formal_card
 age_of_agi.astar_encrypted_log,,
 age_of_agi.doctor_transfer_cancelled,doctor_transfer_cancelled,
@@ -11,3 +12,23 @@ age_of_agi.mysterious_data0,,
 age_of_agi.y_disguise_card,,y_disguise_card
 age_of_agi.mysterious_encrypted_data1,,
 age_of_agi.mysterious_data1,,
+
+# BEGIN MAINLINE CONTINUATION
+age_of_agi.iso_observations,iso_observations,
+age_of_agi.iso_meeting,iso_meeting,
+age_of_agi.iso_proposal,iso_proposal,
+age_of_agi.karina_record,karina_record,
+age_of_agi.karina_report,karina_report,
+age_of_agi.karina_call,karina_call,
+age_of_agi.intrusion_analyzer,,
+age_of_agi.iso_metadata,iso_metadata,
+age_of_agi.quorra_note,quorra_note,
+age_of_agi.astar_gift_note,astar_gift_note,
+age_of_agi.iso_communication0,iso_communication0,
+age_of_agi.iso_communication1,iso_communication1,
+age_of_agi.iso_communication2,iso_communication2,
+age_of_agi.iso_communication3,iso_communication3,
+age_of_agi.iso_communication4,iso_communication4,
+age_of_agi.iso_communication5,iso_communication5,
+age_of_agi.iso_communication6,iso_communication6,
+# END MAINLINE CONTINUATION

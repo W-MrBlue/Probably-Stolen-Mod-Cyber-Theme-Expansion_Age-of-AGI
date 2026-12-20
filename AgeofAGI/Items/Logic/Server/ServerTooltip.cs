@@ -41,7 +41,9 @@ namespace AgeOfAgi.Items.Logic.Server
             builder.AddLine(Text("server_stat_memory", item.GetTagReadonly(MemoryCapacityTag).GetLong()), color: RenderHandler.ColorPalette.LightCyan);
             builder.AddLine("", ignoreEmpty: false);
             int trainingData = item.GetTagReadonly(TrainingDataTag).GetInt();
-            bool hasDetails = trainingData > 0;
+            int forecastData = item.GetTagReadonly(ForecastDataTag).GetInt();
+            bool hasDetails = trainingData > 0 || forecastData > 0;
+            if (forecastData > 0) builder.AddLine(Text("server_forecast_remaining", forecastData), color: RenderHandler.ColorPalette.LightCyan);
             if (trainingData > 0) builder.AddLine(Text("server_training_data_remaining", trainingData), color: RenderHandler.ColorPalette.LightCyan);
             if (terminal)
             {

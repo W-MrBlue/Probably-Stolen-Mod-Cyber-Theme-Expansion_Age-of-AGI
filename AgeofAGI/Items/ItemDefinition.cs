@@ -9,6 +9,10 @@ namespace AgeOfAgi.Items
     {
         internal string ItemId { get; }
 
+        // Retain the factories for old inventories, but never issue new copies.
+        internal static bool IsRetired(string id) => id == ModConstants.ModId + ".ns_upgrade_module0" ||
+            id == ModConstants.ModId + ".virus" || id == ModConstants.ModId + ".folder_revol";
+
         internal string Kind { get; }
         internal string SpriteKey { get; }
         internal long BaseValue { get; }

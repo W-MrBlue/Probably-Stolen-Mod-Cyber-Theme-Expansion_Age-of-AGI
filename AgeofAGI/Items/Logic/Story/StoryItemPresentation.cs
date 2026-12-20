@@ -9,8 +9,7 @@ namespace AgeOfAgi.Items.Logic.Story
 
         internal static void Bind(GameItem item, StoryItemDefinition definition)
         {
-            item.EnableTag("NOT_FOR_RESALE");
-            item.EnableTag("IMPORTANT_TAG");
+            StoryItemProtection.Bind(item);
             if (definition.Work > 0) item.ModifyTag(WorkTag, tag => tag.Enable().SetFloat(definition.Work));
             if (definition.BookId.Length == 0 && definition.DetailKey.Length == 0) return;
             item.EnableTag("DOCUMENT");

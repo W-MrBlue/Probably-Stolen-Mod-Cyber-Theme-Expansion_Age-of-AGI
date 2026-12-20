@@ -23,10 +23,12 @@ book_gpu_guide_core_vector_caption,"""Vector"" GPU"
 book_gpu_guide_core_matrix_caption,"""Matrix"" GPU"
 book_gpu_guide_core_mismatch_warning,A GPU cannot be used if its core does not match its model.
 
+
+
 # BEGIN ASTAR INTERNAL DOCUMENTS
 book_doctor_transfer_cancelled_company,"Astar Intelligent Technology Group"
 book_doctor_transfer_cancelled_reference,"AST-HR-22030726-INV"
-book_doctor_transfer_cancelled_block_01,"<b>Decision on Accountability and Judicial Referral for Researcher X's Serious Failure in Research Safety Management</b>"
+book_doctor_transfer_cancelled_block_01,"<b>Decision on Accountability and Judicial Referral for Dr. Rafle's Serious Failure in Research Safety Management</b>"
 book_doctor_transfer_cancelled_block_02,"<b>Document number:</b> AST-HR-22030726-INV"
 book_doctor_transfer_cancelled_block_03,"<b>Related project:</b> 22021130-ISO-TS-Y"
 book_doctor_transfer_cancelled_block_04,"<b>Classification:</b> Top Secret"
@@ -40,7 +42,7 @@ book_doctor_transfer_cancelled_block_12,"The investigation to date indicates tha
 book_doctor_transfer_cancelled_block_13,"These management failures may have been a significant factor in the incident and its subsequent effects."
 book_doctor_transfer_cancelled_block_14,"Following preliminary deliberations by the Group Executive Management Office and the Legal Department, further accountability proceedings will be initiated against the personnel concerned."
 book_doctor_transfer_cancelled_block_15,"II. Findings on responsibility"
-book_doctor_transfer_cancelled_block_16,"The preliminary investigation identified the following failures by Researcher X, the project's chief research lead, in project management and safety risk control:"
+book_doctor_transfer_cancelled_block_16,"The preliminary investigation identified the following failures by Dr. Rafle, the project's chief research lead, in project management and safety risk control:"
 book_doctor_transfer_cancelled_block_17,"1. Failure to discharge the project lead's safety management duties or promptly and fully assess the risks of anomalies in the experimental environment."
 book_doctor_transfer_cancelled_block_18,"2. Failure to initiate the prescribed safety review and anomaly reporting procedures."
 book_doctor_transfer_cancelled_block_19,"3. Continuing to organize research activities before the relevant safety risks had been adequately eliminated."
@@ -48,10 +50,10 @@ book_doctor_transfer_cancelled_block_20,"4. Failure to ensure compliance with th
 book_doctor_transfer_cancelled_block_21,"These actions constitute a serious failure in research safety management."
 book_doctor_transfer_cancelled_block_22,"III. Proposed measures"
 book_doctor_transfer_cancelled_block_23,"Under the Group's research safety management rules and major incident accountability procedures, the following measures are proposed:"
-book_doctor_transfer_cancelled_block_24,"<b>1. Remove Researcher X from all research and management positions within the Group.</b>"
+book_doctor_transfer_cancelled_block_24,"<b>1. Remove Dr. Rafle from all research and management positions within the Group.</b>"
 book_doctor_transfer_cancelled_block_25,"Terminate authorization to participate in the research project and revoke all access to experimental environments and all research asset management permissions."
 book_doctor_transfer_cancelled_block_26,"<b>2. Suspend access to Group research materials and computing facilities.</b>"
-book_doctor_transfer_cancelled_block_27,"The Information Security and Research Asset Management Departments shall inventory, register and seal the research data, experimental equipment and technical results managed or used by Researcher X."
+book_doctor_transfer_cancelled_block_27,"The Information Security and Research Asset Management Departments shall inventory, register and seal the research data, experimental equipment and technical results managed or used by Dr. Rafle."
 book_doctor_transfer_cancelled_block_28,"<b>3. Initiate judicial referral proceedings.</b>"
 book_doctor_transfer_cancelled_block_29,"The Group Legal and Intellectual Property Department shall compile the incident investigation materials and evidence of responsibility for referral to the station's judicial authorities, which shall investigate the suspected breaches of major research safety management rules in accordance with the law."
 book_doctor_transfer_cancelled_block_30,"<b>4. Reserve the right to pursue further accountability.</b>"
@@ -73,7 +75,7 @@ book_doctor_transfer_cancelled_block_46,"<b>Grounds for withdrawal:</b> Subseque
 book_doctor_transfer_cancelled_block_47,"<b>Note:</b> This document was never formally issued. The listed disciplinary measures and judicial referral were not implemented. Subsequent personnel action shall follow the formally effective document."
 book_doctor_reappointed_company,"Astar Intelligent Technology Group"
 book_doctor_reappointed_reference,"AST-HR-22030729-ADJ"
-book_doctor_reappointed_block_01,"<b>Notice on Changes to Researcher X's Position and Research Permissions</b>"
+book_doctor_reappointed_block_01,"<b>Notice on Changes to Dr. Rafle's Position and Research Permissions</b>"
 book_doctor_reappointed_block_02,"<b>Document number:</b> AST-HR-22030729-ADJ"
 book_doctor_reappointed_block_03,"<b>Classification:</b> Confidential"
 book_doctor_reappointed_block_04,"<b>Issue date:</b> 29 July 2203"
@@ -83,20 +85,20 @@ book_doctor_reappointed_block_07,"<b>To:</b> Research and Development Management
 book_doctor_reappointed_block_08,"<b>Cc:</b> Legal and Intellectual Property Department, research departments concerned"
 book_doctor_reappointed_block_10,"I. Background to the adjustment"
 book_doctor_reappointed_block_11,"The Group's recent special research safety review identified management deficiencies in anomaly handling, safety review implementation and risk control within the research project."
-book_doctor_reappointed_block_12,"As the project's chief research lead, Researcher X failed to discharge research safety management duties fully, respond promptly to certain anomalies, and strictly follow established safety review and reporting procedures."
-book_doctor_reappointed_block_13,"Following special deliberations, Group management has decided to adjust Researcher X's current position and research permissions."
+book_doctor_reappointed_block_12,"As the project's chief research lead, Dr. Rafle failed to discharge research safety management duties fully, respond promptly to certain anomalies, and strictly follow established safety review and reporting procedures."
+book_doctor_reappointed_block_13,"Following special deliberations, Group management has decided to adjust Dr. Rafle's current position and research permissions."
 book_doctor_reappointed_block_14,"II. Position adjustment"
 book_doctor_reappointed_block_15,"<b>1. Changes to current duties</b>"
-book_doctor_reappointed_block_16,"Remove Researcher X from the position of chief research lead of the relevant research project."
+book_doctor_reappointed_block_16,"Remove Dr. Rafle from the position of chief research lead of the relevant research project."
 book_doctor_reappointed_block_17,"Revoke project management, personnel allocation, research resource approval and independent experimental asset management authority."
 book_doctor_reappointed_block_18,"<b>2. Retention of researcher status</b>"
-book_doctor_reappointed_block_19,"Retain Researcher X's position as Senior Researcher and permit continued participation in research within the scope designated by the Group."
+book_doctor_reappointed_block_19,"Retain Dr. Rafle's position as Senior Researcher and permit continued participation in research within the scope designated by the Group."
 book_doctor_reappointed_block_20,"The adjusted position shall carry no decision-making responsibility for project organization, research resource allocation or safety management."
 book_doctor_reappointed_block_21,"<b>3. Changes to reporting arrangements</b>"
-book_doctor_reappointed_block_22,"Researcher X's subsequent work shall be assigned by the Group Research and Development Management Committee and directly supervised by a designated project lead."
+book_doctor_reappointed_block_22,"Dr. Rafle's subsequent work shall be assigned by the Group Research and Development Management Committee and directly supervised by a designated project lead."
 book_doctor_reappointed_block_23,"Major decisions involving research direction, experimental plans or the use of technical results must be submitted for approval under the applicable procedures."
 book_doctor_reappointed_block_24,"III. Research permission management"
-book_doctor_reappointed_block_25,"1. Researcher X shall retain approved access to research data necessary for the assigned work."
+book_doctor_reappointed_block_25,"1. Dr. Rafle shall retain approved access to research data necessary for the assigned work."
 book_doctor_reappointed_block_26,"2. High-privilege operations, including experimental sample replication, state migration, research asset export and changes to safety mechanisms, may not be performed independently."
 book_doctor_reappointed_block_27,"3. Access to restricted research materials, historical experimental records and associated data assets shall comply with the Group's unified research asset management rules."
 book_doctor_reappointed_block_28,"4. The Information Security Department shall reassess system access permissions and conduct the necessary security audits of subsequent research activities."
@@ -104,8 +106,8 @@ book_doctor_reappointed_block_29,"IV. Implementation arrangements"
 book_doctor_reappointed_block_30,"1. The Human Resources Management Department shall complete the position and personnel reporting changes."
 book_doctor_reappointed_block_31,"2. The Research and Development Management Committee shall arrange subsequent research assignments, management and supervision."
 book_doctor_reappointed_block_32,"3. The Information Security Department shall complete changes to experimental environment access permissions."
-book_doctor_reappointed_block_33,"4. The Research Asset Management Department shall receive and register the research assets formerly managed independently by Researcher X."
-book_doctor_reappointed_block_34,"5. Researcher X shall cooperate with the handover and submit a written self-examination as required."
+book_doctor_reappointed_block_33,"4. The Research Asset Management Department shall receive and register the research assets formerly managed independently by Dr. Rafle."
+book_doctor_reappointed_block_34,"5. Dr. Rafle shall cooperate with the handover and submit a written self-examination as required."
 book_doctor_reappointed_block_35,"This adjustment shall not disrupt the normal continuation of the research project."
 book_doctor_reappointed_block_36,"V. Effect of the notice"
 book_doctor_reappointed_block_37,"This notice takes effect on 29 July 2203."
@@ -119,54 +121,74 @@ book_doctor_reappointed_block_45,"<b>Position category: Senior Researcher</b>"
 # END ASTAR INTERNAL DOCUMENTS
 
 # BEGIN AI RESEARCH GUIDE
-book_ai_guide_tools_title,Tools and machines
-book_ai_guide_writer_heading,Disk writer
-book_ai_guide_writer,"Write a blank disk into an encoder or decoder. The source chip selects the family, and the selector chooses its shape."
-book_ai_guide_compiler_heading,Autoencoder
-book_ai_guide_compiler,"Install a base and arrange code components on its grid. Review the attributes, then compile an untrained AI model."
-book_ai_guide_server_heading,Server chassis
-book_ai_guide_server,"Fit hardware and a battery to train a model with data, or run a trained AI overnight to turn inputs into valuable goods."
-book_ai_guide_equipment_title,Preparing your equipment
-book_ai_guide_hardware_heading,Compute and memory
-book_ai_guide_hardware,"A server needs a CPU, a working GPU, memory and a battery. CPUs improve efficiency and GPUs supply compute. Installed memory must meet the model requirement. Check battery charge and the GPU’s actual condition."
-book_ai_guide_storage,"Data containers change appearance as they fill. Install one in a server to supply training data or collect extracted data. A data storage unit holds containers, while a code storage unit holds components and models."
-book_ai_guide_printing_title,Printing components
-book_ai_guide_print_setup_heading,Load the writer
-book_ai_guide_print_setup,"Open the disk writer. Put a battery in the power slot, a blank disk in the input slot, and an encoder or decoder chip in the chip slot."
-book_ai_guide_print_select_heading,Choose a shape and execute
-book_ai_guide_print_select,"Choose a component shape, check the preview, then press Execute. Encoders and decoders each offer several shapes for your later assembly."
-book_ai_guide_print_cost,Each successful write uses one blank disk and battery energy. The source chip stays in place for reuse. Collect the output and prepare the next component.
-book_ai_guide_components_title,Assembly components
-book_ai_guide_basic_parts_heading,"Encoders, decoders and bases"
-book_ai_guide_basic_parts,A model needs at least one encoder and one decoder. These provide performance and add memory and training requirements. The base sets the grid space and affects model memory demand.
-book_ai_guide_special_parts,"Links, feedback units, regularizers and similar parts are code components with special effects. Add them as needed. Certain combinations can provide extra bonuses for you to discover."
-book_ai_guide_task_head,A task head sets the model’s task type. Use at most one per assembly. A model assembled without a task head defaults to computing.
-book_ai_guide_compiling_title,Compiling your model
-book_ai_guide_assembly_figure,Assembly and attribute preview in the autoencoder
-book_ai_guide_assembly_place_heading,Install a base and place parts
-book_ai_guide_assembly_place,"Load a battery and base into the autoencoder. Place, rotate or flip components on the grid. You can leave empty spaces. Remove the components before changing the base."
-book_ai_guide_assembly_review_heading,Review and compile
-book_ai_guide_assembly_review,"Review memory, performance, durability, training work and data demand against your server’s capacity. Successful compilation immediately produces an untrained AI, consumes every grid component and uses energy. The base is retained."
-book_ai_guide_training_title,Training a model
-book_ai_guide_train_setup_heading,Install the model and data
-book_ai_guide_train_setup,"Put the untrained AI in the server’s model slot and a filled data container in the data slot. With CPU, GPU, memory and power ready, training advances overnight."
-book_ai_guide_train_budget_heading,Compute advances training and uses data
-book_ai_guide_train_budget,"Training work is the compute budget, while data demand is the total data consumed. Data is charged as progress advances. If a night’s data or energy is insufficient, training pauses until replenished."
-book_ai_guide_train_finish,"Main inputs lock during training. You can replace the battery and data container. Collect the trained AI from the output, then install it in the model slot to deploy it. Training preserves its durability."
-book_ai_guide_production_title,Deployment and production
-book_ai_guide_btc_heading,Computing tasks
-book_ai_guide_btc,Install a trained computing AI and unfinished BTC. Processing advances overnight. Collect finished BTC from the output. Rare BTC requires higher model performance and sufficient memory.
-book_ai_guide_intelligence,"<b>Intelligence production is in development.</b> Planned use combines a malicious-task AI, empty folders, Network Access and Packet Disguise. Check each decryption order’s requirements."
-book_ai_guide_production_cost,Each delivered batch spends one AI durability. Its final use still delivers. Keep output space free and replenish inputs and energy.
-book_ai_guide_extraction_title,Extracting reusable data
-book_ai_guide_extract_setup_heading,Load a carrier and a destination
-book_ai_guide_extract_setup,"With a trained computing or malicious-task AI, place a raw data carrier in the input and a container with free space in the data slot. Extracted data goes directly into the container for training or sale."
-book_ai_guide_extract_permissions_heading,Check the carrier type
-book_ai_guide_extract_permissions,"Computing or malicious-task AI can extract common and enterprise carriers. Military carriers require malicious-task AI. Local extraction works independently. More memory increases batch capacity, bounded by source data and free container space."
-book_ai_guide_extract_pause,A missing or full destination pauses extraction. Replace it to continue. Depleted carriers retain their shells. Each delivered batch costs one AI durability and supplies data for future training.
-book_ai_guide_expansion_title,Expanding your workshop
-book_ai_guide_network_heading,Coordinate work through a terminal
-book_ai_guide_network,"Upgrade switches with High-speed Connection, pair them, and install them in servers, a terminal and data storage units. Put the model and inputs in the terminal to use idle servers’ compute, memory and shared data. Power each device."
-book_ai_guide_biology_heading,Biological gameplay (in development)
-book_ai_guide_biology,"Planned biological tasks combine a trained model, a seed and an empty complex data container. A present, unlocked and extractable seed trait would provide data for DNA equipment. Gameplay is still being developed."
+book_server_guide_title,Model Training: From First Run to Final Rest
+book_server_guide_subtitle,Server operating instructions
+book_server_guide_1_title,Preparing the server
+book_server_guide_1_p0,"Servers can train AI models and deploy trained AI to perform various tasks. Before use, install a CPU, GPU, memory and battery in their respective bays."
+book_server_guide_1_p1,"The GPU supplies base compute, while the CPU improves computational efficiency. Installed memory must meet the model's requirement, and the battery must have sufficient charge. A GPU's actual condition may differ from its label. Check the hardware before use."
+book_server_guide_1_p2,"Servers operate at night. If work does not begin, check the machine's status to verify that its hardware, model, materials and power meet the task requirements."
+book_server_guide_2_title,AI training
+book_server_guide_2_p0,"Place an untrained AI model in the model bay and a container of parsed data in the data-container bay. Training advances at night once the hardware, memory and power requirements are met."
+book_server_guide_2_p1,"Training work is the computation required to complete the model. Data requirement is the total parsed data needed for that training. Compute determines progress, and data is consumed as actual progress is made. Training pauses if the night's data or power is insufficient and resumes when supplies are restored."
+book_server_guide_2_p2,"During training, the model and main hardware are locked. The battery and data container remain replaceable."
+book_server_guide_2_p3,"After training, collect the AI model from output. Reinstall it in the model bay to deploy it on tasks. Training does not consume model durability."
+book_server_guide_3_title,AI deployment
+book_server_guide_3_p0,Place a trained AI model in the model bay and materials matching its task type in input. The server processes them at night and delivers the completed products to output.
+book_server_guide_3_p1,Computing AI can process unfinished BTC. Rare BTC also requires the appropriate model performance and memory.
+book_server_guide_3_p2,"Biochemical-task AI can produce trait data using a seed and an empty complex-data container. After inserting the materials, select an existing, unlocked and extractable seed trait in the gene panel. Processing preserves the seed and produces data for DNA devices."
+book_server_guide_3_p3,Production speed depends on both hardware compute and model performance. Each successfully completed and delivered batch consumes one model durability. The final use still delivers its products before the model is exhausted.
+book_server_guide_3_p4,Sensory AI uses parsed data without input items. After at least three nights it issues a market forecast slip and marks the event on the calendar.
+book_server_guide_4_title,Data extraction
+book_server_guide_4_p0,Data extraction transfers the contents of raw data carriers into parsed-data containers.
+book_server_guide_4_p1,"Place a carrier in server input, install a trained computing or malicious-task AI, and place a container with free capacity in the data-container bay. Extracted data is written directly into the container."
+book_server_guide_4_p2,Ordinary and enterprise carriers can be processed by computing or malicious-task AI. Military carriers require malicious-task AI. Local extraction does not require a switch.
+book_server_guide_4_p3,Memory capacity determines the standard extraction batch size. Actual batches are also limited by the carrier's remaining data and the destination's free capacity. Missing or full containers pause the task without losing progress. Processing resumes after a suitable container is installed.
+book_server_guide_4_p4,Each completed extraction batch consumes one AI durability. Depleted carriers retain their shells. Extracted data can be used for subsequent training.
+book_server_guide_5_title,Decrypting encrypted items
+book_server_guide_5_p0,"Some encrypted items can be processed by a server. Before use, check the item's required AI task type and additional conditions."
+book_server_guide_5_p1,"Place the encrypted item in input and install the matching trained AI. If the recipe requires switch upgrades, install an owned switch with those upgrades in the machine's network bay."
+book_server_guide_5_p2,"A missing switch or required upgrade pauses the task. Progress is retained, and no power, materials or AI durability are consumed during this pause. Processing resumes when the requirements are met."
+book_server_guide_5_p3,"Completion consumes the task input, delivers the results and uses one AI durability. Some items produce multiple documents; reserve output space for the entire delivery. Decryption does not consume the switch or its installed upgrades."
+book_ai_research_guide_title,An Introduction to AI Research
+book_ai_research_guide_subtitle,Modular model construction and distributed deployment
+book_ai_research_guide_1_title,Research scope and component preparation
+book_ai_research_guide_1_p0,"Modular AI construction takes code components as its basic units of study. Component selection, spatial arrangement and functional connections produce models with different attributes. Model design must consider performance, memory use, durability, and the computation and data required for subsequent training."
+book_ai_research_guide_1_p1,"The disk writer prepares basic code components. With a battery installed, place blank disks in input and an encoder or decoder source chip in the chip bay, then select a shape and execute writing. Successful writing consumes a blank disk and power. The source chip is retained for repeated use."
+book_ai_research_guide_1_p2,Components within one family have different shapes. Shape affects grid arrangement and opportunities for valid contact with other components. Preparation should therefore be planned alongside layout design. Prepared components and models can be kept in code storage for later assembly and comparison.
+book_ai_research_guide_2_title,Base constraints and model composition
+book_ai_research_guide_2_p0,"The base defines the compiler's available assembly space and affects the final model's memory requirement. More space accommodates more components, but may also produce a model beyond the capacity of existing hardware. Base selection should be constrained by the intended application and available memory."
+book_ai_research_guide_2_p1,"A valid model contains at least one encoder and one decoder. Basic components contribute performance while adding memory, training work and training-data requirements. Repeated use of identical components can also reduce durability. Increasing component count therefore does not necessarily improve the design."
+book_ai_research_guide_2_p2,"Assembly need not occupy the entire grid. Performance, training cost and useful life should be balanced against the model's intended application."
+book_ai_research_guide_3_title,Assembly methods and attribute evaluation
+book_ai_research_guide_3_p0,"Assembly is performed in the compiler. After installing a battery and base, place code components in the grid and adjust the layout by moving, rotating and flipping them. The base remains locked while components occupy the grid; remove them before replacing it."
+book_ai_research_guide_3_p1,"Compilation consumes all components in the grid and the required power, producing one untrained AI model. The base is retained for subsequent assemblies."
+book_ai_research_guide_continued,Continued
+book_ai_research_guide_3_p2,"The attribute preview supports inspection of basic performance, memory, durability and training budgets. Some structural effects arising from the overall layout appear only after compilation. Evaluation should record both the original layout and the compiled model's actual attributes, rather than ranking designs by a single performance measure."
+book_ai_research_guide_3_p3,"When comparing designs, other conditions should be held as consistent as possible to examine the changes attributable to component selection, spatial arrangement and functional connections."
+book_ai_research_guide_4_title,Connection and feedback mechanisms
+book_ai_research_guide_4_p0,"Connectors increase the performance contributions of valid encoder-decoder pairs. A valid connection requires the cells immediately beyond the connector's two short ends to contact the occupied cells of an encoder and a decoder. Long-side contact, diagonal contact and empty space within a component's outline cannot establish this connection."
+book_ai_research_guide_4_p1,Connections use one-to-one pairing. A basic component does not receive repeated connection benefits merely because several connectors surround it.
+book_ai_research_guide_4_p2,Feedback parts likewise establish encoder-decoder pairs through their short ends. Their primary effect is to reduce the associated components' training work. Feedback thus provides an adjustment mechanism for training under limited computational resources.
+book_ai_research_guide_4_p3,Connection and feedback should be examined as part of layout design. Visual proximity alone does not establish a valid functional relationship.
+book_ai_research_guide_5_title,Special components and task specialization
+book_ai_research_guide_5_p0,"Special code components modify a model's training characteristics, useful life and execution behavior."
+book_ai_research_guide_5_p1,"Regularization increases durability, with at most one such part per assembly. Residual bridges reduce training work when their connection conditions are met, at the cost of additional memory. Batch parts organize encoders to enable more batch attempts in a night. Those batches still share available compute, and the model requires more training work."
+book_ai_research_guide_5_p2,"Task heads determine specialization. Without a task head, the model performs computing tasks. Malicious, biochemical or sensory heads select the corresponding task direction. Fit one head at most. Sensory models start with double durability."
+book_ai_research_guide_5_p3,"Certain component combinations and encoder-decoder arrangements produce additional structural effects that cannot be fully inferred from the independent effects of their parts. Such effects can be investigated through layout records, comparisons of compiled models and repeated verification."
+book_ai_research_guide_6_title,Network connections and upgrade functions
+book_ai_research_guide_6_p0,Switches provide the connections needed for resource cooperation between devices. A server can train independently and extract local data without a switch.
+book_ai_research_guide_6_p1,"To build a local network, install High-speed Connection on the participating switches, use one switch on another to establish pairing, and then install them in their devices' network bays. Switch numbers and pairings are saved with the items. Pairings can be cleared when reorganizing the network."
+book_ai_research_guide_6_p2,"High-speed Connection, Network Access and Packet Disguise have distinct purposes. High-speed Connection links devices; Network Access and Packet Disguise can be prerequisites for specific tasks."
+book_ai_research_guide_6_p3,Network upgrades should be selected according to task requirements. Installing additional upgrades does not directly provide a universal performance increase.
+book_ai_research_guide_7_title,Data storage and sharing
+book_ai_research_guide_7_p0,Parsed-data containers hold data used in model training and carrier extraction. Standard and high-capacity containers have different capacities and change appearance with their fill level. Empty containers retain their shells and can be refilled.
+book_ai_research_guide_7_p1,A server's data container can supply training data or receive extraction results. Code storage holds code components and AI models. These items serve different storage roles.
+book_ai_research_guide_7_p2,"Data storage units centrally house parsed-data containers. With a battery and paired switch installed, their stored data and free capacity are available to terminals on the same network. The unit does not generate parsed data. Applying six blank disks permits one capacity expansion."
+book_ai_research_guide_7_p3,Containers remain removable. Removing required data or exhausting free capacity may pause dependent tasks. Evaluation of sustained operation should therefore examine both data supply and destination capacity.
+book_ai_research_guide_8_title,Distributed execution and scheduling constraints
+book_ai_research_guide_8_p0,"Distributed processing terminals coordinate networked devices for model training and production. The terminal holds a battery, switch, model and task materials. Servers on the network provide available base hardware compute and memory; data storage units supply shared data and destination capacity."
+book_ai_research_guide_8_p1,Production uses the terminal's own model performance and durability. AI installed in supplying servers does not add further performance to the terminal's task.
+book_ai_research_guide_8_p2,Servers prioritize their local tasks. Each supplying server is assigned to only one terminal in a scheduling round. The total number of networked devices therefore does not directly represent the resources actually allocated to a particular terminal.
+book_ai_research_guide_8_p3,"The terminal's batch limit depends on its assigned server count and model batch capability. All batches share the night's compute budget. Training advances one pooled workload. Each participating device must still meet power requirements, and successfully delivered production batches consume the terminal model's durability."
+book_ai_research_guide_8_p4,"Distributed designs should be evaluated using actual resource allocation, task progress and resource consumption, alongside local task competition, data supply and power conditions."
 # END AI RESEARCH GUIDE

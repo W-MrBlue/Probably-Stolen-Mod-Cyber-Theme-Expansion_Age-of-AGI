@@ -20,8 +20,8 @@ age_of_agi.cpu0,cpu,cpu0,100,item_cpu0_name,item_cpu0_desc,item_cpu0_comment,ele
 age_of_agi.cpu1,cpu,cpu1,300,item_cpu1_name,item_cpu1_desc,item_cpu1_comment,electronics;electronic_hardware,small_module,none,age_of_agi.prism
 age_of_agi.cpu2,cpu,cpu2,850,item_cpu2_name,item_cpu2_desc,item_cpu2_comment,electronics;electronic_hardware,small_module,none,age_of_agi.prism
 age_of_agi.disk_empty,,disk_empty,20,item_disk_empty_name,item_disk_empty_desc,item_disk_empty_comment,electronics,battery,none,
-age_of_agi.disk_box,electronic_storage,disk_box,10,item_disk_box_name,,,electronics,plastic_container,none,
-age_of_agi.code_container,electronic_storage,code_container,200,item_code_container_name,,,storage,plastic_container,none,
+age_of_agi.disk_box,electronic_storage,disk_box,10,item_disk_box_name,,,electronics,carton_box,none,
+age_of_agi.code_container,electronic_storage,code_container,200,item_code_container_name,,,storage,small_machine,none,
 age_of_agi.disk_writer,machine,disk_writer,200,item_disk_writer_name,item_disk_writer_desc,item_disk_writer_comment,machine,small_machine,none,
 age_of_agi.gpu0,gpu,gpu0,150,item_gpu0_name,item_gpu0_desc,item_gpu0_comment,electronics;electronic_hardware;gpu,module,none,age_of_agi.silicon
 age_of_agi.gpu1,gpu,gpu1,300,item_gpu1_name,item_gpu1_desc,item_gpu1_comment,electronics;electronic_hardware;gpu,small_machine,none,age_of_agi.astar
@@ -45,7 +45,7 @@ age_of_agi.part_enc_chip,ai_parts_chip,part_enc_chip,60,item_part_enc_chip_name,
 age_of_agi.part_feedback,ai_parts,part_feedback,40,item_part_feedback_name,item_part_feedback_desc,item_part_feedback_comment,codeparts,module,none,
 age_of_agi.part_link,ai_parts,part_link,40,item_part_link_name,item_part_link_desc,item_part_link_comment,codeparts,module,none,
 age_of_agi.serverbox,machine,serverbox_stage0,150,item_serverbox_name,item_serverbox_desc,item_serverbox_comment,machine,metal_machine,none,
-age_of_agi.distributed_terminal,machine,distributed_terminal,500,item_distributed_terminal_name,item_distributed_terminal_desc,item_distributed_terminal_comment,machine,metal_machine,none,
+age_of_agi.distributed_terminal,machine,distributed_terminal,500,item_distributed_terminal_name,item_distributed_terminal_desc,item_distributed_terminal_comment,machine,small_machine,none,
 age_of_agi.part_head_awareness,ai_parts,sensory_head,60,item_part_head_awareness_name,item_part_head_awareness_desc,item_part_head_awareness_comment,codeparts,module,mid,
 age_of_agi.part_head_aggression,ai_parts,malicious_head,120,item_part_head_aggression_name,item_part_head_aggression_desc,item_part_head_aggression_comment,codeparts,module,critical,
 age_of_agi.part_head_biology,ai_parts,bio_head,80,item_part_head_biology_name,item_part_head_biology_desc,item_part_head_biology_comment,codeparts,module,high,
@@ -95,6 +95,7 @@ age_of_agi.quorra_number,story_document,Quorra_number_small,0,item_quorra_number
 age_of_agi.suspicious_hard_drive,story_item,dc_suspeciousdisk,40,item_suspicious_hard_drive_name,item_suspicious_hard_drive_desc,,electronics,small_module,none,
 age_of_agi.suspicious_notebook,story_item,suspicious_notebook,30,item_suspicious_notebook_name,,,document,book,none,
 age_of_agi.ai_research_guide,story_item,ai_research_guide,80,item_ai_research_guide_name,item_ai_research_guide_desc,,document,book,none,
+age_of_agi.server_guide,story_item,server_guide,50,item_server_guide_name,item_server_guide_desc,,document,book,none,
 age_of_agi.quorra_formal_card,story_item,quorra_formal_card_small,10,item_quorra_formal_card_name,,,,carton_card,none,
 age_of_agi.astar_encrypted_log,story_item,astar_encrypted_log,120,item_astar_encrypted_log_name,item_astar_encrypted_log_desc,,document,small_module,low,age_of_agi.astar
 age_of_agi.doctor_transfer_cancelled,story_item,astar_docs,20,item_doctor_transfer_cancelled_name,,,document,paper_sheet,none,
@@ -104,3 +105,23 @@ age_of_agi.mysterious_data0,story_item,mysterious_data0,200,item_mysterious_data
 age_of_agi.y_disguise_card,story_item,y_disguise_card_small,10,item_y_disguise_card_name,,,,carton_card,none,
 age_of_agi.mysterious_encrypted_data1,story_item,mysterious_encrypted_data1,250,item_mysterious_encrypted_data1_name,,,electronics;data_carrier,small_machine,none,
 age_of_agi.mysterious_data1,story_item,mysterious_data1,300,item_mysterious_data1_name,,,electronics,small_machine,none,
+
+# BEGIN MAINLINE CONTINUATION
+age_of_agi.iso_observations,story_item,astar_docs,0,item_iso_observations_name,,,document,paper_sheet,none,
+age_of_agi.iso_meeting,story_item,astar_docs,0,item_iso_meeting_name,,,document,paper_sheet,none,
+age_of_agi.iso_proposal,story_item,astar_docs,0,item_iso_proposal_name,,,document,paper_sheet,none,
+age_of_agi.karina_record,story_item,astar_docs,0,item_karina_record_name,,,document,paper_sheet,none,
+age_of_agi.karina_report,story_item,astar_docs,0,item_karina_report_name,,,document,paper_sheet,none,
+age_of_agi.karina_call,story_item,astar_docs,0,item_karina_call_name,,,document,paper_sheet,none,
+age_of_agi.intrusion_analyzer,story_item,disk_empty,0,item_intrusion_analyzer_name,item_intrusion_analyzer_desc,,electronics,small_module,none,
+age_of_agi.iso_metadata,story_item,astar_docs,0,item_iso_metadata_name,,,document,paper_sheet,none,
+age_of_agi.quorra_note,story_item,quorra_msg,0,item_quorra_note_name,,,document,paper_sheet,none,
+age_of_agi.astar_gift_note,story_item,astar_docs,0,item_astar_gift_note_name,,,document,paper_sheet,none,
+age_of_agi.iso_communication0,story_item,astar_docs,0,item_iso_communication0_name,,,document,paper_sheet,none,
+age_of_agi.iso_communication1,story_item,astar_docs,0,item_iso_communication1_name,,,document,paper_sheet,none,
+age_of_agi.iso_communication2,story_item,astar_docs,0,item_iso_communication2_name,,,document,paper_sheet,none,
+age_of_agi.iso_communication3,story_item,astar_docs,0,item_iso_communication3_name,,,document,paper_sheet,none,
+age_of_agi.iso_communication4,story_item,astar_docs,0,item_iso_communication4_name,,,document,paper_sheet,none,
+age_of_agi.iso_communication5,story_item,astar_docs,0,item_iso_communication5_name,,,document,paper_sheet,none,
+age_of_agi.iso_communication6,story_item,astar_docs,0,item_iso_communication6_name,,,document,paper_sheet,none,
+# END MAINLINE CONTINUATION

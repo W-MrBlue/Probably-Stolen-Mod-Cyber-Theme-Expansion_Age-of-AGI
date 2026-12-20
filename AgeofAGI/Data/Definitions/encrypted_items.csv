@@ -1,6 +1,7 @@
-item_id,work,task_type,output_item_id,required_switch_upgrades
-age_of_agi.btc_normal_unfinish,20,computing,age_of_agi.btc_normal,
-age_of_agi.btc_rare_unfinish,250,computing,age_of_agi.btc_rare,
-age_of_agi.astar_encrypted_log,200,computing,age_of_agi.doctor_transfer_cancelled;age_of_agi.doctor_reappointed,2;3
-age_of_agi.mysterious_encrypted_data0,200,computing,age_of_agi.mysterious_data0,
-age_of_agi.mysterious_encrypted_data1,400,computing,age_of_agi.mysterious_data1,
+item_id,work,task_type,output_item_id,required_switch_upgrades,retained_input_id
+age_of_agi.btc_normal_unfinish,20,computing,age_of_agi.btc_normal,,
+age_of_agi.btc_rare_unfinish,250,computing,age_of_agi.btc_rare,,
+age_of_agi.astar_encrypted_log,200,computing,age_of_agi.doctor_transfer_cancelled;age_of_agi.doctor_reappointed,2;3,
+age_of_agi.mysterious_encrypted_data0,200,computing,age_of_agi.mysterious_data0,,
+age_of_agi.mysterious_encrypted_data1,400,computing,age_of_agi.mysterious_data1,,
+age_of_agi.intrusion_analyzer,800,computing,age_of_agi.iso_metadata,,age_of_agi.suspicious_hard_drive

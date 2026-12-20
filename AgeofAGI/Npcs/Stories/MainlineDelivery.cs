@@ -23,6 +23,9 @@ namespace AgeOfAgi.Npcs.Stories
         internal static bool Owns(string id) => PlayerStore.HasInstance &&
             PlayerStore.Instance.FindAllItem().Any(item => item.identifier == id && GeneralHelper.IsItemOwned(item));
 
+        internal static GameItem FindOwned(string localId) => !PlayerStore.HasInstance ? null : PlayerStore.Instance.FindAllItem()
+            .FirstOrDefault(item => item.identifier == ModConstants.ModId + "." + localId && GeneralHelper.IsItemOwned(item));
+
         internal static string[] MissingEquipment()
         {
             var items = PlayerStore.Instance.FindAllItem().Where(GeneralHelper.IsItemOwned).ToArray();
@@ -59,6 +62,7 @@ namespace AgeOfAgi.Npcs.Stories
                         state.PendingItems.Remove(entry.Key);
                         state.Delivered.Add(entry.Key);
                         if (entry.Key == "guide") state.Mark("guide", Mainline.Day);
+                        if (entry.Key == "quorra_note") state.Mark("note_received", Mainline.Day);
                         Mainline.Save(state);
                         deliveredAny = true;
                         AudioManager.Instance?.TryPlayOne(item.soundDragEnd);

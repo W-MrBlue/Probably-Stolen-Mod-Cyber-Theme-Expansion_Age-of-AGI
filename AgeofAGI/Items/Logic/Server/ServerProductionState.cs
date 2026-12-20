@@ -25,6 +25,8 @@ namespace AgeOfAgi.Items.Logic.Server
         [JsonProperty] internal string OutputItemId;
         [JsonProperty] internal string[] AdditionalOutputItemIds = Array.Empty<string>();
         [JsonProperty] internal int RequiredSwitchUpgradesMask;
+        [JsonProperty] internal int RetainedInputUniqueId;
+        [JsonProperty] internal string RetainedInputId = "";
         [JsonProperty] internal int SeedId;
         [JsonProperty] internal string TraitId;
         [JsonProperty] internal string SeedSignature;
@@ -36,9 +38,15 @@ namespace AgeOfAgi.Items.Logic.Server
         [JsonProperty] internal int SourceData;
         [JsonProperty] internal long BatchMemoryGb;
 
+        internal bool Forecast => RecipeId == "market_forecast";
+
+        internal int ForecastCost(float next) =>
+            (int)Math.Ceiling(BatchData * (double)next / TotalWork) -
+            (int)Math.Ceiling(BatchData * (double)Progress / TotalWork);
+
         internal bool IsValid()
         {
-            string expectedTask = RecipeId == "bio" ? Definitions.AiTaskTypes.Biological :
+            string expectedTask = Forecast ? AiTaskTypes.Sensory : RecipeId == "bio" ? Definitions.AiTaskTypes.Biological :
                 RecipeId == "intelligence" ? Definitions.AiTaskTypes.Intrusion : Definitions.AiTaskTypes.Computing;
             bool extracting = RecipeId == "data_extract";
             bool encrypted = RecipeId == "encrypted_item";
@@ -46,7 +54,11 @@ namespace AgeOfAgi.Items.Logic.Server
                 TaskType == expectedTask;
             string source = extracting || encrypted ? SourceItemId : RecipeId == "bio" ? ComplexDataState.ItemId : RecipeId == "intelligence" ? ServerProduction.FolderEmptyId :
                 RecipeId == "btc_normal" ? ServerProduction.NormalInputId : RecipeId == "btc_rare" ? ServerProduction.RareInputId : null;
-            return Version == (encrypted ? 2 : 1) && source != null && SourceItemId == source && SourceId > 0 && ModelId > 0 && taskMatches &&
+            return Version == (encrypted ? 2 : 1) && ModelId > 0 && taskMatches &&
+                (Forecast ? !Intrinsic && SourceId == 0 && SourceItemId == null && BatchData > 0 :
+                    source != null && SourceItemId == source && SourceId > 0) &&
+                (RetainedInputUniqueId == 0 ? RetainedInputId == "" : encrypted && RetainedInputUniqueId > 0 &&
+                    RetainedInputUniqueId != SourceId && ValidItemId(RetainedInputId) && RetainedInputId != SourceItemId) &&
                 RequiredSwitchUpgradesMask >= 0 && (RequiredSwitchUpgradesMask & ~15) == 0 &&
                 (encrypted || RequiredSwitchUpgradesMask == 0) &&
                 (!encrypted || (ValidItemId(SourceItemId) && ValidItemId(OutputItemId) && SourceItemId != OutputItemId &&

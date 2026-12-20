@@ -12,9 +12,10 @@ namespace AgeOfAgi.Items.Definitions
         internal string OutputItemId { get; }
         internal string[] AdditionalOutputItemIds { get; }
         internal int RequiredSwitchUpgradesMask { get; }
+        internal string RetainedInputId { get; }
 
         internal EncryptedItemDefinition(string inputItemId, float work, string taskType, string outputItemId,
-            string requiredSwitchUpgrades)
+            string requiredSwitchUpgrades, string retainedInputId = "")
         {
             DefinitionValidation.RequireItemId(inputItemId, nameof(inputItemId), "Encrypted item");
             DefinitionValidation.RequireFinitePositive(work, nameof(work), "work");
@@ -25,6 +26,13 @@ namespace AgeOfAgi.Items.Definitions
             if (outputs.Contains(inputItemId) || outputs.Distinct().Count() != outputs.Length)
                 throw new ArgumentException("Processed items must be distinct from each other and their source.", nameof(outputItemId));
             InputItemId = inputItemId;
+            if (retainedInputId.Length > 0)
+            {
+                DefinitionValidation.RequireItemId(retainedInputId, nameof(retainedInputId), "Retained input");
+                if (retainedInputId == inputItemId || outputs.Contains(retainedInputId))
+                    throw new ArgumentException("Retained input must differ from source and products.", nameof(retainedInputId));
+            }
+            RetainedInputId = retainedInputId;
             Work = work;
             TaskType = taskType;
             OutputItemId = outputs[0];

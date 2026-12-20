@@ -102,3 +102,14 @@ age_of_agi.story_visitor_secret,1,ml_visitor_secret,
 age_of_agi.story_visitor_revolt,1,ml_visitor_revolt,
 age_of_agi.story_visitor_contradiction,1,ml_visitor_contradiction,
 age_of_agi.story_visitor_heiress,1,ml_visitor_heiress,
+
+# BEGIN MAINLINE CONTINUATION
+age_of_agi.story_y_pickup1,1,ml2_y_pickup1_0,
+age_of_agi.story_observations,1,ml2_observations_0,
+age_of_agi.story_iso_open,1,ml2_iso_open_0,
+age_of_agi.story_y_pressure,1,ml2_y_pressure_0,
+age_of_agi.story_karina_open,1,ml2_karina_open_0,
+age_of_agi.story_night_rescue,1,ml2_night_rescue_0,
+age_of_agi.story_night_research,1,ml2_night_research_0,
+age_of_agi.story_quorra_courier,1,ml2_quorra_courier_0,
+# END MAINLINE CONTINUATION
